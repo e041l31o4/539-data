@@ -1,11 +1,11 @@
 {
   "version": "rolling-539-lab-v7-model-alignment",
-  "dataThrough": "2026-11-28",
-  "dataPeriod": "115000288",
-  "historyCount": 6032,
+  "dataThrough": "2026-11-30",
+  "dataPeriod": "115000289",
+  "historyCount": 6033,
   "testPeriodCount": 3000,
-  "testFrom": "2017-05-08",
-  "testTo": "2026-11-28",
+  "testFrom": "2017-05-09",
+  "testTo": "2026-11-30",
   "selectionRule": "每期只評估一組正式5碼，不把備選或其他模型號碼合併計算；逐期只使用開獎前資料。另將最近三分之一測試期設為時間順序保留驗證集，模型候選只在前段選擇、後段單獨報告；此保留集是診斷性驗證，候選模型曾經歷既有歷史探索，並非預先註冊的全新盲測。現行正式模型與 app.js/archive-prediction.mjs 統一為 link=0, trend=.30, omission=.08, advanced=.10；舊版 link=.52 作對照；所有命中率均只計算單組5碼，並與精確隨機基準比較。",
   "randomBaseline": {
     "averageHits": 0.6410256410256411,
@@ -19,15 +19,15 @@
       "label": "保留正式前三碼＋換號觀察兩碼（0.5 SD）",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.6607,
-        "atLeast1Pct": 52.8,
-        "atLeast2Pct": 12.03,
+        "averageHits": 0.6597,
+        "atLeast1Pct": 52.77,
+        "atLeast2Pct": 11.97,
         "atLeast3Pct": 1.2,
         "atLeast4Pct": 0.033,
         "hitDistribution": [
-          1416,
-          1223,
-          325,
+          1417,
+          1224,
+          323,
           35,
           1,
           0
@@ -37,15 +37,15 @@
       "segments": [
         {
           "periods": 1000,
-          "averageHits": 0.657,
-          "atLeast1Pct": 52.7,
-          "atLeast2Pct": 11.7,
+          "averageHits": 0.654,
+          "atLeast1Pct": 52.6,
+          "atLeast2Pct": 11.5,
           "atLeast3Pct": 1.3,
           "atLeast4Pct": 0,
           "hitDistribution": [
-            473,
-            410,
-            104,
+            474,
+            411,
+            102,
             13,
             0,
             0
@@ -93,15 +93,15 @@
       "objective": "single fixed set of 5 numbers per draw",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.673,
+        "averageHits": 0.6727,
         "atLeast1Pct": 53.5,
-        "atLeast2Pct": 12.83,
+        "atLeast2Pct": 12.8,
         "atLeast3Pct": 0.93,
         "atLeast4Pct": 0.033,
         "hitDistribution": [
           1395,
-          1220,
-          357,
+          1221,
+          356,
           27,
           1,
           0
@@ -110,15 +110,15 @@
       },
       "selectionWindow": {
         "periods": 2000,
-        "averageHits": 0.6665,
+        "averageHits": 0.666,
         "atLeast1Pct": 53.05,
-        "atLeast2Pct": 12.7,
+        "atLeast2Pct": 12.65,
         "atLeast3Pct": 0.85,
         "atLeast4Pct": 0.05,
         "hitDistribution": [
           939,
-          807,
-          237,
+          808,
+          236,
           16,
           1,
           0
@@ -142,8 +142,8 @@
         ],
         "averageOverlapPreviousPick": null
       },
-      "holdoutFrom": "2023-09-27",
-      "holdoutTo": "2026-11-28",
+      "holdoutFrom": "2023-09-28",
+      "holdoutTo": "2026-11-30",
       "segments": [
         {
           "periods": 1000,
@@ -164,15 +164,15 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.68,
+          "averageHits": 0.679,
           "atLeast1Pct": 54,
-          "atLeast2Pct": 13.1,
+          "atLeast2Pct": 13,
           "atLeast3Pct": 0.8,
           "atLeast4Pct": 0.1,
           "hitDistribution": [
             460,
-            409,
-            123,
+            410,
+            122,
             7,
             1,
             0
@@ -203,15 +203,15 @@
       "objective": "single fixed set of 5 numbers per draw",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.6697,
+        "averageHits": 0.6693,
         "atLeast1Pct": 53,
-        "atLeast2Pct": 13.03,
+        "atLeast2Pct": 13,
         "atLeast3Pct": 0.9,
         "atLeast4Pct": 0.033,
         "hitDistribution": [
           1410,
-          1199,
-          364,
+          1200,
+          363,
           26,
           1,
           0
@@ -220,15 +220,15 @@
       },
       "selectionWindow": {
         "periods": 2000,
-        "averageHits": 0.6645,
+        "averageHits": 0.664,
         "atLeast1Pct": 52.55,
-        "atLeast2Pct": 13,
+        "atLeast2Pct": 12.95,
         "atLeast3Pct": 0.85,
         "atLeast4Pct": 0.05,
         "hitDistribution": [
           949,
-          791,
-          243,
+          792,
+          242,
           16,
           1,
           0
@@ -252,8 +252,8 @@
         ],
         "averageOverlapPreviousPick": null
       },
-      "holdoutFrom": "2023-09-27",
-      "holdoutTo": "2026-11-28",
+      "holdoutFrom": "2023-09-28",
+      "holdoutTo": "2026-11-30",
       "segments": [
         {
           "periods": 1000,
@@ -274,15 +274,15 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.679,
+          "averageHits": 0.678,
           "atLeast1Pct": 53.2,
-          "atLeast2Pct": 13.8,
+          "atLeast2Pct": 13.7,
           "atLeast3Pct": 0.8,
           "atLeast4Pct": 0.1,
           "hitDistribution": [
             468,
-            394,
-            130,
+            395,
+            129,
             7,
             1,
             0
@@ -313,15 +313,15 @@
       "objective": "single fixed set of 5 numbers per draw",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.6613,
+        "averageHits": 0.661,
         "atLeast1Pct": 53.47,
-        "atLeast2Pct": 11.63,
+        "atLeast2Pct": 11.6,
         "atLeast3Pct": 0.97,
         "atLeast4Pct": 0.067,
         "hitDistribution": [
           1396,
-          1255,
-          320,
+          1256,
+          319,
           27,
           2,
           0
@@ -347,23 +347,23 @@
       },
       "untouchedChronologicalHoldout": {
         "periods": 1000,
-        "averageHits": 0.65,
+        "averageHits": 0.649,
         "atLeast1Pct": 52.6,
-        "atLeast2Pct": 11.7,
+        "atLeast2Pct": 11.6,
         "atLeast3Pct": 0.7,
         "atLeast4Pct": 0,
         "hitDistribution": [
           474,
-          409,
-          110,
+          410,
+          109,
           7,
           0,
           0
         ],
         "averageOverlapPreviousPick": null
       },
-      "holdoutFrom": "2023-09-27",
-      "holdoutTo": "2026-11-28",
+      "holdoutFrom": "2023-09-28",
+      "holdoutTo": "2026-11-30",
       "segments": [
         {
           "periods": 1000,
@@ -401,15 +401,15 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.65,
+          "averageHits": 0.649,
           "atLeast1Pct": 52.6,
-          "atLeast2Pct": 11.7,
+          "atLeast2Pct": 11.6,
           "atLeast3Pct": 0.7,
           "atLeast4Pct": 0,
           "hitDistribution": [
             474,
-            409,
-            110,
+            410,
+            109,
             7,
             0,
             0
@@ -423,15 +423,15 @@
       "objective": "single fixed set of 5 numbers per draw",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.6653,
+        "averageHits": 0.665,
         "atLeast1Pct": 52.7,
-        "atLeast2Pct": 12.9,
+        "atLeast2Pct": 12.87,
         "atLeast3Pct": 0.9,
         "atLeast4Pct": 0.033,
         "hitDistribution": [
           1419,
-          1194,
-          360,
+          1195,
+          359,
           26,
           1,
           0
@@ -440,15 +440,15 @@
       },
       "selectionWindow": {
         "periods": 2000,
-        "averageHits": 0.66,
+        "averageHits": 0.6595,
         "atLeast1Pct": 52.3,
-        "atLeast2Pct": 12.85,
+        "atLeast2Pct": 12.8,
         "atLeast3Pct": 0.8,
         "atLeast4Pct": 0.05,
         "hitDistribution": [
           954,
-          789,
-          241,
+          790,
+          240,
           15,
           1,
           0
@@ -472,8 +472,8 @@
         ],
         "averageOverlapPreviousPick": null
       },
-      "holdoutFrom": "2023-09-27",
-      "holdoutTo": "2026-11-28",
+      "holdoutFrom": "2023-09-28",
+      "holdoutTo": "2026-11-30",
       "segments": [
         {
           "periods": 1000,
@@ -494,15 +494,15 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.672,
+          "averageHits": 0.671,
           "atLeast1Pct": 53.2,
-          "atLeast2Pct": 13.1,
+          "atLeast2Pct": 13,
           "atLeast3Pct": 0.8,
           "atLeast4Pct": 0.1,
           "hitDistribution": [
             468,
-            401,
-            123,
+            402,
+            122,
             7,
             1,
             0
@@ -533,15 +533,15 @@
       "objective": "single fixed set of 5 numbers per draw",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.672,
+        "averageHits": 0.6717,
         "atLeast1Pct": 53.33,
-        "atLeast2Pct": 12.93,
+        "atLeast2Pct": 12.9,
         "atLeast3Pct": 0.9,
         "atLeast4Pct": 0.033,
         "hitDistribution": [
           1400,
-          1212,
-          361,
+          1213,
+          360,
           26,
           1,
           0
@@ -550,15 +550,15 @@
       },
       "selectionWindow": {
         "periods": 2000,
-        "averageHits": 0.6605,
+        "averageHits": 0.66,
         "atLeast1Pct": 52.3,
-        "atLeast2Pct": 12.85,
+        "atLeast2Pct": 12.8,
         "atLeast3Pct": 0.85,
         "atLeast4Pct": 0.05,
         "hitDistribution": [
           954,
-          789,
-          240,
+          790,
+          239,
           16,
           1,
           0
@@ -582,8 +582,8 @@
         ],
         "averageOverlapPreviousPick": null
       },
-      "holdoutFrom": "2023-09-27",
-      "holdoutTo": "2026-11-28",
+      "holdoutFrom": "2023-09-28",
+      "holdoutTo": "2026-11-30",
       "segments": [
         {
           "periods": 1000,
@@ -604,15 +604,15 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.67,
+          "averageHits": 0.669,
           "atLeast1Pct": 52.7,
-          "atLeast2Pct": 13.3,
+          "atLeast2Pct": 13.2,
           "atLeast3Pct": 0.9,
           "atLeast4Pct": 0.1,
           "hitDistribution": [
             473,
-            394,
-            124,
+            395,
+            123,
             8,
             1,
             0
@@ -642,15 +642,15 @@
       "label": "趨勢權重提高（.42/.40/.08/.10）",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.67,
+        "averageHits": 0.6697,
         "atLeast1Pct": 53.27,
-        "atLeast2Pct": 12.77,
+        "atLeast2Pct": 12.73,
         "atLeast3Pct": 0.93,
         "atLeast4Pct": 0.033,
         "hitDistribution": [
           1402,
-          1215,
-          355,
+          1216,
+          354,
           27,
           1,
           0
@@ -677,15 +677,15 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.674,
+          "averageHits": 0.673,
           "atLeast1Pct": 53.3,
-          "atLeast2Pct": 13.2,
+          "atLeast2Pct": 13.1,
           "atLeast3Pct": 0.8,
           "atLeast4Pct": 0.1,
           "hitDistribution": [
             467,
-            401,
-            124,
+            402,
+            123,
             7,
             1,
             0
@@ -715,15 +715,15 @@
       "label": "趨勢權重提高（.32/.50/.08/.10）",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.6683,
+        "averageHits": 0.668,
         "atLeast1Pct": 52.93,
-        "atLeast2Pct": 12.9,
+        "atLeast2Pct": 12.87,
         "atLeast3Pct": 0.97,
         "atLeast4Pct": 0.033,
         "hitDistribution": [
           1412,
-          1201,
-          358,
+          1202,
+          357,
           28,
           1,
           0
@@ -750,15 +750,15 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.673,
+          "averageHits": 0.672,
           "atLeast1Pct": 52.9,
-          "atLeast2Pct": 13.4,
+          "atLeast2Pct": 13.3,
           "atLeast3Pct": 0.9,
           "atLeast4Pct": 0.1,
           "hitDistribution": [
             471,
-            395,
-            125,
+            396,
+            124,
             8,
             1,
             0
@@ -788,15 +788,15 @@
       "label": "趨勢主導（.35/.45/.10/.10）",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.67,
+        "averageHits": 0.6697,
         "atLeast1Pct": 53.17,
-        "atLeast2Pct": 12.8,
+        "atLeast2Pct": 12.77,
         "atLeast3Pct": 1,
         "atLeast4Pct": 0.033,
         "hitDistribution": [
           1405,
-          1211,
-          354,
+          1212,
+          353,
           29,
           1,
           0
@@ -823,15 +823,15 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.675,
+          "averageHits": 0.674,
           "atLeast1Pct": 53.2,
-          "atLeast2Pct": 13.3,
+          "atLeast2Pct": 13.2,
           "atLeast3Pct": 0.9,
           "atLeast4Pct": 0.1,
           "hitDistribution": [
             468,
-            399,
-            124,
+            400,
+            123,
             8,
             1,
             0
@@ -861,15 +861,15 @@
       "label": "四因子均衡（.40/.40/.10/.10）",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.6707,
+        "averageHits": 0.6703,
         "atLeast1Pct": 53.3,
-        "atLeast2Pct": 12.73,
+        "atLeast2Pct": 12.7,
         "atLeast3Pct": 1,
         "atLeast4Pct": 0.033,
         "hitDistribution": [
           1401,
-          1217,
-          352,
+          1218,
+          351,
           29,
           1,
           0
@@ -896,15 +896,15 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.675,
+          "averageHits": 0.674,
           "atLeast1Pct": 53.3,
-          "atLeast2Pct": 13.2,
+          "atLeast2Pct": 13.1,
           "atLeast3Pct": 0.9,
           "atLeast4Pct": 0.1,
           "hitDistribution": [
             467,
-            401,
-            123,
+            402,
+            122,
             8,
             1,
             0
@@ -934,20 +934,20 @@
       "label": "現行正式多因子模型",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.6697,
+        "averageHits": 0.6693,
         "atLeast1Pct": 53,
-        "atLeast2Pct": 13.03,
+        "atLeast2Pct": 13,
         "atLeast3Pct": 0.9,
         "atLeast4Pct": 0.033,
         "hitDistribution": [
           1410,
-          1199,
-          364,
+          1200,
+          363,
           26,
           1,
           0
         ],
-        "averageOverlapPreviousPick": 4.525
+        "averageOverlapPreviousPick": 4.524
       },
       "segments": [
         {
@@ -965,19 +965,19 @@
             0,
             0
           ],
-          "averageOverlapPreviousPick": 4.499
+          "averageOverlapPreviousPick": 4.498
         },
         {
           "periods": 1000,
-          "averageHits": 0.679,
+          "averageHits": 0.678,
           "atLeast1Pct": 53.2,
-          "atLeast2Pct": 13.8,
+          "atLeast2Pct": 13.7,
           "atLeast3Pct": 0.8,
           "atLeast4Pct": 0.1,
           "hitDistribution": [
             468,
-            394,
-            130,
+            395,
+            129,
             7,
             1,
             0
@@ -1007,20 +1007,20 @@
       "label": "多因子＋換號懲罰 0.1 SD",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.6687,
+        "averageHits": 0.6683,
         "atLeast1Pct": 52.8,
-        "atLeast2Pct": 13.13,
+        "atLeast2Pct": 13.1,
         "atLeast3Pct": 0.9,
         "atLeast4Pct": 0.033,
         "hitDistribution": [
           1416,
-          1190,
-          367,
+          1191,
+          366,
           26,
           1,
           0
         ],
-        "averageOverlapPreviousPick": 4.23
+        "averageOverlapPreviousPick": 4.229
       },
       "segments": [
         {
@@ -1042,20 +1042,20 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.674,
+          "averageHits": 0.673,
           "atLeast1Pct": 52.7,
-          "atLeast2Pct": 13.7,
+          "atLeast2Pct": 13.6,
           "atLeast3Pct": 0.9,
           "atLeast4Pct": 0.1,
           "hitDistribution": [
             473,
-            390,
-            128,
+            391,
+            127,
             8,
             1,
             0
           ],
-          "averageOverlapPreviousPick": 4.219
+          "averageOverlapPreviousPick": 4.217
         },
         {
           "periods": 1000,
@@ -1072,7 +1072,7 @@
             0,
             0
           ],
-          "averageOverlapPreviousPick": 4.256
+          "averageOverlapPreviousPick": 4.257
         }
       ]
     },
@@ -1080,15 +1080,15 @@
       "label": "多因子＋換號懲罰 0.25 SD",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.6623,
+        "averageHits": 0.662,
         "atLeast1Pct": 52.63,
-        "atLeast2Pct": 12.6,
+        "atLeast2Pct": 12.57,
         "atLeast3Pct": 0.97,
         "atLeast4Pct": 0.033,
         "hitDistribution": [
           1421,
-          1201,
-          349,
+          1202,
+          348,
           28,
           1,
           0
@@ -1098,20 +1098,20 @@
       "segments": [
         {
           "periods": 1000,
-          "averageHits": 0.648,
+          "averageHits": 0.647,
           "atLeast1Pct": 51.6,
-          "atLeast2Pct": 12.3,
+          "atLeast2Pct": 12.2,
           "atLeast3Pct": 0.9,
           "atLeast4Pct": 0,
           "hitDistribution": [
             484,
-            393,
-            114,
+            394,
+            113,
             9,
             0,
             0
           ],
-          "averageOverlapPreviousPick": 3.717
+          "averageOverlapPreviousPick": 3.716
         },
         {
           "periods": 1000,
@@ -1128,7 +1128,7 @@
             1,
             0
           ],
-          "averageOverlapPreviousPick": 3.776
+          "averageOverlapPreviousPick": 3.775
         },
         {
           "periods": 1000,
@@ -1145,7 +1145,7 @@
             0,
             0
           ],
-          "averageOverlapPreviousPick": 3.788
+          "averageOverlapPreviousPick": 3.789
         }
       ]
     },
@@ -1153,15 +1153,15 @@
       "label": "多因子＋換號懲罰 0.5 SD",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.6583,
-        "atLeast1Pct": 52.53,
-        "atLeast2Pct": 11.97,
+        "averageHits": 0.6573,
+        "atLeast1Pct": 52.5,
+        "atLeast2Pct": 11.9,
         "atLeast3Pct": 1.3,
         "atLeast4Pct": 0.033,
         "hitDistribution": [
-          1424,
-          1217,
-          320,
+          1425,
+          1218,
+          318,
           38,
           1,
           0
@@ -1171,15 +1171,15 @@
       "segments": [
         {
           "periods": 1000,
-          "averageHits": 0.653,
-          "atLeast1Pct": 52.9,
-          "atLeast2Pct": 11,
+          "averageHits": 0.65,
+          "atLeast1Pct": 52.8,
+          "atLeast2Pct": 10.8,
           "atLeast3Pct": 1.4,
           "atLeast4Pct": 0,
           "hitDistribution": [
-            471,
-            419,
-            96,
+            472,
+            420,
+            94,
             14,
             0,
             0
@@ -1188,14 +1188,14 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.674,
-          "atLeast1Pct": 52.2,
+          "averageHits": 0.673,
+          "atLeast1Pct": 52.1,
           "atLeast2Pct": 13.9,
           "atLeast3Pct": 1.2,
           "atLeast4Pct": 0.1,
           "hitDistribution": [
-            478,
-            383,
+            479,
+            382,
             127,
             11,
             1,
@@ -1205,14 +1205,14 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.648,
-          "atLeast1Pct": 52.5,
+          "averageHits": 0.649,
+          "atLeast1Pct": 52.6,
           "atLeast2Pct": 11,
           "atLeast3Pct": 1.3,
           "atLeast4Pct": 0,
           "hitDistribution": [
-            475,
-            415,
+            474,
+            416,
             97,
             13,
             0,
@@ -1226,15 +1226,15 @@
       "label": "多因子＋換號懲罰 1 SD",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.6593,
-        "atLeast1Pct": 52.93,
-        "atLeast2Pct": 12.2,
+        "averageHits": 0.6587,
+        "atLeast1Pct": 52.83,
+        "atLeast2Pct": 12.23,
         "atLeast3Pct": 0.77,
         "atLeast4Pct": 0.033,
         "hitDistribution": [
-          1412,
-          1222,
-          343,
+          1415,
+          1218,
+          344,
           22,
           1,
           0
@@ -1244,15 +1244,15 @@
       "segments": [
         {
           "periods": 1000,
-          "averageHits": 0.634,
-          "atLeast1Pct": 50.8,
-          "atLeast2Pct": 11.6,
+          "averageHits": 0.632,
+          "atLeast1Pct": 50.5,
+          "atLeast2Pct": 11.7,
           "atLeast3Pct": 1,
           "atLeast4Pct": 0,
           "hitDistribution": [
-            492,
-            392,
-            106,
+            495,
+            388,
+            107,
             10,
             0,
             0
@@ -1261,37 +1261,37 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.683,
+          "averageHits": 0.684,
           "atLeast1Pct": 53.2,
-          "atLeast2Pct": 14,
+          "atLeast2Pct": 14.1,
           "atLeast3Pct": 1,
           "atLeast4Pct": 0.1,
           "hitDistribution": [
             468,
-            392,
-            130,
+            391,
+            131,
             9,
             1,
             0
           ],
-          "averageOverlapPreviousPick": 1.626
+          "averageOverlapPreviousPick": 1.624
         },
         {
           "periods": 1000,
-          "averageHits": 0.661,
+          "averageHits": 0.66,
           "atLeast1Pct": 54.8,
-          "atLeast2Pct": 11,
+          "atLeast2Pct": 10.9,
           "atLeast3Pct": 0.3,
           "atLeast4Pct": 0,
           "hitDistribution": [
             452,
-            438,
-            107,
+            439,
+            106,
             3,
             0,
             0
           ],
-          "averageOverlapPreviousPick": 1.775
+          "averageOverlapPreviousPick": 1.777
         }
       ]
     },
@@ -1299,15 +1299,15 @@
       "label": "近30期頻率",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.655,
+        "averageHits": 0.6547,
         "atLeast1Pct": 52.3,
-        "atLeast2Pct": 12.07,
+        "atLeast2Pct": 12.03,
         "atLeast3Pct": 1.13,
         "atLeast4Pct": 0,
         "hitDistribution": [
           1431,
-          1207,
-          328,
+          1208,
+          327,
           34,
           0,
           0
@@ -1317,15 +1317,15 @@
       "segments": [
         {
           "periods": 1000,
-          "averageHits": 0.647,
+          "averageHits": 0.646,
           "atLeast1Pct": 52,
-          "atLeast2Pct": 11.8,
+          "atLeast2Pct": 11.7,
           "atLeast3Pct": 0.9,
           "atLeast4Pct": 0,
           "hitDistribution": [
             480,
-            402,
-            109,
+            403,
+            108,
             9,
             0,
             0
@@ -1334,14 +1334,14 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.681,
-          "atLeast1Pct": 52.8,
+          "averageHits": 0.68,
+          "atLeast1Pct": 52.7,
           "atLeast2Pct": 14,
           "atLeast3Pct": 1.3,
           "atLeast4Pct": 0,
           "hitDistribution": [
-            472,
-            388,
+            473,
+            387,
             127,
             13,
             0,
@@ -1351,14 +1351,14 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.637,
-          "atLeast1Pct": 52.1,
+          "averageHits": 0.638,
+          "atLeast1Pct": 52.2,
           "atLeast2Pct": 10.4,
           "atLeast3Pct": 1.2,
           "atLeast4Pct": 0,
           "hitDistribution": [
-            479,
-            417,
+            478,
+            418,
             92,
             12,
             0,
@@ -1403,7 +1403,7 @@
             0,
             0
           ],
-          "averageOverlapPreviousPick": 4.556
+          "averageOverlapPreviousPick": 4.557
         },
         {
           "periods": 1000,
@@ -1445,72 +1445,72 @@
       "label": "近365期頻率",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.6693,
-        "atLeast1Pct": 53.67,
+        "averageHits": 0.669,
+        "atLeast1Pct": 53.63,
         "atLeast2Pct": 12.03,
         "atLeast3Pct": 1.17,
         "atLeast4Pct": 0.067,
         "hitDistribution": [
-          1390,
-          1249,
+          1391,
+          1248,
           326,
           33,
           2,
           0
         ],
-        "averageOverlapPreviousPick": 4.784
+        "averageOverlapPreviousPick": 4.783
       },
       "segments": [
         {
           "periods": 1000,
-          "averageHits": 0.646,
+          "averageHits": 0.647,
           "atLeast1Pct": 52.1,
-          "atLeast2Pct": 11.4,
+          "atLeast2Pct": 11.5,
           "atLeast3Pct": 1,
           "atLeast4Pct": 0.1,
           "hitDistribution": [
             479,
-            407,
-            104,
+            406,
+            105,
             9,
             1,
             0
           ],
-          "averageOverlapPreviousPick": 4.761
+          "averageOverlapPreviousPick": 4.76
         },
         {
           "periods": 1000,
-          "averageHits": 0.689,
+          "averageHits": 0.688,
           "atLeast1Pct": 54.6,
-          "atLeast2Pct": 12.7,
+          "atLeast2Pct": 12.6,
           "atLeast3Pct": 1.5,
           "atLeast4Pct": 0.1,
           "hitDistribution": [
             454,
-            419,
-            112,
+            420,
+            111,
             14,
             1,
             0
           ],
-          "averageOverlapPreviousPick": 4.825
+          "averageOverlapPreviousPick": 4.826
         },
         {
           "periods": 1000,
-          "averageHits": 0.673,
-          "atLeast1Pct": 54.3,
+          "averageHits": 0.672,
+          "atLeast1Pct": 54.2,
           "atLeast2Pct": 12,
           "atLeast3Pct": 1,
           "atLeast4Pct": 0,
           "hitDistribution": [
-            457,
-            423,
+            458,
+            422,
             110,
             10,
             0,
             0
           ],
-          "averageOverlapPreviousPick": 4.765
+          "averageOverlapPreviousPick": 4.764
         }
       ]
     },
@@ -1518,15 +1518,15 @@
       "label": "30/90/365融合",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.6623,
+        "averageHits": 0.662,
         "atLeast1Pct": 52.57,
-        "atLeast2Pct": 12.77,
+        "atLeast2Pct": 12.73,
         "atLeast3Pct": 0.87,
         "atLeast4Pct": 0.033,
         "hitDistribution": [
           1423,
-          1194,
-          357,
+          1195,
+          356,
           25,
           1,
           0
@@ -1549,19 +1549,19 @@
             0,
             0
           ],
-          "averageOverlapPreviousPick": 4.432
+          "averageOverlapPreviousPick": 4.431
         },
         {
           "periods": 1000,
-          "averageHits": 0.668,
+          "averageHits": 0.667,
           "atLeast1Pct": 52.5,
-          "atLeast2Pct": 13.2,
+          "atLeast2Pct": 13.1,
           "atLeast3Pct": 1,
           "atLeast4Pct": 0.1,
           "hitDistribution": [
             475,
-            393,
-            122,
+            394,
+            121,
             9,
             1,
             0
@@ -1591,20 +1591,20 @@
       "label": "短中長期融合",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.653,
-        "atLeast1Pct": 52.43,
-        "atLeast2Pct": 11.93,
+        "averageHits": 0.6523,
+        "atLeast1Pct": 52.4,
+        "atLeast2Pct": 11.9,
         "atLeast3Pct": 0.87,
         "atLeast4Pct": 0.067,
         "hitDistribution": [
-          1427,
+          1428,
           1215,
-          332,
+          331,
           24,
           2,
           0
         ],
-        "averageOverlapPreviousPick": 4.559
+        "averageOverlapPreviousPick": 4.558
       },
       "segments": [
         {
@@ -1643,20 +1643,20 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.671,
-          "atLeast1Pct": 53.5,
-          "atLeast2Pct": 12.7,
+          "averageHits": 0.669,
+          "atLeast1Pct": 53.4,
+          "atLeast2Pct": 12.6,
           "atLeast3Pct": 0.9,
           "atLeast4Pct": 0,
           "hitDistribution": [
-            465,
+            466,
             408,
-            118,
+            117,
             9,
             0,
             0
           ],
-          "averageOverlapPreviousPick": 4.592
+          "averageOverlapPreviousPick": 4.591
         }
       ]
     },
@@ -1664,15 +1664,15 @@
       "label": "短期動能",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.646,
+        "averageHits": 0.6457,
         "atLeast1Pct": 52.2,
-        "atLeast2Pct": 11.43,
+        "atLeast2Pct": 11.4,
         "atLeast3Pct": 0.97,
         "atLeast4Pct": 0,
         "hitDistribution": [
           1434,
-          1223,
-          314,
+          1224,
+          313,
           29,
           0,
           0
@@ -1682,15 +1682,15 @@
       "segments": [
         {
           "periods": 1000,
-          "averageHits": 0.618,
+          "averageHits": 0.617,
           "atLeast1Pct": 50.9,
-          "atLeast2Pct": 10.2,
+          "atLeast2Pct": 10.1,
           "atLeast3Pct": 0.7,
           "atLeast4Pct": 0,
           "hitDistribution": [
             491,
-            407,
-            95,
+            408,
+            94,
             7,
             0,
             0
@@ -1699,14 +1699,14 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.68,
-          "atLeast1Pct": 54.2,
+          "averageHits": 0.679,
+          "atLeast1Pct": 54.1,
           "atLeast2Pct": 12.6,
           "atLeast3Pct": 1.2,
           "atLeast4Pct": 0,
           "hitDistribution": [
-            458,
-            416,
+            459,
+            415,
             114,
             12,
             0,
@@ -1716,14 +1716,14 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.64,
-          "atLeast1Pct": 51.5,
+          "averageHits": 0.641,
+          "atLeast1Pct": 51.6,
           "atLeast2Pct": 11.5,
           "atLeast3Pct": 1,
           "atLeast4Pct": 0,
           "hitDistribution": [
-            485,
-            400,
+            484,
+            401,
             105,
             10,
             0,
@@ -1737,15 +1737,15 @@
       "label": "頻率＋遺漏",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.6657,
+        "averageHits": 0.6653,
         "atLeast1Pct": 52.73,
-        "atLeast2Pct": 12.87,
+        "atLeast2Pct": 12.83,
         "atLeast3Pct": 0.93,
         "atLeast4Pct": 0.033,
         "hitDistribution": [
           1418,
-          1196,
-          358,
+          1197,
+          357,
           27,
           1,
           0
@@ -1768,19 +1768,19 @@
             0,
             0
           ],
-          "averageOverlapPreviousPick": 4.462
+          "averageOverlapPreviousPick": 4.461
         },
         {
           "periods": 1000,
-          "averageHits": 0.672,
+          "averageHits": 0.671,
           "atLeast1Pct": 52.6,
-          "atLeast2Pct": 13.4,
+          "atLeast2Pct": 13.3,
           "atLeast3Pct": 1.1,
           "atLeast4Pct": 0.1,
           "hitDistribution": [
             474,
-            392,
-            123,
+            393,
+            122,
             10,
             1,
             0
@@ -1810,14 +1810,14 @@
       "label": "單純遺漏",
       "overall": {
         "periods": 3000,
-        "averageHits": 0.6533,
-        "atLeast1Pct": 52.37,
+        "averageHits": 0.6537,
+        "atLeast1Pct": 52.4,
         "atLeast2Pct": 11.83,
         "atLeast3Pct": 1.1,
         "atLeast4Pct": 0.033,
         "hitDistribution": [
-          1429,
-          1216,
+          1428,
+          1217,
           322,
           32,
           1,
@@ -1845,15 +1845,15 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.638,
-          "atLeast1Pct": 51.8,
-          "atLeast2Pct": 10.9,
+          "averageHits": 0.64,
+          "atLeast1Pct": 51.9,
+          "atLeast2Pct": 11,
           "atLeast3Pct": 1.1,
           "atLeast4Pct": 0,
           "hitDistribution": [
-            482,
+            481,
             409,
-            98,
+            99,
             11,
             0,
             0
@@ -1862,15 +1862,15 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.637,
+          "averageHits": 0.636,
           "atLeast1Pct": 52,
-          "atLeast2Pct": 10.8,
+          "atLeast2Pct": 10.7,
           "atLeast3Pct": 0.9,
           "atLeast4Pct": 0,
           "hitDistribution": [
             480,
-            412,
-            99,
+            413,
+            98,
             9,
             0,
             0
