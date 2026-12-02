@@ -4,6 +4,7 @@ on:
     branches: [main]
   schedule:
     - cron: "15 14 * * *"
+    - cron: "15 15 * * *"
   workflow_dispatch:
     inputs:
       full:
