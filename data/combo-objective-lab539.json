@@ -1,10 +1,10 @@
 {
   "version": "combo-objective-pair-lab-v1",
-  "dataThrough": "2026-12-01",
-  "historyCount": 6034,
+  "dataThrough": "2026-12-03",
+  "historyCount": 6036,
   "testPeriodCount": 3000,
-  "testFrom": "2017-05-10",
-  "testTo": "2026-12-01",
+  "testFrom": "2017-05-12",
+  "testTo": "2026-12-03",
   "method": "每期只用此前365期資料；先以近期頻率選12碼候選池，再窮舉其中792種五碼組合。配對共現分數以超幾何基準近似的二項期望、標準誤及收縮計算；lambda固定，不以測試結果挑參數。",
   "randomBaseline": {
     "atLeast2Pct": 11.397342976290345,
@@ -59,7 +59,7 @@
       "segments": [
         {
           "periods": 1000,
-          "averageHits": 0.656,
+          "averageHits": 0.657,
           "atLeast2Pct": 12.9,
           "atLeast2Wilson95Pct": [
             10.96,
@@ -71,8 +71,8 @@
             1.57
           ],
           "distribution": [
-            482,
-            389,
+            481,
+            390,
             121,
             7,
             1,
@@ -81,11 +81,11 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.673,
-          "atLeast2Pct": 12.1,
+          "averageHits": 0.674,
+          "atLeast2Pct": 12.2,
           "atLeast2Wilson95Pct": [
-            10.22,
-            14.27
+            10.31,
+            14.37
           ],
           "atLeast3Pct": 1.4,
           "atLeast3Wilson95Pct": [
@@ -94,8 +94,8 @@
           ],
           "distribution": [
             463,
-            416,
-            107,
+            415,
+            108,
             13,
             1,
             0
@@ -103,11 +103,11 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.681,
-          "atLeast2Pct": 12.4,
+          "averageHits": 0.679,
+          "atLeast2Pct": 12.3,
           "atLeast2Wilson95Pct": [
-            10.5,
-            14.59
+            10.41,
+            14.48
           ],
           "atLeast3Pct": 1.3,
           "atLeast3Wilson95Pct": [
@@ -115,9 +115,9 @@
             2.21
           ],
           "distribution": [
-            456,
+            457,
             420,
-            111,
+            110,
             13,
             0,
             0
@@ -128,7 +128,7 @@
     "1": {
       "overall": {
         "periods": 3000,
-        "averageHits": 0.653,
+        "averageHits": 0.6527,
         "atLeast2Pct": 12.2,
         "atLeast2Wilson95Pct": [
           11.08,
@@ -140,8 +140,8 @@
           1.46
         ],
         "distribution": [
-          1439,
-          1195,
+          1440,
+          1194,
           335,
           30,
           1,
@@ -195,7 +195,7 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.666,
+          "averageHits": 0.665,
           "atLeast2Pct": 13.6,
           "atLeast2Wilson95Pct": [
             11.61,
@@ -207,8 +207,8 @@
             2.58
           ],
           "distribution": [
-            486,
-            378,
+            487,
+            377,
             120,
             16,
             0,
@@ -220,7 +220,7 @@
     "2": {
       "overall": {
         "periods": 3000,
-        "averageHits": 0.653,
+        "averageHits": 0.6527,
         "atLeast2Pct": 12.2,
         "atLeast2Wilson95Pct": [
           11.08,
@@ -232,8 +232,8 @@
           1.46
         ],
         "distribution": [
-          1439,
-          1195,
+          1440,
+          1194,
           335,
           30,
           1,
@@ -287,7 +287,7 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.666,
+          "averageHits": 0.665,
           "atLeast2Pct": 13.6,
           "atLeast2Wilson95Pct": [
             11.61,
@@ -299,8 +299,8 @@
             2.58
           ],
           "distribution": [
-            486,
-            378,
+            487,
+            377,
             120,
             16,
             0,
@@ -312,7 +312,7 @@
     "0.25": {
       "overall": {
         "periods": 3000,
-        "averageHits": 0.6507,
+        "averageHits": 0.6503,
         "atLeast2Pct": 12.07,
         "atLeast2Wilson95Pct": [
           10.95,
@@ -324,8 +324,8 @@
           1.46
         ],
         "distribution": [
-          1442,
-          1196,
+          1443,
+          1195,
           331,
           30,
           1,
@@ -379,7 +379,7 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.665,
+          "averageHits": 0.664,
           "atLeast2Pct": 13.4,
           "atLeast2Wilson95Pct": [
             11.43,
@@ -391,8 +391,8 @@
             2.58
           ],
           "distribution": [
-            485,
-            381,
+            486,
+            380,
             118,
             16,
             0,
@@ -404,7 +404,7 @@
     "0.5": {
       "overall": {
         "periods": 3000,
-        "averageHits": 0.653,
+        "averageHits": 0.6527,
         "atLeast2Pct": 12.2,
         "atLeast2Wilson95Pct": [
           11.08,
@@ -416,8 +416,8 @@
           1.46
         ],
         "distribution": [
-          1439,
-          1195,
+          1440,
+          1194,
           335,
           30,
           1,
@@ -471,7 +471,7 @@
         },
         {
           "periods": 1000,
-          "averageHits": 0.666,
+          "averageHits": 0.665,
           "atLeast2Pct": 13.6,
           "atLeast2Wilson95Pct": [
             11.61,
@@ -483,8 +483,8 @@
             2.58
           ],
           "distribution": [
-            486,
-            378,
+            487,
+            377,
             120,
             16,
             0,
