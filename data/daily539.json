@@ -1,9 +1,9 @@
 {
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result",
-  "updatedAt": "2026-12-02T15:06:00.000Z",
-  "count": 6034,
+  "updatedAt": "2026-12-04T10:00:00.000Z",
+  "count": 6036,
   "firstDate": "2007-01-01",
-  "lastDate": "2026-12-01",
+  "lastDate": "2026-12-03",
   "errors": [],
   "draws": [
     {
@@ -66379,6 +66379,41 @@
         28,
         35
       ]
+    },
+    {
+      "period": "115000291",
+      "date": "2026-12-02",
+      "numbers": [
+        17,
+        19,
+        30,
+        38,
+        39
+      ]
+    },
+    {
+      "period": "115000292",
+      "date": "2026-12-03",
+      "numbers": [
+        20,
+        22,
+        27,
+        33,
+        39
+      ]
     }
-  ]
+  ],
+  "supplementalSourceNote": {
+    "note": "因台灣彩券官方 API 在 GitHub Actions 回應 HTTP 403，本次新增期別先以多個公開來源交叉核對；未冒稱由官方 API 直接取得。後續官方 API 恢復後應自動覆核。",
+    "periods": [
+      "115000291",
+      "115000292"
+    ],
+    "references": [
+      "https://w.h8.com.tw/web/daily539.jhtml?lang=zh-TW&rwd=1",
+      "https://www.nownews.com/news/6898036",
+      "https://news.nextapple.com/life/20261203/4E31C03119F501102B0ADCBDA75D72D7"
+    ],
+    "verifiedAt": "2026-12-04"
+  }
 }
