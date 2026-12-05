@@ -1,9 +1,9 @@
 {
   "source": "https://api.taiwanlottery.com/TLCAPIWeB/Lottery/Daily539Result",
-  "updatedAt": "2026-12-04T10:00:00.000Z",
-  "count": 6036,
+  "updatedAt": "2026-12-05T15:06:45.000Z",
+  "count": 6037,
   "firstDate": "2007-01-01",
-  "lastDate": "2026-12-03",
+  "lastDate": "2026-12-04",
   "errors": [],
   "draws": [
     {
@@ -66401,6 +66401,17 @@
         33,
         39
       ]
+    },
+    {
+      "period": "115000293",
+      "date": "2026-12-04",
+      "numbers": [
+        8,
+        9,
+        26,
+        32,
+        38
+      ]
     }
   ],
   "supplementalSourceNote": {
@@ -66415,5 +66426,12 @@
       "https://news.nextapple.com/life/20261203/4E31C03119F501102B0ADCBDA75D72D7"
     ],
     "verifiedAt": "2026-12-04"
+  },
+  "officialVerificationNote": {
+    "period": "115000293",
+    "date": "2026-12-04",
+    "source": "Taiwan Lottery official result page",
+    "url": "https://lotto.ctbcbank.com/result_all.htm",
+    "verifiedAt": "2026-12-05T15:06:45+08:00"
   }
 }
