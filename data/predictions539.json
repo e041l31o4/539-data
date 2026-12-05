@@ -1,6 +1,6 @@
 {
   "modelVersion": "twohit-priority-v1.3.1-position-drag-archived",
-  "updatedAt": "2026-12-03T16:10:02.336Z",
+  "updatedAt": "2026-12-05T15:06:45.000Z",
   "predictions": [
     {
       "id": "115000274-multifactor-v1.1-archived",
@@ -9042,7 +9042,52 @@
           "trend": -1.071879514703263,
           "omission": 0.04878048780487805
         }
-      ]
+      ],
+      "result": {
+        "period": "115000293",
+        "date": "2026-12-04",
+        "numbers": [
+          8,
+          9,
+          26,
+          32,
+          38
+        ],
+        "hits": [
+          32,
+          8
+        ],
+        "hitCount": 2,
+        "fourStar": false,
+        "backupHits": [],
+        "backupHitCount": 0,
+        "fourStarBackup": false,
+        "top10Hits": [
+          32,
+          8
+        ],
+        "top10HitCount": 2,
+        "fourStarTop10": false,
+        "experimental": {
+          "twoStarHits": [
+            32,
+            8
+          ],
+          "twoStarHitCount": 2,
+          "twoStarFourPlus": false,
+          "tripleChallengeHits": [
+            8
+          ],
+          "tripleChallengeHitCount": 1,
+          "tripleChallengeFourPlus": false,
+          "adaptiveHits": [
+            32
+          ],
+          "adaptiveHitCount": 1,
+          "adaptiveFourPlus": false
+        },
+        "settledAt": "2026-12-05T15:06:45.000Z"
+      }
     }
   ]
 }
