@@ -1,6 +1,6 @@
 {
   "modelVersion": "twohit-priority-v1.3.1-position-drag-archived",
-  "updatedAt": "2026-12-05T15:07:30.550Z",
+  "updatedAt": "2026-12-05T15:08:15.132Z",
   "predictions": [
     {
       "id": "115000274-multifactor-v1.1-archived",
@@ -9092,7 +9092,7 @@
     {
       "id": "115000293-twohit-priority-v1.3.1-position-drag-archived",
       "modelVersion": "twohit-priority-v1.3.1-position-drag-archived",
-      "createdAt": "2026-12-05T15:07:30.550Z",
+      "createdAt": "2026-12-05T15:08:15.132Z",
       "target": "next-draw",
       "sourcePeriod": "115000293",
       "sourceDate": "2026-12-04",
