@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "source": "Taiwan Lottery official API",
+  "updatedAt": null,
+  "latestPeriod": null,
+  "historyCount": 0,
+  "recentHistory": [],
+  "predictions": [],
+  "metrics": {
+    "total": {
+      "draws": 0,
+      "averageHits": null
+    },
+    "outOfSample": {
+      "draws": 0,
+      "averageHits": null
+    }
+  },
+  "backfillCursor": "2024-01-01",
+  "modelNotice": "No guaranteed win rate. Predictions are locked before target draw; no future results used."
+}
