@@ -143,6 +143,11 @@ async function fetchLatestAfterDraw(previousPeriod) {
 
 async function main() {
   const data = read();
+  data.history = (data.history || []).sort((a,b)=>Number(a.period)-Number(b.period));
+  data.predictions = data.predictions || [];
+  const beforeSnapshot = JSON.stringify({
+    history:data.history, predictions:data.predictions, backfillCursor:data.backfillCursor
+  });
   const known = new Map(data.history.map(d=>[String(d.period),d]));
   const previousPeriod = data.history.reduce((m,d)=>Number(d.period)>m?Number(d.period):m,0);
   let latest = null;
@@ -197,11 +202,23 @@ async function main() {
     }
   }
   data.metrics = metrics(data.history);
-  data.updatedAt = new Date().toISOString();
   data.latestPeriod = data.history.at(-1)?.period ?? null;
   data.source = "Taiwan Lottery official API only";
   data.modelNotice = "No guaranteed win rate. Predictions are locked before target draw; no future results used.";
+  const afterSnapshot = JSON.stringify({
+    history:data.history, predictions:data.predictions, backfillCursor:data.backfillCursor
+  });
+  if (afterSnapshot !== beforeSnapshot || !data.updatedAt) data.updatedAt = new Date().toISOString();
   write(data);
+  const live = {
+    schemaVersion:1, source:data.source, updatedAt:data.updatedAt,
+    latestPeriod:data.latestPeriod, historyCount:data.history.length,
+    recentHistory:data.history.slice(-100),
+    predictions:data.predictions.slice(-100),
+    metrics:data.metrics, backfillCursor:data.backfillCursor,
+    modelNotice:data.modelNotice
+  };
+  fs.writeFileSync("data/bingo-live.json", JSON.stringify(live, null, 2) + "\n");
   console.log(JSON.stringify({ history:data.history.length, latest:data.latestPeriod, predictions:data.predictions.length, backfillCursor:data.backfillCursor, metrics:data.metrics.outOfSample }));
 }
 main().catch(e=>{ console.error(e); process.exit(1); });
