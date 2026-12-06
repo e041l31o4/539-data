@@ -87,6 +87,30 @@ function parseAuzoPage(html) {
   const unique = [...new Map(rows.map(row => [row.period,row])).values()];
   return unique.sort((a,b)=>Number(a.period)-Number(b.period));
 }
+async function fetchAuzoDate(date) {
+  const compact = date.replace(/-/g, "");
+  const urls = [
+    "https://lotto.auzo.com.tw/bingobingo/list_" + compact + ".html",
+    "https://lotto.auzo.tw/bingobingo/list_" + compact + ".html"
+  ];
+  let lastError;
+  for (const url of urls) {
+    try {
+      const response = await fetch(url, {
+        headers: { "accept":"text/html,application/xhtml+xml", "user-agent":"Mozilla/5.0 (compatible; BingoDataResearch/1.0)" },
+        signal: AbortSignal.timeout(20000)
+      });
+      if (!response.ok) throw new Error("AUZO archive HTTP " + response.status);
+      const html = await response.text();
+      const rows = parseAuzoPage(html).map(row => ({...row,date}));
+      if (!rows.length) throw new Error("AUZO archive parsed zero draws for " + date);
+      return rows;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError || new Error("AUZO archive unavailable for " + date);
+}
 async function fetchAuzoDraws() {
   const urls = [
     "https://lotto.auzo.tw/bingobingo.php",
@@ -248,8 +272,20 @@ async function main() {
       data.lastBackfillCount = rows.length;
       backfillSucceeded = true;
       console.log("Backfill", date, rows.length, "official draws");
-    } catch (e) {
-      console.error("Backfill held at", date, e.message);
+    } catch (officialError) {
+      console.error("Official backfill failed for", date, officialError.message);
+      try {
+        const rows = await fetchAuzoDate(date);
+        for (const row of rows) known.set(row.period, row);
+        data.backfillCursor = addDays(date, 1);
+        data.lastBackfillDate = date;
+        data.lastBackfillCount = rows.length;
+        data.backfillSource = "auzo-third-party";
+        backfillSucceeded = true;
+        console.log("AUZO backfill", date, rows.length, "draws");
+      } catch (auzoError) {
+        console.error("Backfill held at", date, "AUZO:", auzoError.message);
+      }
     }
   }
 
