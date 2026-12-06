@@ -2,21 +2,26 @@ name: Bingo TOP20 official archive and settlement
 
 on:
   schedule:
-    # Taiwan time is UTC+8. Run one minute after each five-minute draw slot.
+    # Taiwan time is UTC+8. Poll one minute after each five-minute draw slot.
     - cron: '1-59/5 * * * *'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: bingo-top20-archive
+  group: bingo-top20-pages
   cancel-in-progress: false
 
 jobs:
-  update:
+  update-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: \${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,16 +29,30 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Fetch official Bingo results, archive prediction, and settle
-        run: node scripts/update-bingo.mjs
-      - name: Commit archive changes
+      - name: Restore previous published archive
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/bingo-data.json
-          if git diff --cached --quiet; then
-            echo "No Bingo archive changes."
-          else
-            git commit -m "bingo: archive official draw and settle TOP20"
-            git push
+          mkdir -p data
+          curl --fail --silent --show-error --location \
+            "https://e041l31o4.github.io/539-data/data/bingo-data.json?ts=$(date +%s)" \
+            -o data/bingo-data.previous.json || true
+          if [ -s data/bingo-data.previous.json ]; then
+            mv data/bingo-data.previous.json data/bingo-data.json
           fi
+      - name: Fetch official results, lock TOP20, backtest, and settle
+        run: node scripts/update-bingo.mjs
+      - name: Prepare complete Pages site
+        run: |
+          mkdir -p _site
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='node_modules' \
+            --exclude='_site' \
+            ./ _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy updated site and Bingo archive
+        id: deployment
+        uses: actions/deploy-pages@v4
