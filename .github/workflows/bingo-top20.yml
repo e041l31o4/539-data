@@ -6,9 +6,11 @@ on:
       - 'scripts/update-bingo.mjs'
       - '.github/workflows/bingo-top20.yml'
   schedule:
-    # Taiwan time 07:03–23:58, about three minutes after each five-minute draw (AUZO data availability).
+    # Taiwan time 07:03–23:58, with a second-minute retry in case GitHub scheduling or AUZO publication is delayed.
     - cron: "3-58/5 0-15 * * *"
+    - cron: "4-59/5 0-15 * * *"
     - cron: "3-58/5 23 * * *"
+    - cron: "4-59/5 23 * * *"
   workflow_dispatch:
 
 permissions:
@@ -29,7 +31,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Sync official draw, AUZO fallback, history, settlement and next TOP20
+      - name: Sync official draw, AUZO fallback, history, settlement and next TOP10
         run: node scripts/update-bingo.mjs
       - name: Commit updated Bingo data
         run: |
