@@ -201,7 +201,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function fetchLatestAfterDraw(previousPeriod) {
   // Keep this GitHub Actions run polling AUZO throughout the five-minute
   // schedule window. GitHub scheduled workflows are not real-time and may be delayed.
-  const deadline = Date.now() + 270000;
+  const deadline = Date.now() + 240000;
   let lastError = null;
   let officialResponded = false;
   let lastSeenPeriod = previousPeriod;
