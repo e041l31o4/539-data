@@ -118,13 +118,36 @@ function metrics(history) {
     disclaimer:"Historical walk-forward results do not establish future predictive advantage. Random TOP20 expectation is 5 hits per draw."};
 }
 
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function fetchLatestAfterDraw(previousPeriod) {
+  let lastError = null;
+  for (let attempt = 0; attempt < 9; attempt++) {
+    try {
+      const res = await getJson(API + "/LatestBingoResult");
+      const latest = normalizeLatest(res);
+      if (latest && (!previousPeriod || Number(latest.period) > Number(previousPeriod))) return latest;
+      if (latest && Number(latest.period) === Number(previousPeriod)) {
+        console.log("Official API still shows previous issue", previousPeriod, "attempt", attempt + 1);
+      } else if (!latest) {
+        console.log("Official latest response not ready; retry", attempt + 1);
+      }
+    } catch (e) {
+      lastError = e;
+      console.error("Official latest retry", attempt + 1, e.message);
+    }
+    if (attempt < 8) await sleep(15000);
+  }
+  if (lastError) console.error("Latest official draw unavailable after retries:", lastError.message);
+  return null;
+}
+
 async function main() {
   const data = read();
   const known = new Map(data.history.map(d=>[String(d.period),d]));
+  const previousPeriod = data.history.reduce((m,d)=>Number(d.period)>m?Number(d.period):m,0);
   let latest = null;
   try {
-    const res = await getJson(API + "/LatestBingoResult");
-    latest = normalizeLatest(res);
+    latest = await fetchLatestAfterDraw(previousPeriod ? String(previousPeriod) : null);
     if (latest) known.set(latest.period, latest);
   } catch (e) { console.error("Latest official draw unavailable:", e.message); }
 
