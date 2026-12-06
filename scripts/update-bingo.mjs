@@ -107,8 +107,8 @@ async function main() {
   let latest = null;
   try {
     const res = await getJson(API + "/LatestBingoResult");
-    const raw = res?.content?.lotteryBingoLatestPost ?? res?.content;
-    latest = normalize(raw);
+    const latestRows = findRows(res?.content ?? res).sort((a,b)=>Number(a.period)-Number(b.period));
+    latest = latestRows.at(-1) ?? normalize(res?.content?.lotteryBingoLatestPost ?? res?.content);
     if (latest) known.set(latest.period, latest);
   } catch (e) { console.error("Latest official draw unavailable:", e.message); }
 
