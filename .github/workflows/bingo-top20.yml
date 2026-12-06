@@ -6,9 +6,9 @@ on:
       - 'scripts/update-bingo.mjs'
       - '.github/workflows/bingo-top20.yml'
   schedule:
-    # Taiwan time 07:08–23:58, about three minutes after each scheduled draw (AUZO data availability).
-    - cron: "8-58/5 0-15 * * *"
-    - cron: "8-58/5 23 * * *"
+    # Taiwan time 07:03–23:58, about three minutes after each five-minute draw (AUZO data availability).
+    - cron: "3-58/5 0-15 * * *"
+    - cron: "3-58/5 23 * * *"
   workflow_dispatch:
 
 permissions:
