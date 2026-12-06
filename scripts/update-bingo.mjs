@@ -244,7 +244,7 @@ async function fetchLatestAfterDraw(previousPeriod) {
 function isBeforeTargetDraw(latest) {
   // Bingo draws are five minutes apart. Fail closed if the source does not
   // provide a trustworthy draw date/time; never fabricate a pre-draw lock.
-  if (!latest?.date || !/^\\d{2}:\\d{2}$/.test(latest?.time || "")) return false;
+  if (!latest?.date || !/^\d{2}:\d{2}$/.test(latest?.time || "")) return false;
   const drawAt = new Date(`${latest.date}T${latest.time}:00+08:00`).getTime();
   if (!Number.isFinite(drawAt)) return false;
   const targetDrawAt = drawAt + 5 * 60 * 1000;
