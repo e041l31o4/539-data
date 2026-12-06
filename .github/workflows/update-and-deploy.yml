@@ -5,6 +5,7 @@ on:
     paths-ignore:
       - 'bingo.html'
       - 'data/bingo-data.json'
+      - 'data/bingo-live.json'
       - 'scripts/update-bingo.mjs'
       - '.github/workflows/bingo-top20.yml'
       - 'data/daily539.json'
