@@ -342,19 +342,34 @@ async function main() {
   const historyByPeriod = new Map(data.history.map(d=>[String(d.period),d]));
   for (const p of data.predictions) {
     const actual = historyByPeriod.get(String(p.targetPeriod));
-    if (actual && p.status !== "settled") {
+    if (actual && p.status !== "settled" && p.status !== "invalid_late_prediction") {
       p.actualNumbers = actual.numbers;
-      p.hitNumbers = p.numbers.filter(n=>actual.numbers.includes(n));
-      p.hitCount = p.hitNumbers.length;
-      if (p.pickSets) {
-        p.pickSetResults = Object.fromEntries(Object.entries(p.pickSets).map(([k,nums]) => {
-          const matched = nums.filter(n=>actual.numbers.includes(n));
-          return [k,{numbers:nums,hitNumbers:matched,hitCount:matched.length}];
-        }));
-      }
+      const baseDraw = historyByPeriod.get(String(p.basedOnPeriod));
+      const lockAt = Date.parse(p.lockedAt || p.generatedAt || "");
+      const baseAt = baseDraw?.date && /^\\d{2}:\\d{2}$/.test(baseDraw?.time || "")
+        ? new Date(`${baseDraw.date}T${baseDraw.time}:00+08:00`).getTime() + 5 * 60 * 1000
+        : NaN;
+      const validPreDraw = Number.isFinite(lockAt) && Number.isFinite(baseAt) && lockAt < baseAt;
+      p.validPreDraw = validPreDraw;
       p.settledAt = new Date().toISOString();
-      p.status = "settled";
       p.resultSource = actual.source;
+      if (!validPreDraw) {
+        p.status = "invalid_late_prediction";
+        p.hitNumbers = [];
+        p.hitCount = null;
+        p.invalidReason = "Prediction was not verifiably locked before the target draw.";
+        delete p.pickSetResults;
+      } else {
+        p.hitNumbers = p.numbers.filter(n=>actual.numbers.includes(n));
+        p.hitCount = p.hitNumbers.length;
+        if (p.pickSets) {
+          p.pickSetResults = Object.fromEntries(Object.entries(p.pickSets).map(([k,nums]) => {
+            const matched = nums.filter(n=>actual.numbers.includes(n));
+            return [k,{numbers:nums,hitNumbers:matched,hitCount:matched.length}];
+          }));
+        }
+        p.status = "settled";
+      }
     }
   }
   data.metrics = metrics(data.history);
