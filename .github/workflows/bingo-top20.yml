@@ -1,66 +1,51 @@
-name: Bingo TOP20 official archive and settlement
+name: Bingo TOP20 official five-minute sync
 
 on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/bingo-top20.yml'
-      - 'scripts/update-bingo.mjs'
       - 'bingo.html'
-      - 'index.html'
+      - 'scripts/update-bingo.mjs'
       - 'data/bingo-data.json'
+      - 'data/bingo-live.json'
+      - '.github/workflows/bingo-top20.yml'
   schedule:
-    # Taiwan time is UTC+8. Poll one minute after each five-minute draw slot.
+    # Bingo draws run 07:05–23:55 Taiwan time.
+    # Poll one minute after each five-minute draw slot.
     - cron: '6-56/5 7-23 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
-  group: 539-pages-deploy
+  group: bingo-data-sync
   cancel-in-progress: false
 
 jobs:
-  update-and-publish:
+  update:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout current official archive
+        uses: actions/checkout@v4
         with:
           ref: main
-      - uses: actions/setup-node@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Restore previous published archive
-        run: |
-          mkdir -p data
-          curl --fail --silent --show-error --location \
-            "https://e041l31o4.github.io/539-data/data/bingo-data.json?ts=$(date +%s)" \
-            -o data/bingo-data.previous.json || true
-          if [ -s data/bingo-data.previous.json ]; then
-            mv data/bingo-data.previous.json data/bingo-data.json
-          fi
-      - name: Fetch official results, lock TOP20, backtest, and settle
+      - name: Fetch latest official draw, lock next TOP20, backfill history, and settle
         run: node scripts/update-bingo.mjs
-      - name: Prepare complete Pages site
+      - name: Commit only changed official Bingo data
         run: |
-          mkdir -p _site
-          rsync -a --delete \
-            --exclude='.git' \
-            --exclude='.github' \
-            --exclude='node_modules' \
-            --exclude='_site' \
-            ./ _site/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - name: Deploy updated site and Bingo archive
-        id: deployment
-        uses: actions/deploy-pages@v4
+          git config user.name "bingo-data-bot"
+          git config user.email "bingo-data-bot@users.noreply.github.com"
+          git add data/bingo-data.json data/bingo-live.json
+          if ! git diff --cached --quiet; then
+            git commit -m "bingo: sync official draw and settle TOP20"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "No new official draw or archive changes; no commit required."
+          fi
