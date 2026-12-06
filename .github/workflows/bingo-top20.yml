@@ -11,7 +11,7 @@ on:
       - 'data/bingo-data.json'
   schedule:
     # Taiwan time is UTC+8. Poll one minute after each five-minute draw slot.
-    - cron: '1-59/5 * * * *'
+    - cron: '6-56/5 7-23 * * *'
   workflow_dispatch:
 
 permissions:
