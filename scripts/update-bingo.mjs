@@ -223,20 +223,30 @@ async function fetchLatestAfterDraw(previousPeriod) {
   }
 
   // The official endpoint has previously returned HTTP 403 from hosted runners.
-  // AUZO is a third-party fallback; every row is validated for a unique 20-number draw.
-  try {
-    const draws = await fetchAuzoDraws();
-    const latest = draws.at(-1);
-    if (!latest) throw new Error("AUZO has no valid latest draw");
-    if (previousPeriod && Number(latest.period) < Number(previousPeriod)) {
-      throw new Error("AUZO latest issue is older than the saved archive");
+  // AUZO is a third-party fallback. Poll it for up to ~45 seconds after draw time,
+  // because its public page can publish a new issue a little later than the draw.
+  let fallbackError = null;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      const draws = await fetchAuzoDraws();
+      const latest = draws.at(-1);
+      if (!latest) throw new Error("AUZO has no valid latest draw");
+      if (previousPeriod && Number(latest.period) <= Number(previousPeriod)) {
+        console.log("AUZO has not published a newer issue yet; retry", attempt + 1, "latest", latest.period, "stored", previousPeriod);
+        if (attempt < 3) await sleep(15000);
+        continue;
+      }
+      return { latest, draws, responded:true, fallback:true };
+    } catch (error) {
+      fallbackError = error;
+      console.error("AUZO fallback attempt failed:", error.message);
+      if (attempt < 3) await sleep(15000);
     }
-    return { latest, draws, responded:true, fallback:true };
-  } catch (fallbackError) {
-    console.error("AUZO fallback unavailable:", fallbackError.message);
-    if (lastError) console.error("Official API last error:", lastError.message);
-    return { latest:null, draws:[], responded };
   }
+  if (fallbackError) console.error("AUZO fallback unavailable:", fallbackError.message);
+  if (lastError) console.error("Official API last error:", lastError.message);
+  return { latest:null, draws:[], responded };
+
 }
 async function main() {
   const data = read();
