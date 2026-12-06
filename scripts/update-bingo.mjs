@@ -121,11 +121,11 @@ function metrics(history) {
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function fetchLatestAfterDraw(previousPeriod) {
   let lastError = null;
-  for (let attempt = 0; attempt < 9; attempt++) {
+  for (let attempt = 0; attempt < 4; attempt++) {
     try {
       const res = await getJson(API + "/LatestBingoResult");
       const latest = normalizeLatest(res);
-      if (latest && (!previousPeriod || Number(latest.period) > Number(previousPeriod))) return latest;
+      if (latest && (!previousPeriod || Number(latest.period) > Number(previousPeriod))) { console.log("Official Bingo latest issue confirmed:", latest.period, latest.date); return latest; }
       if (latest && Number(latest.period) === Number(previousPeriod)) {
         console.log("Official API still shows previous issue", previousPeriod, "attempt", attempt + 1);
       } else if (!latest) {
@@ -135,7 +135,7 @@ async function fetchLatestAfterDraw(previousPeriod) {
       lastError = e;
       console.error("Official latest retry", attempt + 1, e.message);
     }
-    if (attempt < 8) await sleep(15000);
+    if (attempt < 3) await sleep(10000);
   }
   if (lastError) console.error("Latest official draw unavailable after retries:", lastError.message);
   return null;
