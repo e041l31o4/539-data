@@ -20,7 +20,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: 539-pages-deploy
   cancel-in-progress: false
 
 jobs:
