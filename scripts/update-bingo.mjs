@@ -121,15 +121,20 @@ function metrics(history) {
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function fetchLatestAfterDraw(previousPeriod) {
   let lastError = null;
+  let responded = false;
   for (let attempt = 0; attempt < 4; attempt++) {
     try {
       const res = await getJson(API + "/LatestBingoResult");
       const latest = normalizeLatest(res);
-      if (latest && (!previousPeriod || Number(latest.period) > Number(previousPeriod))) { console.log("Official Bingo latest issue confirmed:", latest.period, latest.date); return latest; }
-      if (latest && Number(latest.period) === Number(previousPeriod)) {
-        console.log("Official API still shows previous issue", previousPeriod, "attempt", attempt + 1);
-      } else if (!latest) {
-        console.log("Official latest response not ready; retry", attempt + 1);
+      if (latest) {
+        responded = true;
+        if (!previousPeriod || Number(latest.period) > Number(previousPeriod)) {
+          console.log("Official Bingo latest issue confirmed:", latest.period, latest.date);
+          return { latest, responded:true };
+        }
+        console.log("Official API still shows stored issue", previousPeriod, "attempt", attempt + 1);
+      } else {
+        console.log("Official latest response did not contain a valid draw; retry", attempt + 1);
       }
     } catch (e) {
       lastError = e;
@@ -138,7 +143,7 @@ async function fetchLatestAfterDraw(previousPeriod) {
     if (attempt < 3) await sleep(10000);
   }
   if (lastError) console.error("Latest official draw unavailable after retries:", lastError.message);
-  return null;
+  return { latest:null, responded };
 }
 
 async function main() {
@@ -151,29 +156,38 @@ async function main() {
   const known = new Map(data.history.map(d=>[String(d.period),d]));
   const previousPeriod = data.history.reduce((m,d)=>Number(d.period)>m?Number(d.period):m,0);
   let latest = null;
+  let latestApiResponded = false;
   try {
-    latest = await fetchLatestAfterDraw(previousPeriod ? String(previousPeriod) : null);
+    const result = await fetchLatestAfterDraw(previousPeriod ? String(previousPeriod) : null);
+    latest = result.latest;
+    latestApiResponded = result.responded;
     if (latest) known.set(latest.period, latest);
   } catch (e) { console.error("Latest official draw unavailable:", e.message); }
 
   // One official date page per run: bounded catch-up, oldest date first.
   // A full 2024-to-present import completes progressively while the live poll continues.
+  let backfillSucceeded = false;
   if (data.backfillCursor && data.backfillCursor <= dateTaipei()) {
     const date = data.backfillCursor;
     const url = API + "/BingoResult?openDate=" + date + "&pageNum=1&pageSize=210";
     try {
       const page = await getJson(url);
       const rows = findRows(page?.content ?? page, date);
+      if (!rows.length) throw new Error("Official API returned zero Bingo draws for " + date);
       for (const row of rows) known.set(row.period, row);
       data.backfillCursor = addDays(date, 1);
       data.lastBackfillDate = date;
       data.lastBackfillCount = rows.length;
-      console.log("Backfill", date, rows.length, "draws");
+      backfillSucceeded = true;
+      console.log("Backfill", date, rows.length, "official draws");
     } catch (e) {
       console.error("Backfill held at", date, e.message);
     }
   }
 
+  if (!latestApiResponded && !backfillSucceeded) {
+    throw new Error("Both official Bingo endpoints failed; archive was not updated.");
+  }
   data.history = [...known.values()].sort((a,b)=>Number(a.period)-Number(b.period));
   if (latest) {
     const targetPeriod = String(Number(latest.period)+1);
@@ -208,7 +222,7 @@ async function main() {
   const afterSnapshot = JSON.stringify({
     history:data.history, predictions:data.predictions, backfillCursor:data.backfillCursor
   });
-  if (afterSnapshot !== beforeSnapshot || !data.updatedAt) data.updatedAt = new Date().toISOString();
+  if (afterSnapshot !== beforeSnapshot) data.updatedAt = new Date().toISOString();
   write(data);
   const live = {
     schemaVersion:1, source:data.source, updatedAt:data.updatedAt,
