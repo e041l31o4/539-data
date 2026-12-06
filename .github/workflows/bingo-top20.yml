@@ -41,4 +41,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/bingo-data.json data/bingo-live.json
           git commit -m "bingo: continuous-window sync and pre-draw TOP10 lock"
-          git push
+          # Another manual or scheduled writer may update main while this run is polling.
+          # Rebase before pushing; if the same data files conflict, leave them untouched
+          # and let the next fresh scheduled run rebuild from the latest main.
+          git fetch origin main
+          if ! git rebase origin/main; then
+            git rebase --abort
+            echo "Concurrent data update detected; retrying on the next scheduled run."
+            exit 0
+          fi
+          git push origin HEAD:main
