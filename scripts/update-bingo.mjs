@@ -59,6 +59,60 @@ function normalizeLatest(body) {
   if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return null;
   return d;
 }
+function parseAuzoPage(html) {
+  const text = html
+    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
+    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/\\s+/g, " ");
+  const dateMatch = text.match(/(20\\d{2}-\\d{2}-\\d{2})/);
+  const fallbackDate = dateMatch?.[1] || dateTaipei();
+  const rows = [];
+  const re = /(\\d{9})\\s+(\\d{2}:\\d{2})\\s+((?:\\d{2}\\s+){19}\\d{2})/g;
+  let match;
+  while ((match = re.exec(text)) !== null) {
+    const period = match[1];
+    const numbers = match[3].trim().split(/\\s+/).map(Number);
+    if (numbers.length !== 20 || new Set(numbers).size !== 20 ||
+        numbers.some(n => !Number.isInteger(n) || n < 1 || n > 80)) continue;
+    rows.push({
+      period, date:fallbackDate, time:match[2],
+      numbers:numbers.slice().sort((a,b)=>a-b),
+      orderNumbers:numbers,
+      source:"auzo-third-party"
+    });
+  }
+  const unique = [...new Map(rows.map(row => [row.period,row])).values()];
+  return unique.sort((a,b)=>Number(a.period)-Number(b.period));
+}
+async function fetchAuzoDraws() {
+  const urls = [
+    "https://lotto.auzo.tw/bingobingo.php",
+    "https://lotto.auzo.com.tw/bingobingoV1.php"
+  ];
+  let lastError;
+  for (const url of urls) {
+    try {
+      const response = await fetch(url, {
+        headers: { "accept":"text/html,application/xhtml+xml", "user-agent":"Mozilla/5.0 (compatible; BingoDataResearch/1.0)" },
+        signal: AbortSignal.timeout(20000)
+      });
+      if (!response.ok) throw new Error("AUZO HTTP " + response.status);
+      const html = await response.text();
+      const draws = parseAuzoPage(html);
+      if (!draws.length) throw new Error("AUZO page parsed zero valid 20-number draws");
+      console.log("AUZO backup source returned", draws.length, "draws; latest", draws.at(-1).period);
+      return draws;
+    } catch (error) {
+      lastError = error;
+      console.error("AUZO backup attempt failed:", error.message);
+    }
+  }
+  throw lastError || new Error("AUZO backup source unavailable");
+}
+
 function scoreRanking(history) {
   const windows = [{n:30,w:.40},{n:100,w:.30},{n:500,w:.20},{n:2000,w:.10}];
   const scores = Array.from({length:80},(_,i)=>({n:i+1,score:0}));
@@ -122,7 +176,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function fetchLatestAfterDraw(previousPeriod) {
   let lastError = null;
   let responded = false;
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const res = await getJson(API + "/LatestBingoResult");
       const latest = normalizeLatest(res);
@@ -130,7 +184,7 @@ async function fetchLatestAfterDraw(previousPeriod) {
         responded = true;
         if (!previousPeriod || Number(latest.period) > Number(previousPeriod)) {
           console.log("Official Bingo latest issue confirmed:", latest.period, latest.date);
-          return { latest, responded:true };
+          return { latest, draws:[latest], responded:true };
         }
         console.log("Official API still shows stored issue", previousPeriod, "attempt", attempt + 1);
       } else {
@@ -140,12 +194,25 @@ async function fetchLatestAfterDraw(previousPeriod) {
       lastError = e;
       console.error("Official latest retry", attempt + 1, e.message);
     }
-    if (attempt < 3) await sleep(10000);
+    if (attempt < 1) await sleep(5000);
   }
-  if (lastError) console.error("Latest official draw unavailable after retries:", lastError.message);
-  return { latest:null, responded };
-}
 
+  // The official endpoint has previously returned HTTP 403 from hosted runners.
+  // AUZO is a third-party fallback; every row is validated for a unique 20-number draw.
+  try {
+    const draws = await fetchAuzoDraws();
+    const latest = draws.at(-1);
+    if (!latest) throw new Error("AUZO has no valid latest draw");
+    if (previousPeriod && Number(latest.period) < Number(previousPeriod)) {
+      throw new Error("AUZO latest issue is older than the saved archive");
+    }
+    return { latest, draws, responded:true, fallback:true };
+  } catch (fallbackError) {
+    console.error("AUZO fallback unavailable:", fallbackError.message);
+    if (lastError) console.error("Official API last error:", lastError.message);
+    return { latest:null, draws:[], responded };
+  }
+}
 async function main() {
   const data = read();
   data.history = (data.history || []).sort((a,b)=>Number(a.period)-Number(b.period));
@@ -161,7 +228,8 @@ async function main() {
     const result = await fetchLatestAfterDraw(previousPeriod ? String(previousPeriod) : null);
     latest = result.latest;
     latestApiResponded = result.responded;
-    if (latest) known.set(latest.period, latest);
+    for (const draw of (result.draws || [])) known.set(draw.period, draw);
+    if (result.fallback) data.source = "AUZO third-party fallback; validate against Taiwan Lottery official results";
   } catch (e) { console.error("Latest official draw unavailable:", e.message); }
 
   // One official date page per run: bounded catch-up, oldest date first.
@@ -217,7 +285,9 @@ async function main() {
   }
   data.metrics = metrics(data.history);
   data.latestPeriod = data.history.at(-1)?.period ?? null;
-  data.source = "Taiwan Lottery official API only";
+  data.source = data.history.at(-1)?.source === "auzo-third-party" || data.history.some(d=>d.source==="auzo-third-party")
+    ? "AUZO third-party fallback; validate against Taiwan Lottery official results"
+    : "Taiwan Lottery official API";
   data.modelNotice = "No guaranteed win rate. Predictions are locked before target draw; no future results used.";
   const afterSnapshot = JSON.stringify({
     history:data.history, predictions:data.predictions, backfillCursor:data.backfillCursor
