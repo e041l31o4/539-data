@@ -2,6 +2,11 @@ name: Update 539 history and deploy
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'bingo.html'
+      - 'data/bingo-data.json'
+      - 'scripts/update-bingo.mjs'
+      - '.github/workflows/bingo-top20.yml'
   schedule:
     - cron: "15 14 * * *"
     - cron: "45 14 * * *"
