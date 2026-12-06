@@ -1,60 +1,10 @@
 {
   "schemaVersion": 1,
   "source": "AUZO third-party fallback; validate against Taiwan Lottery official results",
-  "updatedAt": "2026-12-06T07:13:23.442Z",
-  "latestPeriod": "115068915",
-  "historyCount": 3918,
+  "updatedAt": "2026-12-06T07:16:18.540Z",
+  "latestPeriod": "115068916",
+  "historyCount": 3919,
   "recentHistory": [
-    {
-      "period": "113003819",
-      "date": "2024-01-19",
-      "time": "20:45",
-      "numbers": [
-        3,
-        6,
-        7,
-        10,
-        16,
-        32,
-        36,
-        38,
-        39,
-        44,
-        51,
-        55,
-        56,
-        57,
-        65,
-        66,
-        67,
-        70,
-        72,
-        73
-      ],
-      "orderNumbers": [
-        3,
-        6,
-        7,
-        10,
-        16,
-        32,
-        36,
-        38,
-        39,
-        44,
-        51,
-        55,
-        56,
-        57,
-        65,
-        66,
-        67,
-        70,
-        72,
-        73
-      ],
-      "source": "auzo-third-party"
-    },
     {
       "period": "113003820",
       "date": "2024-01-19",
@@ -5004,6 +4954,56 @@
         78
       ],
       "source": "auzo-third-party"
+    },
+    {
+      "period": "115068916",
+      "date": "2026-12-06",
+      "time": "15:15",
+      "numbers": [
+        2,
+        14,
+        19,
+        20,
+        21,
+        22,
+        28,
+        29,
+        30,
+        37,
+        43,
+        45,
+        51,
+        55,
+        57,
+        64,
+        70,
+        71,
+        78,
+        80
+      ],
+      "orderNumbers": [
+        2,
+        14,
+        19,
+        20,
+        21,
+        22,
+        28,
+        29,
+        30,
+        37,
+        43,
+        45,
+        51,
+        55,
+        57,
+        64,
+        70,
+        71,
+        78,
+        80
+      ],
+      "source": "auzo-third-party"
     }
   ],
   "predictions": [
@@ -6902,6 +6902,114 @@
           15
         ]
       },
+      "status": "invalid_late_prediction",
+      "source": "pre-draw-locked",
+      "validPreDraw": false,
+      "actualNumbers": [
+        2,
+        14,
+        19,
+        20,
+        21,
+        22,
+        28,
+        29,
+        30,
+        37,
+        43,
+        45,
+        51,
+        55,
+        57,
+        64,
+        70,
+        71,
+        78,
+        80
+      ],
+      "settledAt": "2026-12-06T07:16:18.460Z",
+      "resultSource": "auzo-third-party",
+      "hitNumbers": [],
+      "hitCount": null,
+      "invalidReason": "Prediction was not verifiably locked before the target draw."
+    },
+    {
+      "targetPeriod": "115068917",
+      "basedOnPeriod": "115068916",
+      "generatedAt": "2026-12-06T07:16:18.459Z",
+      "lockedAt": "2026-12-06T07:16:18.459Z",
+      "modelVersion": "bingo-top10-frequency-ensemble-v3",
+      "numbers": [
+        22,
+        66,
+        65,
+        28,
+        52,
+        61,
+        45,
+        67,
+        15,
+        59
+      ],
+      "top10": [
+        22,
+        66,
+        65,
+        28,
+        52,
+        61,
+        45,
+        67,
+        15,
+        59
+      ],
+      "pickSets": {
+        "3": [
+          22,
+          66,
+          65
+        ],
+        "4": [
+          22,
+          66,
+          65,
+          28
+        ],
+        "5": [
+          22,
+          66,
+          65,
+          28,
+          52
+        ],
+        "6": [
+          22,
+          66,
+          65,
+          28,
+          52,
+          61
+        ],
+        "7": [
+          22,
+          66,
+          65,
+          28,
+          52,
+          61,
+          45
+        ],
+        "8": [
+          22,
+          66,
+          65,
+          28,
+          52,
+          61,
+          45,
+          67
+        ]
+      },
       "status": "pending",
       "source": "pre-draw-locked",
       "validPreDraw": true
@@ -6911,14 +7019,14 @@
     "method": "strict chronological walk-forward; each draw uses only earlier official draws",
     "warmupDraws": 100,
     "total": {
-      "draws": 3818,
-      "averageHits": 4.997642744892614,
+      "draws": 3819,
+      "averageHits": 4.997643362136685,
       "randomExpected": 5,
-      "aboveRandomDrawShare": 0.3742797276060765,
-      "standardError": 0.026965718121463846,
+      "aboveRandomDrawShare": 0.3741817229641267,
+      "standardError": 0.026958656266913024,
       "approximate95CI": [
-        4.944789937374545,
-        5.050495552410683
+        4.944804395853535,
+        5.050482328419835
       ]
     },
     "outOfSample": {
@@ -6932,7 +7040,7 @@
         5.215683185693992
       ]
     },
-    "splitBeforePeriod": "113003135",
+    "splitBeforePeriod": "113003136",
     "disclaimer": "Historical walk-forward results do not establish future predictive advantage. Random TOP20 expectation is 5 hits per draw."
   },
   "backfillCursor": "2024-01-20",
