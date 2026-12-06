@@ -1,6 +1,14 @@
 name: Bingo TOP20 official archive and settlement
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bingo-top20.yml'
+      - 'scripts/update-bingo.mjs'
+      - 'bingo.html'
+      - 'index.html'
+      - 'data/bingo-data.json'
   schedule:
     # Taiwan time is UTC+8. Poll one minute after each five-minute draw slot.
     - cron: '1-59/5 * * * *'
