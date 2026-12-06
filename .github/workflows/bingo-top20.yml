@@ -44,3 +44,5 @@ jobs:
           git add data/bingo-data.json data/bingo-live.json
           git commit -m "bingo: sync draw and lock next TOP20"
           git push
+
+# Manual sync trigger: 2026-12-06 13:23 Asia/Taipei
