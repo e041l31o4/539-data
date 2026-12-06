@@ -1,6 +1,10 @@
 name: Bingo TOP20 five-minute sync
 
 on:
+  push:
+    paths:
+      - 'scripts/update-bingo.mjs'
+      - '.github/workflows/bingo-top20.yml'
   schedule:
     # Taiwan time 07:06–23:56, one minute after each scheduled draw.
     - cron: "6-56/5 0-15 * * *"
