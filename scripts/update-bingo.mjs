@@ -338,6 +338,21 @@ async function main() {
     p.updatedAt = new Date().toISOString();
   }
 
+  // Immediately invalidate any pending pick that was locked at/after its scheduled draw.
+  for (const p of data.predictions) {
+    if (p.status !== "pending") continue;
+    const baseDraw = data.history.find(d=>String(d.period)===String(p.basedOnPeriod));
+    const lockAt = Date.parse(p.lockedAt || p.generatedAt || "");
+    const targetAt = baseDraw?.date && /^\\d{2}:\\d{2}$/.test(baseDraw?.time || "")
+      ? new Date(`${baseDraw.date}T${baseDraw.time}:00+08:00`).getTime() + 5 * 60 * 1000
+      : NaN;
+    if (Number.isFinite(lockAt) && Number.isFinite(targetAt) && lockAt >= targetAt) {
+      p.validPreDraw = false;
+      p.status = "invalid_late_prediction";
+      p.invalidReason = "Prediction was locked at or after the target draw time.";
+    }
+  }
+
   // Settle only when an official result exists for the exact target issue.
   const historyByPeriod = new Map(data.history.map(d=>[String(d.period),d]));
   for (const p of data.predictions) {
