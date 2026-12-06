@@ -56,7 +56,7 @@ function normalizeLatest(body) {
     bigShowOrder: post.bigShowOrder,
     openShowOrder: post.openShowOrder
   }, String(post.dDate ?? "").slice(0,10));
-  if (!d || !/^\\d{4}-\\d{2}-\\d{2}$/.test(d.date)) return null;
+  if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return null;
   return d;
 }
 function scoreRanking(history) {
