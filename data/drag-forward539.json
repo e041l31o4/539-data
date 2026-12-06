@@ -1,6 +1,6 @@
 {
   "version": "position3-forward-v1",
-  "updatedAt": "2026-12-06T03:12:18.152Z",
+  "updatedAt": "2026-12-06T03:12:54.956Z",
   "dataThrough": "2026-12-05",
   "predictions": [
     {
@@ -3386,12 +3386,12 @@
         ],
         "formalHitCount": 0,
         "dragHitCount": 1,
-        "settledAt": "2026-12-06T03:12:18.148Z"
+        "settledAt": "2026-12-06T03:12:54.952Z"
       }
     },
     {
       "id": "115000294-position3-forward-v1",
-      "createdAt": "2026-12-06T03:12:18.152Z",
+      "createdAt": "2026-12-06T03:12:54.956Z",
       "sourcePeriod": "115000294",
       "sourceDate": "2026-12-05",
       "sourceNumbers": [
