@@ -17,14 +17,17 @@ const write = data => {
 };
 const dateTaipei = () => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date());
 const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
-const normalize = raw => {
+const normalize = (raw, fallbackDate = "") => {
   const period = String(raw?.drawTerm ?? raw?.period ?? "").trim();
-  const nums = (raw?.bigShowOrder ?? raw?.drawNumberSize ?? raw?.numbers ?? []).map(Number);
-  const numbers = [...new Set(nums)].filter(n => Number.isInteger(n) && n >= 1 && n <= 80).sort((a,b)=>a-b);
-  if (!period || numbers.length !== 20) return null;
+  const orderNumbers = (raw?.openShowOrder ?? raw?.open_show_order ?? []).map(Number);
+  const numbers = (raw?.bigShowOrder ?? raw?.drawNumberSize ?? raw?.numbers ?? []).map(Number);
+  const clean = [...new Set(numbers)].filter(n => Number.isInteger(n) && n >= 1 && n <= 80).sort((a,b)=>a-b);
+  if (!period || clean.length !== 20 || orderNumbers.length !== 20 ||
+      new Set(orderNumbers).size !== 20 || orderNumbers.some(n => !Number.isInteger(n) || n < 1 || n > 80) ||
+      clean.some(n => !orderNumbers.includes(n))) return null;
   return {
-    period, date: String(raw?.dDate ?? raw?.openDate ?? raw?.lotteryDate ?? "").slice(0,19),
-    numbers, orderNumbers: (raw?.openShowOrder ?? nums).map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=80),
+    period, date: String(raw?.dDate ?? raw?.lotteryDate ?? fallbackDate).slice(0,10),
+    numbers: clean, orderNumbers,
     source: "taiwanlottery-official-api"
   };
 };
@@ -35,12 +38,26 @@ async function getJson(url) {
   if (body?.rtCode !== undefined && Number(body.rtCode) !== 0) throw new Error("Official API rtCode=" + body.rtCode);
   return body;
 }
-function findRows(value, out=[]) {
+function findRows(value, fallbackDate = "", out = []) {
   if (!value || typeof value !== "object") return out;
-  if (Array.isArray(value)) { for (const v of value) findRows(v,out); return out; }
-  if (value.drawTerm || value.period) { const d=normalize(value); if(d) out.push(d); }
-  for (const v of Object.values(value)) if (v && typeof v === "object") findRows(v,out);
+  if (Array.isArray(value)) { for (const v of value) findRows(v, fallbackDate, out); return out; }
+  if (value.drawTerm && value.bigShowOrder) {
+    const d = normalize(value, fallbackDate);
+    if (d) out.push(d);
+  }
+  for (const v of Object.values(value)) if (v && typeof v === "object") findRows(v, fallbackDate, out);
   return out;
+}
+function normalizeLatest(body) {
+  const post = body?.content?.lotteryBingoLatestPost;
+  if (!post) return null;
+  const d = normalize({
+    drawTerm: post.drawTerm,
+    bigShowOrder: post.bigShowOrder,
+    openShowOrder: post.openShowOrder
+  }, String(post.dDate ?? "").slice(0,10));
+  if (!d || !/^\\d{4}-\\d{2}-\\d{2}$/.test(d.date)) return null;
+  return d;
 }
 function scoreRanking(history) {
   const windows = [{n:30,w:.40},{n:100,w:.30},{n:500,w:.20},{n:2000,w:.10}];
@@ -107,8 +124,7 @@ async function main() {
   let latest = null;
   try {
     const res = await getJson(API + "/LatestBingoResult");
-    const latestRows = findRows(res?.content ?? res).sort((a,b)=>Number(a.period)-Number(b.period));
-    latest = latestRows.at(-1) ?? normalize(res?.content?.lotteryBingoLatestPost ?? res?.content);
+    latest = normalizeLatest(res);
     if (latest) known.set(latest.period, latest);
   } catch (e) { console.error("Latest official draw unavailable:", e.message); }
 
@@ -119,7 +135,7 @@ async function main() {
     const url = API + "/BingoResult?openDate=" + date + "&pageNum=1&pageSize=210";
     try {
       const page = await getJson(url);
-      const rows = findRows(page?.content ?? page);
+      const rows = findRows(page?.content ?? page, date);
       for (const row of rows) known.set(row.period, row);
       data.backfillCursor = addDays(date, 1);
       data.lastBackfillDate = date;
