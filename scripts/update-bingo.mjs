@@ -1,6 +1,7 @@
 import fs from "node:fs";
 
-// Sync official Bingo results first; use AUZO as a validated third-party fallback when blocked.\nconst API = "https://api.taiwanlottery.com/TLCAPIWeB/Lottery";
+// Sync official Bingo results first; use AUZO as a validated third-party fallback when blocked.
+const API = "https://api.taiwanlottery.com/TLCAPIWeB/Lottery";
 const FILE = "data/bingo-data.json";
 const START_DATE = "2024-01-01";
 const TZ = "Asia/Taipei";
@@ -61,20 +62,20 @@ function normalizeLatest(body) {
 }
 function parseAuzoPage(html) {
   const text = html
-    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&amp;/gi, "&")
-    .replace(/\\s+/g, " ");
-  const dateMatch = text.match(/(20\\d{2}-\\d{2}-\\d{2})/);
+    .replace(/\s+/g, " ");
+  const dateMatch = text.match(/(20\d{2}-\d{2}-\d{2})/);
   const fallbackDate = dateMatch?.[1] || dateTaipei();
   const rows = [];
-  const re = /(\\d{9})\\s+(\\d{2}:\\d{2})\\s+((?:\\d{2}\\s+){19}\\d{2})/g;
+  const re = /(\d{9})\s+(\d{2}:\d{2})\s+((?:\d{2}\s+){19}\d{2})/g;
   let match;
   while ((match = re.exec(text)) !== null) {
     const period = match[1];
-    const numbers = match[3].trim().split(/\\s+/).map(Number);
+    const numbers = match[3].trim().split(/\s+/).map(Number);
     if (numbers.length !== 20 || new Set(numbers).size !== 20 ||
         numbers.some(n => !Number.isInteger(n) || n < 1 || n > 80)) continue;
     rows.push({
