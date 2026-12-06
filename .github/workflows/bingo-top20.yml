@@ -6,11 +6,11 @@ on:
       - 'scripts/update-bingo.mjs'
       - '.github/workflows/bingo-top20.yml'
   schedule:
-    # Taiwan time 07:03–23:58, with a second-minute retry in case GitHub scheduling or AUZO publication is delayed.
+    # Taiwan time 07:02–23:57, with a retry one minute later if AUZO publication is delayed.
+    - cron: "2-57/5 0-15 * * *"
     - cron: "3-58/5 0-15 * * *"
-    - cron: "4-59/5 0-15 * * *"
+    - cron: "2-57/5 23 * * *"
     - cron: "3-58/5 23 * * *"
-    - cron: "4-59/5 23 * * *"
   workflow_dispatch:
 
 permissions:
