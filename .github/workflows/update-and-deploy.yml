@@ -7,6 +7,13 @@ on:
       - 'data/bingo-data.json'
       - 'scripts/update-bingo.mjs'
       - '.github/workflows/bingo-top20.yml'
+      - 'data/daily539.json'
+      - 'data/predictions539.json'
+      - 'data/model-backtest539.json'
+      - 'data/combo-objective-lab539.json'
+      - 'data/drag-links539.json'
+      - 'data/drag-validation539.json'
+      - 'data/drag-forward539.json'
   schedule:
     - cron: "15 14 * * *"
     - cron: "45 14 * * *"
