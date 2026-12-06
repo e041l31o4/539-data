@@ -1,52 +1,21 @@
-name: Bingo TOP20 official five-minute sync
+name: Bingo TOP20 manual diagnostic
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'bingo.html'
-      - 'scripts/update-bingo.mjs'
-      - 'data/bingo-data.json'
-      - 'data/bingo-live.json'
-      - '.github/workflows/bingo-top20.yml'
-  schedule:
-    # GitHub cron is UTC. Taiwan time is UTC+8.
-    # Poll one minute after each draw: Taiwan 07:06–23:56.
-    - cron: '6-56/5 0-15 * * *'
-    - cron: '6-56/5 23 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
-concurrency:
-  group: bingo-data-sync
-  cancel-in-progress: false
-
 jobs:
-  update:
+  diagnostic:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 3
     steps:
-      - name: Checkout current official archive
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Fetch latest official draw, lock next TOP20, backfill history, and settle
+      - name: Diagnostic only — official API may block GitHub runner IPs
         run: node scripts/update-bingo.mjs
-      - name: Commit only changed official Bingo data
-        run: |
-          git config user.name "bingo-data-bot"
-          git config user.email "bingo-data-bot@users.noreply.github.com"
-          git add data/bingo-data.json data/bingo-live.json
-          if ! git diff --cached --quiet; then
-            git commit -m "bingo: sync official draw and settle TOP20"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          else
-            echo "No new official draw or archive changes; no commit required."
-          fi
