@@ -205,12 +205,14 @@ async function fetchLatestAfterDraw(previousPeriod) {
   let lastError = null;
   let officialResponded = false;
   let lastSeenPeriod = previousPeriod;
+  let lastKnownDraw = null;
   while (Date.now() < deadline) {
     try {
       const draws = await fetchAuzoDraws();
       const latest = draws.at(-1);
       if (!latest) throw new Error("AUZO has no valid latest draw");
       lastSeenPeriod = latest.period;
+      lastKnownDraw = latest;
       if (!previousPeriod || Number(latest.period) > Number(previousPeriod)) {
         console.log("AUZO confirmed new issue:", latest.period, latest.date, latest.time);
         return { latest, draws, responded:true, fallback:false, source:"auzo-primary" };
@@ -238,7 +240,7 @@ async function fetchLatestAfterDraw(previousPeriod) {
   }
   console.log("No newer draw found during polling window; last AUZO period:", lastSeenPeriod);
   if (lastError) console.error("Last AUZO error:", lastError.message);
-  return { latest:null, draws:[], responded:officialResponded };
+  return { latest:lastKnownDraw, draws:[], responded:Boolean(lastKnownDraw || officialResponded), fallback:false, source:lastKnownDraw ? "auzo-primary" : "unavailable" };
 }
 
 function isBeforeTargetDraw(latest) {
@@ -270,40 +272,10 @@ async function main() {
     if (result.fallback) data.source = "AUZO third-party fallback; validate against Taiwan Lottery official results";
   } catch (e) { console.error("Latest official draw unavailable:", e.message); }
 
-  // One official date page per run: bounded catch-up, oldest date first.
-  // A full 2024-to-present import completes progressively while the live poll continues.
-  let backfillSucceeded = false;
-  if (data.backfillCursor && data.backfillCursor <= dateTaipei()) {
-    const date = data.backfillCursor;
-    const url = API + "/BingoResult?openDate=" + date + "&pageNum=1&pageSize=210";
-    try {
-      const page = await getJson(url);
-      const rows = findRows(page?.content ?? page, date);
-      if (!rows.length) throw new Error("Official API returned zero Bingo draws for " + date);
-      for (const row of rows) known.set(row.period, row);
-      data.backfillCursor = addDays(date, 1);
-      data.lastBackfillDate = date;
-      data.lastBackfillCount = rows.length;
-      backfillSucceeded = true;
-      console.log("Backfill", date, rows.length, "official draws");
-    } catch (officialError) {
-      console.error("Official backfill failed for", date, officialError.message);
-      try {
-        const rows = await fetchAuzoDate(date);
-        for (const row of rows) known.set(row.period, row);
-        data.backfillCursor = addDays(date, 1);
-        data.lastBackfillDate = date;
-        data.lastBackfillCount = rows.length;
-        data.backfillSource = "auzo-third-party";
-        backfillSucceeded = true;
-        console.log("AUZO backfill", date, rows.length, "draws");
-      } catch (auzoError) {
-        console.error("Backfill held at", date, "AUZO:", auzoError.message);
-      }
-    }
-  }
+  // Historical backfill is intentionally kept out of the live polling path.
+  // Live sync must finish and publish quickly without unrelated archive requests.
 
-  if (!latestApiResponded && !backfillSucceeded) {
+  if (!latestApiResponded) {
     throw new Error("Both official Bingo endpoints failed; archive was not updated.");
   }
   data.history = [...known.values()].sort((a,b)=>Number(a.period)-Number(b.period));
