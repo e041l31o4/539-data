@@ -61,27 +61,44 @@ function scoreRanking(history) {
 const hits = (pick, actual) => pick.filter(n=>actual.includes(n)).length;
 function metrics(history) {
   const minTrain = 100;
-  const split = Math.max(minTrain+1, Math.floor(history.length*.8));
+  const split = Math.floor(history.length * .8);
+  const windows = [30,100,500,2000];
+  const weights = [.40,.30,.20,.10];
+  const counts = windows.map(() => Array(81).fill(0));
   const all = [], oos = [];
-  for (let i=minTrain; i<history.length; i++) {
-    const pick = scoreRanking(history.slice(0,i)).slice(0,20);
-    const h = hits(pick, history[i].numbers);
-    const row = { period: history[i].period, hit: h };
-    all.push(row);
-    if (i >= split) oos.push(row);
+  for (let i=0; i<history.length; i++) {
+    if (i >= minTrain) {
+      const ranked = Array.from({length:80},(_,j) => {
+        const n=j+1;
+        let score=0;
+        for(let k=0;k<windows.length;k++) {
+          const sampleSize=Math.min(windows[k],i);
+          score += weights[k] * ((counts[k][n]+20)/(sampleSize+80));
+        }
+        return {n,score};
+      }).sort((x,y)=>y.score-x.score || x.n-y.n).slice(0,20).map(x=>x.n);
+      const h = hits(ranked, history[i].numbers);
+      const row = {period:history[i].period,hit:h};
+      all.push(row);
+      if(i>=split)oos.push(row);
+    }
+    // Maintain rolling windows for the next issue. No future draw enters a score.
+    for(let k=0;k<windows.length;k++) {
+      if(i>=windows[k]) for(const n of history[i-windows[k]].numbers) counts[k][n]--;
+      for(const n of history[i].numbers) counts[k][n]++;
+    }
   }
   const summarize = rows => {
     const avg = rows.length ? rows.reduce((s,x)=>s+x.hit,0)/rows.length : null;
     const above = rows.length ? rows.filter(x=>x.hit>5).length/rows.length : null;
     const variance = rows.length>1 ? rows.reduce((s,x)=>s+(x.hit-avg)**2,0)/(rows.length-1) : null;
     const se = variance===null ? null : Math.sqrt(variance/rows.length);
-    return { draws:rows.length, averageHits:avg, randomExpected:5, aboveRandomDrawShare:above, standardError:se,
-      approximate95CI: se===null ? null : [avg-1.96*se,avg+1.96*se] };
+    return {draws:rows.length,averageHits:avg,randomExpected:5,aboveRandomDrawShare:above,standardError:se,
+      approximate95CI:se===null?null:[avg-1.96*se,avg+1.96*se]};
   };
-  return { method:"strict chronological walk-forward; each draw uses only earlier official draws", warmupDraws:minTrain,
-    total: summarize(all), outOfSample: summarize(oos),
-    splitBeforePeriod: history[split]?.period ?? null,
-    disclaimer:"Historical walk-forward results do not establish future predictive advantage. Random TOP20 expectation is 5 hits per draw." };
+  return {method:"strict chronological walk-forward; each draw uses only earlier official draws",warmupDraws:minTrain,
+    total:summarize(all),outOfSample:summarize(oos),splitBeforePeriod:history[split]?.period??null,
+    disclaimer:"Historical walk-forward results do not establish future predictive advantage. Random TOP20 expectation is 5 hits per draw."};
 }
 
 async function main() {
