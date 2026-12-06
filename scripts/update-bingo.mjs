@@ -1,6 +1,6 @@
 import fs from "node:fs";
 
-const API = "https://api.taiwanlottery.com/TLCAPIWeB/Lottery";
+// Sync official Bingo results first; use AUZO as a validated third-party fallback when blocked.\nconst API = "https://api.taiwanlottery.com/TLCAPIWeB/Lottery";
 const FILE = "data/bingo-data.json";
 const START_DATE = "2024-01-01";
 const TZ = "Asia/Taipei";
