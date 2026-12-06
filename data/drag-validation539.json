@@ -1,80 +1,80 @@
 {
   "version": "dplus1-formal-vs-position3-v1",
-  "dataThrough": "2026-12-04",
-  "trainThrough": "2021-02-26",
-  "testFrom": "2021-02-27",
-  "testPairs": 1516,
+  "dataThrough": "2026-12-05",
+  "trainThrough": "2021-02-27",
+  "testFrom": "2021-03-01",
+  "testPairs": 1517,
   "method": "Exact D -> D+1 calendar-day pairs only. Expanding walk-forward. Formal multifactor weights match production: link 0, trend .30, omission .08, advanced .10. Position-3 drag uses only earlier D->D+1 pairs. Random reference is hypergeometric.",
   "randomBaseline": {
     "avgHits": 0.6410256410256411,
     "atLeast1": 0.5167127798706747
   },
   "formalMultifactor": {
-    "pairs": 1516,
-    "avgHits": 0.66688654353562,
-    "atLeast1": 0.5296833773087071,
-    "atLeast2": 0.12730870712401055,
-    "atLeast3": 0.009894459102902375
+    "pairs": 1517,
+    "avgHits": 0.6664469347396177,
+    "atLeast1": 0.5293342122610415,
+    "atLeast2": 0.12722478576137114,
+    "atLeast3": 0.00988793671720501
   },
   "position3DragTop5": {
-    "pairs": 1516,
-    "avgHits": 0.6688654353562006,
-    "atLeast1": 0.5415567282321899,
-    "atLeast2": 0.11873350923482849,
-    "atLeast3": 0.008575197889182058
+    "pairs": 1517,
+    "avgHits": 0.6697429136453527,
+    "atLeast1": 0.5418589321028345,
+    "atLeast2": 0.11931443638760712,
+    "atLeast3": 0.008569545154911009
   },
   "pairedComparison": {
-    "pairs": 1516,
-    "avgHitsDifference": 0.001978891820580475,
+    "pairs": 1517,
+    "avgHitsDifference": 0.0032959789057350032,
     "avgHitsDifference95CI": {
-      "low": -0.05013192612137203,
-      "high": 0.05343007915567282,
+      "low": -0.049439683586025046,
+      "high": 0.055372445616348055,
       "replicates": 5000,
       "blockLength": 7
     },
-    "atLeast1Difference": 0.011873350923482849,
+    "atLeast1Difference": 0.012524719841793012,
     "atLeast1Difference95CI": {
-      "low": -0.02308707124010554,
-      "high": 0.047493403693931395,
+      "low": -0.02241265655899802,
+      "high": 0.04812129202373105,
       "replicates": 5000,
       "blockLength": 7
     },
     "mcnemar": {
       "dragOnly": 355,
-      "formalOnly": 337,
-      "discordant": 692,
-      "exactTwoSidedP": 0.518151427915247
+      "formalOnly": 336,
+      "discordant": 691,
+      "exactTwoSidedP": 0.4935280496453711
     },
     "interpretation": "Paired same-date comparison. Confidence intervals use circular moving-block bootstrap (7 adjacent calendar-day pairs, 5000 replicates) to reduce serial-dependence underestimation. McNemar exact test compares discordant at-least-one-hit outcomes."
   },
   "bySelectionSize": {
     "3": {
       "formal": {
-        "pairs": 1516,
-        "avgHits": 0.39577836411609496,
-        "atLeast1": 0.35092348284960423,
-        "atLeast2": 0.044195250659630606,
-        "atLeast3": 0.0006596306068601583
+        "pairs": 1517,
+        "avgHits": 0.39551746868820037,
+        "atLeast1": 0.35069215557020433,
+        "atLeast2": 0.044166117336849046,
+        "atLeast3": 0.0006591957811470006
       },
       "position3Drag": {
-        "pairs": 1516,
-        "avgHits": 0.3766490765171504,
-        "atLeast1": 0.3423482849604222,
-        "atLeast2": 0.03430079155672823,
+        "pairs": 1517,
+        "avgHits": 0.37771918259723136,
+        "atLeast1": 0.34212261041529335,
+        "atLeast2": 0.035596572181938034,
         "atLeast3": 0
       },
       "paired": {
-        "avgHitsDifference": -0.01912928759894459,
+        "avgHitsDifference": -0.017798286090969017,
         "avgHitsDifference95CI": {
-          "low": -0.060026385224274406,
-          "high": 0.021767810026385226,
+          "low": -0.05800922874093606,
+          "high": 0.02241265655899802,
           "replicates": 5000,
           "blockLength": 7
         },
-        "atLeast1Difference": -0.008575197889182058,
+        "atLeast1Difference": -0.008569545154911009,
         "atLeast1Difference95CI": {
-          "low": -0.04287598944591029,
-          "high": 0.026385224274406333,
+          "low": -0.04284772577455504,
+          "high": 0.026367831245880026,
           "replicates": 5000,
           "blockLength": 7
         },
@@ -87,68 +87,68 @@
     },
     "5": {
       "formal": {
-        "pairs": 1516,
-        "avgHits": 0.66688654353562,
-        "atLeast1": 0.5296833773087071,
-        "atLeast2": 0.12730870712401055,
-        "atLeast3": 0.009894459102902375
+        "pairs": 1517,
+        "avgHits": 0.6664469347396177,
+        "atLeast1": 0.5293342122610415,
+        "atLeast2": 0.12722478576137114,
+        "atLeast3": 0.00988793671720501
       },
       "position3Drag": {
-        "pairs": 1516,
-        "avgHits": 0.6688654353562006,
-        "atLeast1": 0.5415567282321899,
-        "atLeast2": 0.11873350923482849,
-        "atLeast3": 0.008575197889182058
+        "pairs": 1517,
+        "avgHits": 0.6697429136453527,
+        "atLeast1": 0.5418589321028345,
+        "atLeast2": 0.11931443638760712,
+        "atLeast3": 0.008569545154911009
       },
       "paired": {
-        "avgHitsDifference": 0.001978891820580475,
+        "avgHitsDifference": 0.0032959789057350032,
         "avgHitsDifference95CI": {
-          "low": -0.04947229551451187,
-          "high": 0.052770448548812667,
+          "low": -0.04878048780487805,
+          "high": 0.05405405405405406,
           "replicates": 5000,
           "blockLength": 7
         },
-        "atLeast1Difference": 0.011873350923482849,
+        "atLeast1Difference": 0.012524719841793012,
         "atLeast1Difference95CI": {
-          "low": -0.023746701846965697,
-          "high": 0.04617414248021108,
+          "low": -0.023071852340145024,
+          "high": 0.04812129202373105,
           "replicates": 5000,
           "blockLength": 7
         },
         "mcnemar": {
           "dragOnly": 355,
-          "formalOnly": 337,
-          "exactTwoSidedP": 0.518151427915247
+          "formalOnly": 336,
+          "exactTwoSidedP": 0.4935280496453711
         }
       }
     },
     "10": {
       "formal": {
-        "pairs": 1516,
-        "avgHits": 1.2730870712401055,
-        "atLeast1": 0.7908970976253298,
-        "atLeast2": 0.39050131926121373,
-        "atLeast3": 0.08641160949868074
+        "pairs": 1517,
+        "avgHits": 1.2722478576137113,
+        "atLeast1": 0.7903757415952538,
+        "atLeast2": 0.3902439024390244,
+        "atLeast3": 0.08635464733025709
       },
       "position3Drag": {
-        "pairs": 1516,
-        "avgHits": 1.2948548812664908,
-        "atLeast1": 0.8073878627968337,
-        "atLeast2": 0.39116094986807387,
-        "atLeast3": 0.08641160949868074
+        "pairs": 1517,
+        "avgHits": 1.2940013183915622,
+        "atLeast1": 0.8068556361239289,
+        "atLeast2": 0.3909030982201714,
+        "atLeast3": 0.08635464733025709
       },
       "paired": {
-        "avgHitsDifference": 0.021767810026385226,
+        "avgHitsDifference": 0.021753460777851022,
         "avgHitsDifference95CI": {
-          "low": -0.04287598944591029,
-          "high": 0.08377308707124011,
+          "low": -0.043506921555702044,
+          "high": 0.08635464733025709,
           "replicates": 5000,
           "blockLength": 7
         },
-        "atLeast1Difference": 0.016490765171503958,
+        "atLeast1Difference": 0.016479894528675015,
         "atLeast1Difference95CI": {
-          "low": -0.014511873350923483,
-          "high": 0.048153034300791556,
+          "low": -0.013843111404087014,
+          "high": 0.047462096242584045,
           "replicates": 5000,
           "blockLength": 7
         },
@@ -410,16 +410,16 @@
       "ge1": 32,
       "blocks": [
         {
-          "samples": 18,
-          "atLeast1": 0.3888888888888889
+          "samples": 19,
+          "atLeast1": 0.3684210526315789
         },
         {
           "samples": 25,
-          "atLeast1": 0.4
+          "atLeast1": 0.44
         },
         {
-          "samples": 20,
-          "atLeast1": 0.75
+          "samples": 19,
+          "atLeast1": 0.7368421052631579
         }
       ],
       "avgHits": 0.5714285714285714,
@@ -493,7 +493,7 @@
     },
     {
       "trigger": 26,
-      "samples": 54,
+      "samples": 55,
       "hits": 34,
       "ge1": 27,
       "blocks": [
@@ -506,12 +506,12 @@
           "atLeast1": 0.45
         },
         {
-          "samples": 19,
-          "atLeast1": 0.5263157894736842
+          "samples": 20,
+          "atLeast1": 0.5
         }
       ],
-      "avgHits": 0.6296296296296297,
-      "atLeast1": 0.5
+      "avgHits": 0.6181818181818182,
+      "atLeast1": 0.4909090909090909
     },
     {
       "trigger": 11,
@@ -626,8 +626,8 @@
     {
       "trigger": 9,
       "samples": 30,
-      "hits": 18,
-      "ge1": 16,
+      "hits": 20,
+      "ge1": 17,
       "blocks": [
         {
           "samples": 9,
@@ -635,15 +635,15 @@
         },
         {
           "samples": 10,
-          "atLeast1": 0.6
+          "atLeast1": 0.7
         },
         {
           "samples": 11,
           "atLeast1": 0.45454545454545453
         }
       ],
-      "avgHits": 0.6,
-      "atLeast1": 0.5333333333333333
+      "avgHits": 0.6666666666666666,
+      "atLeast1": 0.5666666666666667
     },
     {
       "trigger": 30,
