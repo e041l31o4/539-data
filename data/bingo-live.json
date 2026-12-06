@@ -6578,7 +6578,7 @@
           36
         ]
       },
-      "status": "settled",
+      "status": "invalid_late_prediction",
       "source": "pre-draw-locked",
       "actualNumbers": [
         1,
@@ -6602,103 +6602,12 @@
         78,
         80
       ],
-      "hitNumbers": [
-        20,
-        66,
-        52
-      ],
-      "hitCount": 3,
-      "pickSetResults": {
-        "3": {
-          "numbers": [
-            20,
-            66,
-            28
-          ],
-          "hitNumbers": [
-            20,
-            66
-          ],
-          "hitCount": 2
-        },
-        "4": {
-          "numbers": [
-            20,
-            66,
-            28,
-            19
-          ],
-          "hitNumbers": [
-            20,
-            66
-          ],
-          "hitCount": 2
-        },
-        "5": {
-          "numbers": [
-            20,
-            66,
-            28,
-            19,
-            65
-          ],
-          "hitNumbers": [
-            20,
-            66
-          ],
-          "hitCount": 2
-        },
-        "6": {
-          "numbers": [
-            20,
-            66,
-            28,
-            19,
-            65,
-            77
-          ],
-          "hitNumbers": [
-            20,
-            66
-          ],
-          "hitCount": 2
-        },
-        "7": {
-          "numbers": [
-            20,
-            66,
-            28,
-            19,
-            65,
-            77,
-            43
-          ],
-          "hitNumbers": [
-            20,
-            66
-          ],
-          "hitCount": 2
-        },
-        "8": {
-          "numbers": [
-            20,
-            66,
-            28,
-            19,
-            65,
-            77,
-            43,
-            36
-          ],
-          "hitNumbers": [
-            20,
-            66
-          ],
-          "hitCount": 2
-        }
-      },
+      "hitNumbers": [],
+      "hitCount": null,
       "settledAt": "2026-12-06T05:40:10.080Z",
-      "resultSource": "auzo-third-party"
+      "resultSource": "auzo-third-party",
+      "validPreDraw": false,
+      "invalidReason": "Prediction was generated after the scheduled target draw; excluded from valid pre-draw statistics."
     },
     {
       "targetPeriod": "115068898",
