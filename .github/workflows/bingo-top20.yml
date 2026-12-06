@@ -1,4 +1,4 @@
-name: Bingo TOP20 five-minute sync
+name: Bingo TOP10 continuous-window sync
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
       - 'scripts/update-bingo.mjs'
       - '.github/workflows/bingo-top20.yml'
   schedule:
-    # Taiwan time 07:02–23:57, with a retry one minute later if AUZO publication is delayed.
+    # GitHub minimum scheduled interval is five minutes; each run polls AUZO for up to 4m30s.
     - cron: "2-57/5 0-15 * * *"
     - cron: "3-58/5 0-15 * * *"
     - cron: "2-57/5 23 * * *"
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Sync official draw, AUZO fallback, history, settlement and next TOP10
+      - name: Poll AUZO, sync draw history, settle previous issue and lock next TOP10
         run: node scripts/update-bingo.mjs
       - name: Commit updated Bingo data
         run: |
@@ -42,8 +42,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/bingo-data.json data/bingo-live.json
-          git commit -m "bingo: sync draw and lock next TOP20"
+          git commit -m "bingo: continuous-window sync and pre-draw TOP10 lock"
           git push
-
-# Manual sync trigger: 2026-12-06 13:23 Asia/Taipei
-# Manual sync trigger: 2026-12-06 13:xx Asia/Taipei
