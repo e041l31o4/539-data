@@ -199,53 +199,56 @@ function metrics(history) {
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function fetchLatestAfterDraw(previousPeriod) {
-  // AUZO is the primary live source, as requested. It typically publishes a draw
-  // shortly after the scheduled draw time, so poll it first.
-  let auzoError = null;
-  for (let attempt = 0; attempt < 5; attempt++) {
+  // Keep this GitHub Actions run polling AUZO throughout the five-minute
+  // schedule window. GitHub scheduled workflows are not real-time and may be delayed.
+  const deadline = Date.now() + 270000;
+  let lastError = null;
+  let officialResponded = false;
+  let lastSeenPeriod = previousPeriod;
+  while (Date.now() < deadline) {
     try {
       const draws = await fetchAuzoDraws();
       const latest = draws.at(-1);
       if (!latest) throw new Error("AUZO has no valid latest draw");
+      lastSeenPeriod = latest.period;
       if (!previousPeriod || Number(latest.period) > Number(previousPeriod)) {
-        console.log("AUZO primary source confirmed latest issue:", latest.period, latest.date);
+        console.log("AUZO confirmed new issue:", latest.period, latest.date, latest.time);
         return { latest, draws, responded:true, fallback:false, source:"auzo-primary" };
       }
-      console.log("AUZO has not published a newer issue yet; retry", attempt + 1,
-        "latest", latest.period, "stored", previousPeriod);
     } catch (error) {
-      auzoError = error;
-      console.error("AUZO primary attempt failed:", error.message);
+      lastError = error;
+      console.error("AUZO polling attempt failed:", error.message);
     }
-    if (attempt < 4) await sleep(12000);
+    await sleep(Math.min(15000, Math.max(1000, deadline - Date.now())));
   }
 
-  // Official Taiwan Lottery API is retained as a secondary source if AUZO is
-  // temporarily unavailable. It is not the primary live feed.
-  let officialError = null;
-  let officialResponded = false;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const res = await getJson(API + "/LatestBingoResult");
-      const latest = normalizeLatest(res);
-      if (latest) {
-        officialResponded = true;
-        if (!previousPeriod || Number(latest.period) > Number(previousPeriod)) {
-          console.log("Official API secondary source confirmed issue:", latest.period, latest.date);
-          return { latest, draws:[latest], responded:true, fallback:true, source:"official-secondary" };
-        }
-        console.log("Official API still shows stored issue", previousPeriod, "attempt", attempt + 1);
+  // A single official API check is a fallback only; AUZO remains primary.
+  try {
+    const res = await getJson(API + "/LatestBingoResult");
+    const official = normalizeLatest(res);
+    if (official) {
+      officialResponded = true;
+      if (!previousPeriod || Number(official.period) > Number(previousPeriod)) {
+        console.log("Official API fallback confirmed issue:", official.period);
+        return { latest:official, draws:[official], responded:true, fallback:true, source:"official-secondary" };
       }
-    } catch (error) {
-      officialError = error;
-      console.error("Official API secondary attempt failed:", error.message);
     }
-    if (attempt < 1) await sleep(5000);
+  } catch (error) {
+    console.error("Official API fallback failed:", error.message);
   }
-
-  if (auzoError) console.error("AUZO primary source last error:", auzoError.message);
-  if (officialError) console.error("Official API secondary source last error:", officialError.message);
+  console.log("No newer draw found during polling window; last AUZO period:", lastSeenPeriod);
+  if (lastError) console.error("Last AUZO error:", lastError.message);
   return { latest:null, draws:[], responded:officialResponded };
+}
+
+function isBeforeTargetDraw(latest) {
+  // Bingo draws are five minutes apart. Fail closed if the source does not
+  // provide a trustworthy draw date/time; never fabricate a pre-draw lock.
+  if (!latest?.date || !/^\\d{2}:\\d{2}$/.test(latest?.time || "")) return false;
+  const drawAt = new Date(`${latest.date}T${latest.time}:00+08:00`).getTime();
+  if (!Number.isFinite(drawAt)) return false;
+  const targetDrawAt = drawAt + 5 * 60 * 1000;
+  return Date.now() < targetDrawAt;
 }
 
 async function main() {
@@ -307,14 +310,18 @@ async function main() {
   if (latest) {
     const targetPeriod = String(Number(latest.period)+1);
     const exists = data.predictions.some(p=>String(p.targetPeriod)===targetPeriod);
-    if (!exists && data.history.length >= 100) {
+    if (!exists && data.history.length >= 100 && isBeforeTargetDraw(latest)) {
       const top10 = scoreRanking(data.history.filter(d=>Number(d.period)<=Number(latest.period))).slice(0,10);
       const pickSets = Object.fromEntries([3,4,5,6,7,8].map(k=>[String(k),top10.slice(0,k)]));
+      const lockedAt = new Date().toISOString();
       data.predictions.push({
-        targetPeriod, basedOnPeriod: latest.period, generatedAt: new Date().toISOString(),
-        modelVersion:"bingo-top10-frequency-ensemble-v2", numbers:top10, top10, pickSets,
-        status:"pending", source:"pre-draw-locked"
+        targetPeriod, basedOnPeriod: latest.period, generatedAt: lockedAt, lockedAt,
+        modelVersion:"bingo-top10-frequency-ensemble-v3", numbers:top10, top10, pickSets,
+        status:"pending", source:"pre-draw-locked", validPreDraw:true
       });
+      console.log("Locked next issue before scheduled draw:", targetPeriod, lockedAt);
+    } else if (!exists) {
+      console.warn("Skipped prediction lock: too late or missing verified draw time for target", targetPeriod);
     }
   }
 
