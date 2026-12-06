@@ -1,20 +1,32 @@
 {
   "schemaVersion": 1,
-  "source": "Taiwan Lottery official API",
-  "updatedAt": null,
+  "source": "Taiwan Lottery official API only",
+  "updatedAt": "2026-12-06T04:11:35.668Z",
   "latestPeriod": null,
   "historyCount": 0,
   "recentHistory": [],
   "predictions": [],
   "metrics": {
+    "method": "strict chronological walk-forward; each draw uses only earlier official draws",
+    "warmupDraws": 100,
     "total": {
       "draws": 0,
-      "averageHits": null
+      "averageHits": null,
+      "randomExpected": 5,
+      "aboveRandomDrawShare": null,
+      "standardError": null,
+      "approximate95CI": null
     },
     "outOfSample": {
       "draws": 0,
-      "averageHits": null
-    }
+      "averageHits": null,
+      "randomExpected": 5,
+      "aboveRandomDrawShare": null,
+      "standardError": null,
+      "approximate95CI": null
+    },
+    "splitBeforePeriod": null,
+    "disclaimer": "Historical walk-forward results do not establish future predictive advantage. Random TOP20 expectation is 5 hits per draw."
   },
   "backfillCursor": "2024-01-01",
   "modelNotice": "No guaranteed win rate. Predictions are locked before target draw; no future results used."
