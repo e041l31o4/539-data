@@ -1,0 +1,151 @@
+import fs from "node:fs";
+
+const API = "https://api.taiwanlottery.com/TLCAPIWeB/Lottery";
+const FILE = "data/bingo-data.json";
+const START_DATE = "2024-01-01";
+const TZ = "Asia/Taipei";
+
+const read = () => {
+  try { return JSON.parse(fs.readFileSync(FILE, "utf8")); }
+  catch { return { schemaVersion: 1, source: "Taiwan Lottery official API", history: [], predictions: [], backfillCursor: START_DATE, updatedAt: null }; }
+};
+const write = data => {
+  fs.mkdirSync("data", { recursive: true });
+  data.history.sort((a,b) => Number(a.period)-Number(b.period));
+  data.predictions.sort((a,b) => Number(a.targetPeriod)-Number(b.targetPeriod));
+  fs.writeFileSync(FILE, JSON.stringify(data, null, 2) + "\n");
+};
+const dateTaipei = () => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date());
+const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
+const normalize = raw => {
+  const period = String(raw?.drawTerm ?? raw?.period ?? "").trim();
+  const nums = (raw?.bigShowOrder ?? raw?.drawNumberSize ?? raw?.numbers ?? []).map(Number);
+  const numbers = [...new Set(nums)].filter(n => Number.isInteger(n) && n >= 1 && n <= 80).sort((a,b)=>a-b);
+  if (!period || numbers.length !== 20) return null;
+  return {
+    period, date: String(raw?.dDate ?? raw?.openDate ?? raw?.lotteryDate ?? "").slice(0,19),
+    numbers, orderNumbers: (raw?.openShowOrder ?? nums).map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=80),
+    source: "taiwanlottery-official-api"
+  };
+};
+async function getJson(url) {
+  const res = await fetch(url, { headers: { accept:"application/json, text/plain, */*", "user-agent":"539-DATA-Bingo-Research/1.0" }, signal: AbortSignal.timeout(20000) });
+  if (!res.ok) throw new Error("Official API HTTP " + res.status);
+  const body = await res.json();
+  if (body?.rtCode !== undefined && Number(body.rtCode) !== 0) throw new Error("Official API rtCode=" + body.rtCode);
+  return body;
+}
+function findRows(value, out=[]) {
+  if (!value || typeof value !== "object") return out;
+  if (Array.isArray(value)) { for (const v of value) findRows(v,out); return out; }
+  if (value.drawTerm || value.period) { const d=normalize(value); if(d) out.push(d); }
+  for (const v of Object.values(value)) if (v && typeof v === "object") findRows(v,out);
+  return out;
+}
+function scoreRanking(history) {
+  const windows = [{n:30,w:.40},{n:100,w:.30},{n:500,w:.20},{n:2000,w:.10}];
+  const scores = Array.from({length:80},(_,i)=>({n:i+1,score:0}));
+  for (const win of windows) {
+    const sample = history.slice(-win.n);
+    const counts = Array(81).fill(0);
+    for (const d of sample) for (const n of d.numbers) counts[n]++;
+    const total = Math.max(1,sample.length);
+    for (const item of scores) {
+      // Beta smoothing toward the exact 20/80 marginal probability.
+      const p = (counts[item.n] + 20) / (total + 80);
+      item.score += win.w * p;
+    }
+  }
+  return scores.sort((a,b)=>b.score-a.score || a.n-b.n).map(x=>x.n);
+}
+const hits = (pick, actual) => pick.filter(n=>actual.includes(n)).length;
+function metrics(history) {
+  const minTrain = 100;
+  const split = Math.max(minTrain+1, Math.floor(history.length*.8));
+  const all = [], oos = [];
+  for (let i=minTrain; i<history.length; i++) {
+    const pick = scoreRanking(history.slice(0,i)).slice(0,20);
+    const h = hits(pick, history[i].numbers);
+    const row = { period: history[i].period, hit: h };
+    all.push(row);
+    if (i >= split) oos.push(row);
+  }
+  const summarize = rows => {
+    const avg = rows.length ? rows.reduce((s,x)=>s+x.hit,0)/rows.length : null;
+    const above = rows.length ? rows.filter(x=>x.hit>5).length/rows.length : null;
+    const variance = rows.length>1 ? rows.reduce((s,x)=>s+(x.hit-avg)**2,0)/(rows.length-1) : null;
+    const se = variance===null ? null : Math.sqrt(variance/rows.length);
+    return { draws:rows.length, averageHits:avg, randomExpected:5, aboveRandomDrawShare:above, standardError:se,
+      approximate95CI: se===null ? null : [avg-1.96*se,avg+1.96*se] };
+  };
+  return { method:"strict chronological walk-forward; each draw uses only earlier official draws", warmupDraws:minTrain,
+    total: summarize(all), outOfSample: summarize(oos),
+    splitBeforePeriod: history[split]?.period ?? null,
+    disclaimer:"Historical walk-forward results do not establish future predictive advantage. Random TOP20 expectation is 5 hits per draw." };
+}
+
+async function main() {
+  const data = read();
+  const known = new Map(data.history.map(d=>[String(d.period),d]));
+  let latest = null;
+  try {
+    const res = await getJson(API + "/LatestBingoResult");
+    const raw = res?.content?.lotteryBingoLatestPost ?? res?.content;
+    latest = normalize(raw);
+    if (latest) known.set(latest.period, latest);
+  } catch (e) { console.error("Latest official draw unavailable:", e.message); }
+
+  // One official date page per run: bounded catch-up, oldest date first.
+  // A full 2024-to-present import completes progressively while the live poll continues.
+  if (data.backfillCursor && data.backfillCursor <= dateTaipei()) {
+    const date = data.backfillCursor;
+    const url = API + "/BingoResult?openDate=" + date + "&pageNum=1&pageSize=210";
+    try {
+      const page = await getJson(url);
+      const rows = findRows(page?.content ?? page);
+      for (const row of rows) known.set(row.period, row);
+      data.backfillCursor = addDays(date, 1);
+      data.lastBackfillDate = date;
+      data.lastBackfillCount = rows.length;
+      console.log("Backfill", date, rows.length, "draws");
+    } catch (e) {
+      console.error("Backfill held at", date, e.message);
+    }
+  }
+
+  data.history = [...known.values()].sort((a,b)=>Number(a.period)-Number(b.period));
+  if (latest) {
+    const targetPeriod = String(Number(latest.period)+1);
+    const exists = data.predictions.some(p=>String(p.targetPeriod)===targetPeriod);
+    if (!exists && data.history.length >= 100) {
+      const top20 = scoreRanking(data.history.filter(d=>Number(d.period)<=Number(latest.period))).slice(0,20);
+      data.predictions.push({
+        targetPeriod, basedOnPeriod: latest.period, generatedAt: new Date().toISOString(),
+        modelVersion:"bingo-top20-frequency-ensemble-v1", numbers:top20,
+        status:"pending", source:"pre-draw-locked"
+      });
+    }
+  }
+
+  // Settle only when an official result exists for the exact target issue.
+  const historyByPeriod = new Map(data.history.map(d=>[String(d.period),d]));
+  for (const p of data.predictions) {
+    const actual = historyByPeriod.get(String(p.targetPeriod));
+    if (actual && p.status !== "settled") {
+      p.actualNumbers = actual.numbers;
+      p.hitNumbers = p.numbers.filter(n=>actual.numbers.includes(n));
+      p.hitCount = p.hitNumbers.length;
+      p.settledAt = new Date().toISOString();
+      p.status = "settled";
+      p.resultSource = actual.source;
+    }
+  }
+  data.metrics = metrics(data.history);
+  data.updatedAt = new Date().toISOString();
+  data.latestPeriod = data.history.at(-1)?.period ?? null;
+  data.source = "Taiwan Lottery official API only";
+  data.modelNotice = "No guaranteed win rate. Predictions are locked before target draw; no future results used.";
+  write(data);
+  console.log(JSON.stringify({ history:data.history.length, latest:data.latestPeriod, predictions:data.predictions.length, backfillCursor:data.backfillCursor, metrics:data.metrics.outOfSample }));
+}
+main().catch(e=>{ console.error(e); process.exit(1); });
