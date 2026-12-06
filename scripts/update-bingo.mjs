@@ -199,55 +199,55 @@ function metrics(history) {
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function fetchLatestAfterDraw(previousPeriod) {
-  let lastError = null;
-  let responded = false;
+  // AUZO is the primary live source, as requested. It typically publishes a draw
+  // shortly after the scheduled draw time, so poll it first.
+  let auzoError = null;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    try {
+      const draws = await fetchAuzoDraws();
+      const latest = draws.at(-1);
+      if (!latest) throw new Error("AUZO has no valid latest draw");
+      if (!previousPeriod || Number(latest.period) > Number(previousPeriod)) {
+        console.log("AUZO primary source confirmed latest issue:", latest.period, latest.date);
+        return { latest, draws, responded:true, fallback:false, source:"auzo-primary" };
+      }
+      console.log("AUZO has not published a newer issue yet; retry", attempt + 1,
+        "latest", latest.period, "stored", previousPeriod);
+    } catch (error) {
+      auzoError = error;
+      console.error("AUZO primary attempt failed:", error.message);
+    }
+    if (attempt < 4) await sleep(12000);
+  }
+
+  // Official Taiwan Lottery API is retained as a secondary source if AUZO is
+  // temporarily unavailable. It is not the primary live feed.
+  let officialError = null;
+  let officialResponded = false;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const res = await getJson(API + "/LatestBingoResult");
       const latest = normalizeLatest(res);
       if (latest) {
-        responded = true;
+        officialResponded = true;
         if (!previousPeriod || Number(latest.period) > Number(previousPeriod)) {
-          console.log("Official Bingo latest issue confirmed:", latest.period, latest.date);
-          return { latest, draws:[latest], responded:true };
+          console.log("Official API secondary source confirmed issue:", latest.period, latest.date);
+          return { latest, draws:[latest], responded:true, fallback:true, source:"official-secondary" };
         }
         console.log("Official API still shows stored issue", previousPeriod, "attempt", attempt + 1);
-      } else {
-        console.log("Official latest response did not contain a valid draw; retry", attempt + 1);
       }
-    } catch (e) {
-      lastError = e;
-      console.error("Official latest retry", attempt + 1, e.message);
+    } catch (error) {
+      officialError = error;
+      console.error("Official API secondary attempt failed:", error.message);
     }
     if (attempt < 1) await sleep(5000);
   }
 
-  // The official endpoint has previously returned HTTP 403 from hosted runners.
-  // AUZO is a third-party fallback. Poll it for up to ~45 seconds after draw time,
-  // because its public page can publish a new issue a little later than the draw.
-  let fallbackError = null;
-  for (let attempt = 0; attempt < 4; attempt++) {
-    try {
-      const draws = await fetchAuzoDraws();
-      const latest = draws.at(-1);
-      if (!latest) throw new Error("AUZO has no valid latest draw");
-      if (previousPeriod && Number(latest.period) <= Number(previousPeriod)) {
-        console.log("AUZO has not published a newer issue yet; retry", attempt + 1, "latest", latest.period, "stored", previousPeriod);
-        if (attempt < 3) await sleep(15000);
-        continue;
-      }
-      return { latest, draws, responded:true, fallback:true };
-    } catch (error) {
-      fallbackError = error;
-      console.error("AUZO fallback attempt failed:", error.message);
-      if (attempt < 3) await sleep(15000);
-    }
-  }
-  if (fallbackError) console.error("AUZO fallback unavailable:", fallbackError.message);
-  if (lastError) console.error("Official API last error:", lastError.message);
-  return { latest:null, draws:[], responded };
-
+  if (auzoError) console.error("AUZO primary source last error:", auzoError.message);
+  if (officialError) console.error("Official API secondary source last error:", officialError.message);
+  return { latest:null, draws:[], responded:officialResponded };
 }
+
 async function main() {
   const data = read();
   data.history = (data.history || []).sort((a,b)=>Number(a.period)-Number(b.period));
