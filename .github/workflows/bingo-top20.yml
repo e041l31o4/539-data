@@ -46,3 +46,4 @@ jobs:
           git push
 
 # Manual sync trigger: 2026-12-06 13:23 Asia/Taipei
+# Manual sync trigger: 2026-12-06 13:xx Asia/Taipei
