@@ -298,13 +298,27 @@ async function main() {
     const targetPeriod = String(Number(latest.period)+1);
     const exists = data.predictions.some(p=>String(p.targetPeriod)===targetPeriod);
     if (!exists && data.history.length >= 100) {
-      const top20 = scoreRanking(data.history.filter(d=>Number(d.period)<=Number(latest.period))).slice(0,20);
+      const top10 = scoreRanking(data.history.filter(d=>Number(d.period)<=Number(latest.period))).slice(0,10);
+      const pickSets = Object.fromEntries([3,4,5,6,7,8].map(k=>[String(k),top10.slice(0,k)]));
       data.predictions.push({
         targetPeriod, basedOnPeriod: latest.period, generatedAt: new Date().toISOString(),
-        modelVersion:"bingo-top20-frequency-ensemble-v1", numbers:top20,
+        modelVersion:"bingo-top10-frequency-ensemble-v2", numbers:top10, top10, pickSets,
         status:"pending", source:"pre-draw-locked"
       });
     }
+  }
+
+  // Upgrade any still-pending legacy TOP20 prediction to the new locked TOP10 format.
+  for (const p of data.predictions) {
+    if (p.status !== "pending" || p.pickSets) continue;
+    const train = data.history.filter(d=>Number(d.period)<=Number(p.basedOnPeriod));
+    if (train.length < 100) continue;
+    const top10 = scoreRanking(train).slice(0,10);
+    p.numbers = top10;
+    p.top10 = top10;
+    p.pickSets = Object.fromEntries([3,4,5,6,7,8].map(k=>[String(k),top10.slice(0,k)]));
+    p.modelVersion = "bingo-top10-frequency-ensemble-v2";
+    p.updatedAt = new Date().toISOString();
   }
 
   // Settle only when an official result exists for the exact target issue.
@@ -315,6 +329,12 @@ async function main() {
       p.actualNumbers = actual.numbers;
       p.hitNumbers = p.numbers.filter(n=>actual.numbers.includes(n));
       p.hitCount = p.hitNumbers.length;
+      if (p.pickSets) {
+        p.pickSetResults = Object.fromEntries(Object.entries(p.pickSets).map(([k,nums]) => {
+          const matched = nums.filter(n=>actual.numbers.includes(n));
+          return [k,{numbers:nums,hitNumbers:matched,hitCount:matched.length}];
+        }));
+      }
       p.settledAt = new Date().toISOString();
       p.status = "settled";
       p.resultSource = actual.source;
