@@ -8,6 +8,7 @@ const BRANCH = "main";
 const TOKEN = process.env.GITHUB_TOKEN;
 const FILES = ["data/bingo-data.json", "data/bingo-live.json"];
 const ROOT = process.cwd();
+const originalContents = new Map();
 
 if (!TOKEN) {
   throw new Error("Missing GITHUB_TOKEN. Add a fine-grained GitHub token with Contents: Read and write for e041l31o4/539-data in Render environment variables.");
@@ -44,7 +45,9 @@ async function loadStateFiles() {
       signal: AbortSignal.timeout(30000)
     });
     if (!response.ok) throw new Error("Cannot restore " + file + " from GitHub raw: HTTP " + response.status);
-    fs.writeFileSync(path.join(ROOT, file), await response.text());
+    const sourceText = await response.text();
+    originalContents.set(file, sourceText);
+    fs.writeFileSync(path.join(ROOT, file), sourceText);
   }
 }
 
@@ -52,7 +55,12 @@ async function publishChangedFiles() {
   const tree = await request("https://api.github.com/repos/" + OWNER + "/" + REPO + "/git/trees/" + BRANCH + "?recursive=1");
   const blobs = new Map((tree.tree || []).map(item => [item.path, item.sha]));
   for (const file of FILES) {
-    const bytes = fs.readFileSync(path.join(ROOT, file));
+    const localText = fs.readFileSync(path.join(ROOT, file), "utf8");
+    if (localText === originalContents.get(file)) {
+      console.log("No change:", file);
+      continue;
+    }
+    const bytes = Buffer.from(localText, "utf8");
     const currentSha = blobs.get(file);
     const payload = {
       message: "bingo: publish official TOP20 live data",
