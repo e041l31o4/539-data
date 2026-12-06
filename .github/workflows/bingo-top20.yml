@@ -10,9 +10,10 @@ on:
       - 'data/bingo-live.json'
       - '.github/workflows/bingo-top20.yml'
   schedule:
-    # Bingo draws run 07:05–23:55 Taiwan time.
-    # Poll one minute after each five-minute draw slot.
-    - cron: '6-56/5 7-23 * * *'
+    # GitHub cron is UTC. Taiwan time is UTC+8.
+    # Poll one minute after each draw: Taiwan 07:06–23:56.
+    - cron: '6-56/5 0-15 * * *'
+    - cron: '6-56/5 23 * * *'
   workflow_dispatch:
 
 permissions:
