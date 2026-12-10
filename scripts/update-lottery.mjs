@@ -34,12 +34,12 @@ async function fetchBackupMonth(month) {
       throw new Error("備援最新資料缺少今彩539最新期別");
     }
     const rows = [];
-    for (const rowMatch of html.matchAll(/<tr\\b[^>]*>([\\s\\S]*?)<\\/tr>/gi)) {
-      const cells = [...rowMatch[1].matchAll(/<td\\b[^>]*>([\\s\\S]*?)<\\/td>/gi)].map(x => htmlText(x[1]));
+    for (const rowMatch of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+      const cells = [...rowMatch[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(x => htmlText(x[1]));
       if (cells.length < 3) continue;
-      const period = cells[0].match(/\\b\\d{9}\\b/)?.[0];
-      const date = cells[1].match(/\\d{4}-\\d{2}-\\d{2}/)?.[0];
-      const numbers = (cells[2].match(/\\b\\d{1,2}\\b/g) || []).map(Number);
+      const period = cells[0].match(/\b\d{9}\b/)?.[0];
+      const date = cells[1].match(/\d{4}-\d{2}-\d{2}/)?.[0];
+      const numbers = (cells[2].match(/\b\d{1,2}\b/g) || []).map(Number);
       if (period && date && numbers.length === 5 && numbers.every(n => n >= 1 && n <= 39)) {
         rows.push({ period, date, numbers: numbers.sort((a,b) => a-b) });
       }
