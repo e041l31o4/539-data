@@ -8,6 +8,55 @@ const twNow=new Date(Date.now()+8*3600*1000);
 const monthNow=twNow.toISOString().slice(0,7);
 function months(from,to){let [y,m]=from.split("-").map(Number),[ey,em]=to.split("-").map(Number),a=[];while(y<ey||(y===ey&&m<=em)){a.push(y+"-"+String(m).padStart(2,"0"));if(++m>12){m=1;y++}}return a}
 function parse(r){const period=String(r.period??r.Period??"").trim(),date=String(r.lotteryDate??r.LotteryDate??"").slice(0,10),raw=Array.isArray(r.drawNumberAppear)?r.drawNumberAppear:(Array.isArray(r.DrawNumberAppear)?r.DrawNumberAppear:(Array.isArray(r.drawNumberSize)?r.drawNumberSize:[])),numbers=[...new Set(raw.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=39))].sort((a,b)=>a-b);return period&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&numbers.length===5?{period,date,numbers}:null}
+const backupYearCache = new Map();
+
+function htmlText(value) {
+  return value.replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/\s+/g, " ").trim();
+}
+
+async function fetchBackupMonth(month) {
+  const year = month.slice(0, 4);
+  if (!backupYearCache.has(year)) {
+    const pageUrl = "https://lotto.novice.tw/game/daily539?p=1&y=" + year;
+    const latestUrl = "https://lotto.novice.tw/api/latest.php";
+    const [pageResponse, latestResponse] = await Promise.all([
+      fetch(pageUrl, { signal: AbortSignal.timeout(20000), headers: { "User-Agent": "Mozilla/5.0", Accept: "text/html" } }),
+      fetch(latestUrl, { signal: AbortSignal.timeout(20000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } })
+    ]);
+    if (!pageResponse.ok) throw new Error("備援歷史頁 HTTP " + pageResponse.status);
+    if (!latestResponse.ok) throw new Error("備援最新資料 HTTP " + latestResponse.status);
+    const html = await pageResponse.text();
+    const latestJson = await latestResponse.json();
+    const latest = (latestJson.data || []).find(x => x.game === "daily539");
+    if (!latest?.period || !Array.isArray(latest.numbers) || latest.numbers.length !== 5 || !latest.date) {
+      throw new Error("備援最新資料缺少今彩539最新期別");
+    }
+    const rows = [];
+    for (const rowMatch of html.matchAll(/<tr\\b[^>]*>([\\s\\S]*?)<\\/tr>/gi)) {
+      const cells = [...rowMatch[1].matchAll(/<td\\b[^>]*>([\\s\\S]*?)<\\/td>/gi)].map(x => htmlText(x[1]));
+      if (cells.length < 3) continue;
+      const period = cells[0].match(/\\b\\d{9}\\b/)?.[0];
+      const date = cells[1].match(/\\d{4}-\\d{2}-\\d{2}/)?.[0];
+      const numbers = (cells[2].match(/\\b\\d{1,2}\\b/g) || []).map(Number);
+      if (period && date && numbers.length === 5 && numbers.every(n => n >= 1 && n <= 39)) {
+        rows.push({ period, date, numbers: numbers.sort((a,b) => a-b) });
+      }
+    }
+    const confirmed = rows.find(d => d.period === String(latest.period));
+    const latestNumbers = [...latest.numbers].map(Number).sort((a,b) => a-b);
+    if (!confirmed || confirmed.date !== latest.date || confirmed.numbers.join(",") !== latestNumbers.join(",")) {
+      throw new Error("備援歷史頁與最新 JSON 資料不一致，拒絕採用");
+    }
+    backupYearCache.set(year, rows);
+  }
+  const rows = backupYearCache.get(year).filter(d => d.date.startsWith(month));
+  if (!rows.length) throw new Error("備援頁沒有 " + month + " 的可驗證今彩539紀錄");
+  console.log("備援來源已交叉核對最新期別：" + month + "，" + rows.length + " 筆");
+  return rows;
+}
+
 async function fetchMonth(month){
   const variants = [
     API + "?period=&month=" + month + "&pageSize=31",
@@ -49,7 +98,9 @@ async function fetchMonth(month){
       failures.push(String(e));
     }
   }
-  throw new Error("官方 API 所有查詢格式皆失敗 " + month + ": " + failures.join(" | "));
+  console.warn("官方 API 連線失敗，改用公開歷史鏡像並與其最新 JSON 交叉核對：" + month);
+  try { return await fetchBackupMonth(month); }
+  catch (e) { throw new Error("官方 API 與備援來源皆無法驗證 " + month + ": " + failures.join(" | ") + " | 備援：" + String(e)); }
 }
 async function main(){
   let old = { draws: [] };
