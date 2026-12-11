@@ -1,0 +1,28 @@
+name: 539 recency windows experiment v2
+on:
+  push:
+    branches:
+      - experiment/539-recency-windows-v2
+    paths:
+      - 'scripts/recency-windows-v2-539.mjs'
+      - '.github/workflows/539-recency-windows-v2.yml'
+      - 'data/daily539.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Run isolated walk-forward experiment
+        run: node scripts/recency-windows-v2-539.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 539-recency-windows-v2-report
+          path: data/recency-windows-v2-539.json
+          if-no-files-found: error
+          retention-days: 30
