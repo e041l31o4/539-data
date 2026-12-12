@@ -1,6 +1,6 @@
 {
   "modelVersion": "twohit-priority-v1.3.1-position-drag-archived",
-  "updatedAt": "2026-12-12T07:04:37.164Z",
+  "updatedAt": "2026-12-12T15:05:18.679Z",
   "predictions": [
     {
       "id": "115000274-multifactor-v1.1-archived",
@@ -11282,7 +11282,38 @@
           "trend": -1.071879514703263,
           "omission": 0.5
         }
-      ]
+      ],
+      "result": {
+        "period": "115000300",
+        "date": "2026-12-12",
+        "numbers": [
+          12,
+          16,
+          30,
+          32,
+          33
+        ],
+        "hits": [
+          30,
+          32
+        ],
+        "hitCount": 2,
+        "fourStar": false,
+        "backupHits": [
+          12
+        ],
+        "backupHitCount": 1,
+        "fourStarBackup": false,
+        "top10Hits": [
+          30,
+          32,
+          12
+        ],
+        "top10HitCount": 3,
+        "fourStarTop10": false,
+        "experimental": {},
+        "settledAt": "2026-12-12T15:05:18.679Z"
+      }
     }
   ]
 }
