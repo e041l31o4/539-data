@@ -11311,7 +11311,27 @@
         ],
         "top10HitCount": 3,
         "fourStarTop10": false,
-        "experimental": {},
+        "experimental": {
+          "twoStarHits": [
+            30,
+            32
+          ],
+          "twoStarHitCount": 2,
+          "twoStarFourPlus": false,
+          "tripleChallengeHits": [
+            12,
+            30,
+            32
+          ],
+          "tripleChallengeHitCount": 3,
+          "tripleChallengeFourPlus": false,
+          "adaptiveHits": [
+            30,
+            32
+          ],
+          "adaptiveHitCount": 2,
+          "adaptiveFourPlus": false
+        },
         "settledAt": "2026-12-12T15:05:18.679Z"
       }
     }
