@@ -1,4 +1,5 @@
 name: Update 539 history and deploy
+# Re-run pipeline after verified official-result archive maintenance.
 on:
   push:
     branches: [main]
