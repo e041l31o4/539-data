@@ -1,6 +1,6 @@
 {
   "modelVersion": "twohit-priority-v1.3.1-position-drag-archived",
-  "updatedAt": "2026-12-16T22:13:02.673Z",
+  "updatedAt": "2026-12-17T19:00:25.102Z",
   "predictions": [
     {
       "id": "115000274-multifactor-v1.1-archived",
@@ -13534,6 +13534,570 @@
           "linkScore": 0.010269312628693067,
           "trend": -1.1165242979215522,
           "omission": 0.4090909090909091
+        }
+      ],
+      "result": {
+        "period": "115000304",
+        "date": "2026-12-17",
+        "numbers": [
+          6,
+          8,
+          17,
+          29,
+          33
+        ],
+        "hits": [
+          8
+        ],
+        "hitCount": 1,
+        "fourStar": false,
+        "backupHits": [
+          17
+        ],
+        "backupHitCount": 1,
+        "fourStarBackup": false,
+        "top10Hits": [
+          8,
+          17
+        ],
+        "top10HitCount": 2,
+        "fourStarTop10": false,
+        "experimental": {
+          "twoStarHits": [
+            8
+          ],
+          "twoStarHitCount": 1,
+          "twoStarFourPlus": false,
+          "tripleChallengeHits": [],
+          "tripleChallengeHitCount": 0,
+          "tripleChallengeFourPlus": false,
+          "adaptiveHits": [
+            8
+          ],
+          "adaptiveHitCount": 1,
+          "adaptiveFourPlus": false
+        },
+        "settledAt": "2026-12-17T19:00:25.014Z"
+      }
+    },
+    {
+      "id": "115000304-twohit-priority-v1.3.1-position-drag-archived",
+      "modelVersion": "twohit-priority-v1.3.1-position-drag-archived",
+      "createdAt": "2026-12-17T19:00:25.101Z",
+      "target": "next-draw",
+      "sourcePeriod": "115000304",
+      "sourceDate": "2026-12-17",
+      "top5": [
+        30,
+        32,
+        8,
+        28,
+        39
+      ],
+      "backup5": [
+        12,
+        17,
+        29,
+        34,
+        38
+      ],
+      "modelFactors": {
+        "baseRankWeight": 0.95,
+        "positionDragRankWeight": 0.05,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "includesAnyPositionTrigger": true,
+        "nextDrawHorizons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exactCalendarDPlus1": true
+      },
+      "experimentalModels": {
+        "twoStar": {
+          "version": "ablate-link-v1",
+          "objective": "優先檢驗中二星以上比例",
+          "top5": [
+            30,
+            32,
+            8,
+            28,
+            39
+          ]
+        },
+        "tripleChallenge": {
+          "version": "turnover-0.5sd-v1",
+          "objective": "降低連續重複、觀察三星以上比例",
+          "top5": [
+            12,
+            30,
+            17,
+            29,
+            34
+          ]
+        },
+        "adaptive": {
+          "version": "adaptive-rank-ensemble-v1",
+          "objective": "依最近100期策略實績動態調整權重，獨立追蹤未來命中",
+          "top5": [
+            28,
+            30,
+            32,
+            17,
+            8
+          ],
+          "weights": {
+            "hot": 0.2602062255551605,
+            "gap": 0.23844587387270907,
+            "neighbor": 0.2535733910851084,
+            "tail": 0.24777450948702204
+          },
+          "samples": 100,
+          "recentMeanHits": {
+            "hot": 0.83,
+            "gap": 0.68,
+            "neighbor": 0.68,
+            "tail": 0.74
+          }
+        }
+      },
+      "ranking": [
+        {
+          "rank": 1,
+          "number": 30,
+          "score": 0.9973684210526316,
+          "baseScore": 0.7031757638070361,
+          "dragScore": -0.09017341631871222,
+          "dragRank": 22,
+          "linkScore": 0.009815590722297273,
+          "trend": 1.6814873215844006,
+          "omission": 0.043478260869565216
+        },
+        {
+          "rank": 2,
+          "number": 32,
+          "score": 0.9618421052631578,
+          "baseScore": 0.5656146330569314,
+          "dragScore": -0.2878342902896511,
+          "dragRank": 30,
+          "linkScore": -0.020485321030142143,
+          "trend": 1.385844157701079,
+          "omission": 0.17391304347826086
+        },
+        {
+          "rank": 3,
+          "number": 8,
+          "score": 0.9592105263157894,
+          "baseScore": 0.41219443520339394,
+          "dragScore": 0.1309302547963134,
+          "dragRank": 13,
+          "linkScore": -0.01716568339059959,
+          "trend": 1.0637652181514856,
+          "omission": 0
+        },
+        {
+          "rank": 4,
+          "number": 28,
+          "score": 0.9039473684210525,
+          "baseScore": 0.39146246532416923,
+          "dragScore": -0.3574045298829841,
+          "dragRank": 36,
+          "linkScore": 0.007303033926267115,
+          "trend": 0.9193692463155754,
+          "omission": 0.21739130434782608
+        },
+        {
+          "rank": 5,
+          "number": 39,
+          "score": 0.9039473684210525,
+          "baseScore": 0.3266303705785994,
+          "dragScore": 0.05435991011247397,
+          "dragRank": 17,
+          "linkScore": -0.0026380413645067254,
+          "trend": 0.8118706723269797,
+          "omission": 0.043478260869565216
+        },
+        {
+          "rank": 6,
+          "number": 12,
+          "score": 0.8763157894736842,
+          "baseScore": 0.30008126617638786,
+          "dragScore": 0.0021357755523567917,
+          "dragRank": 19,
+          "linkScore": 0.02013692395061881,
+          "trend": 0.6683708656505428,
+          "omission": 0.17391304347826086
+        },
+        {
+          "rank": 7,
+          "number": 17,
+          "score": 0.8473684210526315,
+          "baseScore": 0.25530560824383414,
+          "dragScore": 0.5119339719573736,
+          "dragRank": 3,
+          "linkScore": 0.006841924619922245,
+          "trend": 0.6375236982030996,
+          "omission": 0
+        },
+        {
+          "rank": 8,
+          "number": 29,
+          "score": 0.8447368421052631,
+          "baseScore": 0.2756058899088824,
+          "dragScore": -0.1751906688558682,
+          "dragRank": 24,
+          "linkScore": -0.007974576548387026,
+          "trend": 0.6823477144532836,
+          "omission": 0
+        },
+        {
+          "rank": 9,
+          "number": 34,
+          "score": 0.8210526315789473,
+          "baseScore": 0.22816460655614434,
+          "dragScore": 0.4577819846565498,
+          "dragRank": 4,
+          "linkScore": 0.010299562968342191,
+          "trend": 0.5280278195320147,
+          "omission": 0.043478260869565216
+        },
+        {
+          "rank": 10,
+          "number": 38,
+          "score": 0.7947368421052632,
+          "baseScore": 0.22753252086059686,
+          "dragScore": 0.43896006506628765,
+          "dragRank": 5,
+          "linkScore": 0.02206269381817871,
+          "trend": 0.5482341317665211,
+          "omission": 0.043478260869565216
+        },
+        {
+          "rank": 11,
+          "number": 2,
+          "score": 0.7460526315789473,
+          "baseScore": 0.21765025076137545,
+          "dragScore": -0.09446540666283518,
+          "dragRank": 23,
+          "linkScore": 0.010761879530104924,
+          "trend": 0.5179246634147618,
+          "omission": 0.13043478260869565
+        },
+        {
+          "rank": 12,
+          "number": 14,
+          "score": 0.7236842105263157,
+          "baseScore": 0.16922833632464984,
+          "dragScore": -0.05366355598605699,
+          "dragRank": 21,
+          "linkScore": -0.00210892114152086,
+          "trend": 0.33916629750971056,
+          "omission": 0.08695652173913043
+        },
+        {
+          "rank": 13,
+          "number": 35,
+          "score": 0.6894736842105263,
+          "baseScore": 0.08336000047022551,
+          "dragScore": 0.28510215885583046,
+          "dragRank": 9,
+          "linkScore": -0.014632771488137975,
+          "trend": 0.07806476072742494,
+          "omission": 0.6086956521739131
+        },
+        {
+          "rank": 14,
+          "number": 11,
+          "score": 0.6855263157894737,
+          "baseScore": 0.12607724635069475,
+          "dragScore": -0.28941834624570417,
+          "dragRank": 31,
+          "linkScore": -0.00484916416191686,
+          "trend": 0.3663190053035609,
+          "omission": 0.08695652173913043
+        },
+        {
+          "rank": 15,
+          "number": 20,
+          "score": 0.6631578947368422,
+          "baseScore": 0.08299598062797599,
+          "dragScore": 0.25165924696212827,
+          "dragRank": 10,
+          "linkScore": -0.010321646057736946,
+          "trend": 0.1122479217646716,
+          "omission": 0.5217391304347826
+        },
+        {
+          "rank": 16,
+          "number": 5,
+          "score": 0.6184210526315789,
+          "baseScore": 0.04509913090500812,
+          "dragScore": 0.42412498156772366,
+          "dragRank": 6,
+          "linkScore": 0.021520308742571156,
+          "trend": 0.07806476072742494,
+          "omission": 0.13043478260869565
+        },
+        {
+          "rank": 17,
+          "number": 19,
+          "score": 0.6026315789473684,
+          "baseScore": 0.07948521721774433,
+          "dragScore": -0.37635858037757147,
+          "dragRank": 37,
+          "linkScore": -0.0004907807576783619,
+          "trend": 0.05749998242912924,
+          "omission": 0.391304347826087
+        },
+        {
+          "rank": 18,
+          "number": 7,
+          "score": 0.5907894736842105,
+          "baseScore": -0.010425640479779414,
+          "dragScore": 0.33819848552245224,
+          "dragRank": 8,
+          "linkScore": -0.004933164507051192,
+          "trend": -0.22398709961955704,
+          "omission": 0.9130434782608695
+        },
+        {
+          "rank": 19,
+          "number": 31,
+          "score": 0.5394736842105263,
+          "baseScore": -0.016827142768927793,
+          "dragScore": -0.21410024002694408,
+          "dragRank": 28,
+          "linkScore": -0.009674303040890217,
+          "trend": -0.055690355895547855,
+          "omission": 0.21739130434782608
+        },
+        {
+          "rank": 20,
+          "number": 6,
+          "score": 0.531578947368421,
+          "baseScore": -0.020790091425953987,
+          "dragScore": 0.09259500834054754,
+          "dragRank": 15,
+          "linkScore": 0.01029095839898101,
+          "trend": -0.06597274504469573,
+          "omission": 0
+        },
+        {
+          "rank": 21,
+          "number": 25,
+          "score": 0.5026315789473684,
+          "baseScore": -0.043540025882104094,
+          "dragScore": 0.014658286093646588,
+          "dragRank": 18,
+          "linkScore": 0.00853835392461087,
+          "trend": -0.11043829523109056,
+          "omission": 0.13043478260869565
+        },
+        {
+          "rank": 22,
+          "number": 15,
+          "score": 0.4671052631578947,
+          "baseScore": -0.057395047208271516,
+          "dragScore": -0.191187372152664,
+          "dragRank": 26,
+          "linkScore": -0.00583563064041998,
+          "trend": -0.26493742318425334,
+          "omission": 0.6521739130434783
+        },
+        {
+          "rank": 23,
+          "number": 23,
+          "score": 0.4618421052631579,
+          "baseScore": -0.0644483265704188,
+          "dragScore": 0.20973099557248373,
+          "dragRank": 11,
+          "linkScore": 0.005010162109385535,
+          "trend": -0.23426948876870485,
+          "omission": 0.34782608695652173
+        },
+        {
+          "rank": 24,
+          "number": 21,
+          "score": 0.41315789473684206,
+          "baseScore": -0.09165715298012184,
+          "dragScore": -0.24952053368840751,
+          "dragRank": 29,
+          "linkScore": -0.021892436733633305,
+          "trend": -0.3031735099388826,
+          "omission": 0.34782608695652173
+        },
+        {
+          "rank": 25,
+          "number": 27,
+          "score": 0.4105263157894737,
+          "baseScore": -0.10658307303904849,
+          "dragScore": 0.14672154744056018,
+          "dragRank": 12,
+          "linkScore": 0.0004773588025785059,
+          "trend": -0.23426948876870485,
+          "omission": 0.043478260869565216
+        },
+        {
+          "rank": 26,
+          "number": 3,
+          "score": 0.35789473684210527,
+          "baseScore": -0.11232039178826433,
+          "dragScore": -0.300893977552773,
+          "dragRank": 33,
+          "linkScore": -0.01710267152473274,
+          "trend": -0.467596560977404,
+          "omission": 1
+        },
+        {
+          "rank": 27,
+          "number": 24,
+          "score": 0.33421052631578946,
+          "baseScore": -0.13829268311881615,
+          "dragScore": -0.2990270360866832,
+          "dragRank": 32,
+          "linkScore": -0.00954575542274573,
+          "trend": -0.5225237333448409,
+          "omission": 0.8695652173913043
+        },
+        {
+          "rank": 28,
+          "number": 36,
+          "score": 0.3078947368421053,
+          "baseScore": -0.16433068247086424,
+          "dragScore": 0.11847956112945007,
+          "dragRank": 14,
+          "linkScore": 0.0051601564989001425,
+          "trend": -0.38200145419441833,
+          "omission": 0.21739130434782608
+        },
+        {
+          "rank": 29,
+          "number": 22,
+          "score": 0.30526315789473685,
+          "baseScore": -0.13858983822320403,
+          "dragScore": -0.3351803885036593,
+          "dragRank": 35,
+          "linkScore": 0.002381325717577112,
+          "trend": -0.37207753110905983,
+          "omission": 0.43478260869565216
+        },
+        {
+          "rank": 30,
+          "number": 13,
+          "score": 0.2684210526315789,
+          "baseScore": -0.17716157170730001,
+          "dragScore": -0.17908084631711113,
+          "dragRank": 25,
+          "linkScore": 0.0001362619471947782,
+          "trend": -0.6015309106322715,
+          "omission": 0.6086956521739131
+        },
+        {
+          "rank": 31,
+          "number": 4,
+          "score": 0.26710526315789473,
+          "baseScore": -0.18805356214159913,
+          "dragScore": 0.35146989622663716,
+          "dragRank": 7,
+          "linkScore": 0.006964718282786318,
+          "trend": -0.49185579892929254,
+          "omission": 0.08695652173913043
+        },
+        {
+          "rank": 32,
+          "number": 37,
+          "score": 0.22499999999999998,
+          "baseScore": -0.2246721327211972,
+          "dragScore": 0.6851891252169421,
+          "dragRank": 1,
+          "linkScore": 0.03715065789026126,
+          "trend": -0.6052253702858645,
+          "omission": 0.21739130434782608
+        },
+        {
+          "rank": 33,
+          "number": 33,
+          "score": 0.19999999999999998,
+          "baseScore": -0.18841758198384861,
+          "dragScore": -0.5648600362490775,
+          "dragRank": 39,
+          "linkScore": -0.022109138169108016,
+          "trend": -0.45767263789204576,
+          "omission": 0
+        },
+        {
+          "rank": 34,
+          "number": 26,
+          "score": 0.1986842105263158,
+          "baseScore": -0.23079130505468654,
+          "dragScore": 0.5238222932550163,
+          "dragRank": 2,
+          "linkScore": 0.008620495937903769,
+          "trend": -0.6360725377333079,
+          "omission": 0.30434782608695654
+        },
+        {
+          "rank": 35,
+          "number": 9,
+          "score": 0.1263157894736842,
+          "baseScore": -0.2437358793070943,
+          "dragScore": -0.47540894628461555,
+          "dragRank": 38,
+          "linkScore": -0.015957830022874476,
+          "trend": -0.6360725377333079,
+          "omission": 0.08695652173913043
+        },
+        {
+          "rank": 36,
+          "number": 10,
+          "score": 0.11578947368421053,
+          "baseScore": -0.2672385674040033,
+          "dragScore": -0.19510658023546024,
+          "dragRank": 27,
+          "linkScore": -0.006310497316062509,
+          "trend": -0.7047973258715906,
+          "omission": 0.13043478260869565
+        },
+        {
+          "rank": 37,
+          "number": 16,
+          "score": 0.10526315789473684,
+          "baseScore": -0.34382204597848737,
+          "dragScore": 0.0923731695873718,
+          "dragRank": 16,
+          "linkScore": 0.005476103467059993,
+          "trend": -0.8831972257128526,
+          "omission": 0.17391304347826086
+        },
+        {
+          "rank": 38,
+          "number": 1,
+          "score": 0.075,
+          "baseScore": -0.38285365057878096,
+          "dragScore": -0.04044222077555013,
+          "dragRank": 20,
+          "linkScore": 0.0083009219813595,
+          "trend": -1.0272347314849737,
+          "omission": 0.43478260869565216
+        },
+        {
+          "rank": 39,
+          "number": 18,
+          "score": 0.031578947368421054,
+          "baseScore": -0.44989124258434915,
+          "dragScore": -0.3154586112832996,
+          "dragRank": 34,
+          "linkScore": -0.01322105991875493,
+          "trend": -1.1955314752089827,
+          "omission": 0.43478260869565216
         }
       ]
     }
