@@ -1,6 +1,6 @@
 {
   "version": "dplus1-formal-vs-position3-v1",
-  "dataThrough": "2026-12-19",
+  "dataThrough": "2026-12-21",
   "trainThrough": "2021-03-10",
   "testFrom": "2021-03-11",
   "testPairs": 1519,
@@ -194,12 +194,12 @@
           "atLeast1": 0.5652173913043478
         },
         {
-          "samples": 20,
-          "atLeast1": 0.5
+          "samples": 21,
+          "atLeast1": 0.5238095238095238
         },
         {
-          "samples": 34,
-          "atLeast1": 0.47058823529411764
+          "samples": 33,
+          "atLeast1": 0.45454545454545453
         }
       ],
       "avgHits": 0.6363636363636364,
@@ -238,12 +238,12 @@
           "atLeast1": 0.4444444444444444
         },
         {
-          "samples": 24,
-          "atLeast1": 0.375
+          "samples": 25,
+          "atLeast1": 0.4
         },
         {
-          "samples": 22,
-          "atLeast1": 0.6363636363636364
+          "samples": 21,
+          "atLeast1": 0.6190476190476191
         }
       ],
       "avgHits": 0.589041095890411,
@@ -366,12 +366,12 @@
       "ge1": 32,
       "blocks": [
         {
-          "samples": 22,
-          "atLeast1": 0.45454545454545453
+          "samples": 23,
+          "atLeast1": 0.4782608695652174
         },
         {
-          "samples": 15,
-          "atLeast1": 0.5333333333333333
+          "samples": 14,
+          "atLeast1": 0.5
         },
         {
           "samples": 27,
