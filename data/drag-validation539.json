@@ -1,8 +1,8 @@
 {
   "version": "dplus1-formal-vs-position3-v1",
-  "dataThrough": "2026-12-22",
-  "trainThrough": "2021-03-11",
-  "testFrom": "2021-03-12",
+  "dataThrough": "2026-12-23",
+  "trainThrough": "2021-03-12",
+  "testFrom": "2021-03-13",
   "testPairs": 1519,
   "method": "Exact D -> D+1 calendar-day pairs only. Expanding walk-forward. Formal multifactor weights match production: link 0, trend .30, omission .08, advanced .10. Position-3 drag uses only earlier D->D+1 pairs. Random reference is hypergeometric.",
   "randomBaseline": {
@@ -11,39 +11,39 @@
   },
   "formalMultifactor": {
     "pairs": 1519,
-    "avgHits": 0.6668861092824226,
-    "atLeast1": 0.5306122448979592,
-    "atLeast2": 0.12705727452271232,
+    "avgHits": 0.6682027649769585,
+    "atLeast1": 0.5312705727452272,
+    "atLeast2": 0.12771560236998025,
     "atLeast3": 0.009216589861751152
   },
   "position3DragTop5": {
     "pairs": 1519,
-    "avgHits": 0.6675444371296906,
-    "atLeast1": 0.5411454904542462,
-    "atLeast2": 0.11784068466096116,
+    "avgHits": 0.6642527978933509,
+    "atLeast1": 0.5385121790651745,
+    "atLeast2": 0.11718235681369323,
     "atLeast3": 0.008558262014483212
   },
   "pairedComparison": {
     "pairs": 1519,
-    "avgHitsDifference": 0.0006583278472679394,
+    "avgHitsDifference": -0.003949967083607637,
     "avgHitsDifference95CI": {
-      "low": -0.05069124423963134,
-      "high": 0.051349572086899276,
+      "low": -0.05464121132323897,
+      "high": 0.04608294930875576,
       "replicates": 5000,
       "blockLength": 7
     },
-    "atLeast1Difference": 0.01053324555628703,
+    "atLeast1Difference": 0.007241606319947334,
     "atLeast1Difference95CI": {
-      "low": -0.02304147465437788,
-      "high": 0.04476629361421988,
+      "low": -0.026333113890717578,
+      "high": 0.04213298222514812,
       "replicates": 5000,
       "blockLength": 7
     },
     "mcnemar": {
-      "dragOnly": 356,
-      "formalOnly": 340,
-      "discordant": 696,
-      "exactTwoSidedP": 0.5696769597794469
+      "dragOnly": 354,
+      "formalOnly": 343,
+      "discordant": 697,
+      "exactTwoSidedP": 0.7048823383262709
     },
     "interpretation": "Paired same-date comparison. Confidence intervals use circular moving-block bootstrap (7 adjacent calendar-day pairs, 5000 replicates) to reduce serial-dependence underestimation. McNemar exact test compares discordant at-least-one-hit outcomes."
   },
@@ -51,111 +51,111 @@
     "3": {
       "formal": {
         "pairs": 1519,
-        "avgHits": 0.39828834759710335,
-        "atLeast1": 0.35220539828834757,
+        "avgHits": 0.3989466754443713,
+        "atLeast1": 0.35286372613561556,
         "atLeast2": 0.04542462146148782,
         "atLeast3": 0.0006583278472679394
       },
       "position3Drag": {
         "pairs": 1519,
-        "avgHits": 0.37327188940092165,
-        "atLeast1": 0.3396971691902567,
-        "atLeast2": 0.03357472021066491,
+        "avgHits": 0.37524687294272546,
+        "atLeast1": 0.3403554970375247,
+        "atLeast2": 0.03489137590520079,
         "atLeast3": 0
       },
       "paired": {
-        "avgHitsDifference": -0.025016458196181698,
+        "avgHitsDifference": -0.02369980250164582,
         "avgHitsDifference95CI": {
-          "low": -0.06451612903225806,
-          "high": 0.015141540487162607,
+          "low": -0.06385780118499013,
+          "high": 0.018433179723502304,
           "replicates": 5000,
           "blockLength": 7
         },
         "atLeast1Difference": -0.012508229098090849,
         "atLeast1Difference95CI": {
           "low": -0.04739960500329164,
-          "high": 0.02106649111257406,
+          "high": 0.02040816326530612,
           "replicates": 5000,
           "blockLength": 7
         },
         "mcnemar": {
-          "dragOnly": 315,
-          "formalOnly": 334,
-          "exactTwoSidedP": 0.47986720075873235
+          "dragOnly": 316,
+          "formalOnly": 335,
+          "exactTwoSidedP": 0.48054264347769066
         }
       }
     },
     "5": {
       "formal": {
         "pairs": 1519,
-        "avgHits": 0.6668861092824226,
-        "atLeast1": 0.5306122448979592,
-        "atLeast2": 0.12705727452271232,
+        "avgHits": 0.6682027649769585,
+        "atLeast1": 0.5312705727452272,
+        "atLeast2": 0.12771560236998025,
         "atLeast3": 0.009216589861751152
       },
       "position3Drag": {
         "pairs": 1519,
-        "avgHits": 0.6675444371296906,
-        "atLeast1": 0.5411454904542462,
-        "atLeast2": 0.11784068466096116,
+        "avgHits": 0.6642527978933509,
+        "atLeast1": 0.5385121790651745,
+        "atLeast2": 0.11718235681369323,
         "atLeast3": 0.008558262014483212
       },
       "paired": {
-        "avgHitsDifference": 0.0006583278472679394,
+        "avgHitsDifference": -0.003949967083607637,
         "avgHitsDifference95CI": {
-          "low": -0.050032916392363395,
-          "high": 0.050032916392363395,
+          "low": -0.05332455562870309,
+          "high": 0.04542462146148782,
           "replicates": 5000,
           "blockLength": 7
         },
-        "atLeast1Difference": 0.01053324555628703,
+        "atLeast1Difference": 0.007241606319947334,
         "atLeast1Difference95CI": {
-          "low": -0.025016458196181698,
-          "high": 0.04476629361421988,
+          "low": -0.027649769585253458,
+          "high": 0.041474654377880185,
           "replicates": 5000,
           "blockLength": 7
         },
         "mcnemar": {
-          "dragOnly": 356,
-          "formalOnly": 340,
-          "exactTwoSidedP": 0.5696769597794469
+          "dragOnly": 354,
+          "formalOnly": 343,
+          "exactTwoSidedP": 0.7048823383262709
         }
       }
     },
     "10": {
       "formal": {
         "pairs": 1519,
-        "avgHits": 1.269914417379855,
-        "atLeast1": 0.7893350888742594,
-        "atLeast2": 0.3897300855826201,
+        "avgHits": 1.271231073074391,
+        "atLeast1": 0.7899934167215273,
+        "atLeast2": 0.39038841342988806,
         "atLeast3": 0.08624094799210007
       },
       "position3Drag": {
         "pairs": 1519,
-        "avgHits": 1.293614219881501,
+        "avgHits": 1.292955892034233,
         "atLeast1": 0.8051349572086899,
-        "atLeast2": 0.3923633969716919,
-        "atLeast3": 0.08558262014483213
+        "atLeast2": 0.39038841342988806,
+        "atLeast3": 0.08755760368663594
       },
       "paired": {
-        "avgHitsDifference": 0.02369980250164582,
+        "avgHitsDifference": 0.021724818959842,
         "avgHitsDifference95CI": {
-          "low": -0.04081632653061224,
-          "high": 0.086899275839368,
+          "low": -0.04213298222514812,
+          "high": 0.08294930875576037,
           "replicates": 5000,
           "blockLength": 7
         },
-        "atLeast1Difference": 0.015799868334430547,
+        "atLeast1Difference": 0.015141540487162607,
         "atLeast1Difference95CI": {
           "low": -0.015141540487162607,
-          "high": 0.04805793285055958,
+          "high": 0.04542462146148782,
           "replicates": 5000,
           "blockLength": 7
         },
         "mcnemar": {
-          "dragOnly": 255,
+          "dragOnly": 254,
           "formalOnly": 231,
-          "exactTwoSidedP": 0.2968017074996172
+          "exactTwoSidedP": 0.3178103262386379
         }
       }
     }
@@ -344,12 +344,12 @@
       "ge1": 38,
       "blocks": [
         {
-          "samples": 30,
-          "atLeast1": 0.6
+          "samples": 31,
+          "atLeast1": 0.6129032258064516
         },
         {
-          "samples": 19,
-          "atLeast1": 0.631578947368421
+          "samples": 18,
+          "atLeast1": 0.6111111111111112
         },
         {
           "samples": 19,
@@ -358,6 +358,28 @@
       ],
       "avgHits": 0.6176470588235294,
       "atLeast1": 0.5588235294117647
+    },
+    {
+      "trigger": 22,
+      "samples": 64,
+      "hits": 37,
+      "ge1": 31,
+      "blocks": [
+        {
+          "samples": 19,
+          "atLeast1": 0.47368421052631576
+        },
+        {
+          "samples": 22,
+          "atLeast1": 0.5454545454545454
+        },
+        {
+          "samples": 23,
+          "atLeast1": 0.43478260869565216
+        }
+      ],
+      "avgHits": 0.578125,
+      "atLeast1": 0.484375
     },
     {
       "trigger": 24,
@@ -380,28 +402,6 @@
       ],
       "avgHits": 0.546875,
       "atLeast1": 0.5
-    },
-    {
-      "trigger": 22,
-      "samples": 63,
-      "hits": 37,
-      "ge1": 31,
-      "blocks": [
-        {
-          "samples": 19,
-          "atLeast1": 0.47368421052631576
-        },
-        {
-          "samples": 22,
-          "atLeast1": 0.5454545454545454
-        },
-        {
-          "samples": 22,
-          "atLeast1": 0.45454545454545453
-        }
-      ],
-      "avgHits": 0.5873015873015873,
-      "atLeast1": 0.49206349206349204
     },
     {
       "trigger": 27,
@@ -436,12 +436,12 @@
           "atLeast1": 0.6875
         },
         {
-          "samples": 18,
-          "atLeast1": 0.6666666666666666
+          "samples": 19,
+          "atLeast1": 0.6842105263157895
         },
         {
-          "samples": 27,
-          "atLeast1": 0.7037037037037037
+          "samples": 26,
+          "atLeast1": 0.6923076923076923
         }
       ],
       "avgHits": 0.8852459016393442,
@@ -450,8 +450,8 @@
     {
       "trigger": 13,
       "samples": 60,
-      "hits": 44,
-      "ge1": 36,
+      "hits": 43,
+      "ge1": 34,
       "blocks": [
         {
           "samples": 20,
@@ -459,15 +459,15 @@
         },
         {
           "samples": 22,
-          "atLeast1": 0.6363636363636364
+          "atLeast1": 0.5909090909090909
         },
         {
           "samples": 18,
-          "atLeast1": 0.5555555555555556
+          "atLeast1": 0.5
         }
       ],
-      "avgHits": 0.7333333333333333,
-      "atLeast1": 0.6
+      "avgHits": 0.7166666666666667,
+      "atLeast1": 0.5666666666666667
     },
     {
       "trigger": 14,
@@ -735,13 +735,13 @@
     },
     {
       "trigger": 33,
-      "samples": 25,
-      "hits": 21,
-      "ge1": 14,
+      "samples": 24,
+      "hits": 17,
+      "ge1": 12,
       "blocks": [
         {
-          "samples": 6,
-          "atLeast1": 0.6666666666666666
+          "samples": 5,
+          "atLeast1": 0.4
         },
         {
           "samples": 14,
@@ -752,8 +752,8 @@
           "atLeast1": 0.4
         }
       ],
-      "avgHits": 0.84,
-      "atLeast1": 0.56
+      "avgHits": 0.7083333333333334,
+      "atLeast1": 0.5
     },
     {
       "trigger": 5,
