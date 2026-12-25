@@ -1,7 +1,7 @@
 {
   "version": "position3-forward-v1",
-  "updatedAt": "2026-12-24T20:53:34.352Z",
-  "dataThrough": "2026-12-24",
+  "updatedAt": "2026-12-25T19:50:21.918Z",
+  "dataThrough": "2026-12-25",
   "predictions": [
     {
       "id": "115000280-position3-forward-v1",
@@ -6983,8 +6983,266 @@
         }
       ],
       "calendarNextDay": {
+        "status": "settled",
+        "period": "115000311",
+        "date": "2026-12-25",
+        "numbers": [
+          4,
+          6,
+          19,
+          34,
+          36
+        ],
+        "formalHits": [],
+        "dragHits": []
+      },
+      "result": {
+        "period": "115000311",
+        "date": "2026-12-25",
+        "numbers": [
+          4,
+          6,
+          19,
+          34,
+          36
+        ],
+        "formalHits": [],
+        "dragHits": [],
+        "formalHitCount": 0,
+        "dragHitCount": 0,
+        "settledAt": "2026-12-25T19:50:21.913Z"
+      }
+    },
+    {
+      "id": "115000311-position3-forward-v1",
+      "createdAt": "2026-12-25T19:50:21.918Z",
+      "sourcePeriod": "115000311",
+      "sourceDate": "2026-12-25",
+      "sourceNumbers": [
+        4,
+        6,
+        19,
+        34,
+        36
+      ],
+      "triggerPosition": 3,
+      "triggerNumber": 19,
+      "trainingPairs": 295,
+      "trainingThrough": "2026-12-24",
+      "formalTop5": [
+        30,
+        32,
+        12,
+        28,
+        39
+      ],
+      "dragTop5": [
+        19,
+        37,
+        5,
+        10,
+        23
+      ],
+      "dragRanking": [
+        {
+          "number": 19,
+          "hits": 56,
+          "rate": 0.18983050847457628
+        },
+        {
+          "number": 37,
+          "hits": 52,
+          "rate": 0.17627118644067796
+        },
+        {
+          "number": 5,
+          "hits": 50,
+          "rate": 0.1694915254237288
+        },
+        {
+          "number": 10,
+          "hits": 47,
+          "rate": 0.15932203389830507
+        },
+        {
+          "number": 23,
+          "hits": 47,
+          "rate": 0.15932203389830507
+        },
+        {
+          "number": 32,
+          "hits": 47,
+          "rate": 0.15932203389830507
+        },
+        {
+          "number": 22,
+          "hits": 43,
+          "rate": 0.14576271186440679
+        },
+        {
+          "number": 15,
+          "hits": 42,
+          "rate": 0.1423728813559322
+        },
+        {
+          "number": 9,
+          "hits": 41,
+          "rate": 0.13898305084745763
+        },
+        {
+          "number": 29,
+          "hits": 41,
+          "rate": 0.13898305084745763
+        },
+        {
+          "number": 34,
+          "hits": 41,
+          "rate": 0.13898305084745763
+        },
+        {
+          "number": 17,
+          "hits": 40,
+          "rate": 0.13559322033898305
+        },
+        {
+          "number": 20,
+          "hits": 40,
+          "rate": 0.13559322033898305
+        },
+        {
+          "number": 35,
+          "hits": 40,
+          "rate": 0.13559322033898305
+        },
+        {
+          "number": 4,
+          "hits": 39,
+          "rate": 0.13220338983050847
+        },
+        {
+          "number": 27,
+          "hits": 39,
+          "rate": 0.13220338983050847
+        },
+        {
+          "number": 36,
+          "hits": 39,
+          "rate": 0.13220338983050847
+        },
+        {
+          "number": 2,
+          "hits": 38,
+          "rate": 0.1288135593220339
+        },
+        {
+          "number": 25,
+          "hits": 38,
+          "rate": 0.1288135593220339
+        },
+        {
+          "number": 26,
+          "hits": 37,
+          "rate": 0.12542372881355932
+        },
+        {
+          "number": 11,
+          "hits": 36,
+          "rate": 0.12203389830508475
+        },
+        {
+          "number": 30,
+          "hits": 36,
+          "rate": 0.12203389830508475
+        },
+        {
+          "number": 31,
+          "hits": 36,
+          "rate": 0.12203389830508475
+        },
+        {
+          "number": 18,
+          "hits": 35,
+          "rate": 0.11864406779661017
+        },
+        {
+          "number": 28,
+          "hits": 35,
+          "rate": 0.11864406779661017
+        },
+        {
+          "number": 21,
+          "hits": 34,
+          "rate": 0.1152542372881356
+        },
+        {
+          "number": 33,
+          "hits": 34,
+          "rate": 0.1152542372881356
+        },
+        {
+          "number": 38,
+          "hits": 34,
+          "rate": 0.1152542372881356
+        },
+        {
+          "number": 39,
+          "hits": 34,
+          "rate": 0.1152542372881356
+        },
+        {
+          "number": 14,
+          "hits": 33,
+          "rate": 0.11186440677966102
+        },
+        {
+          "number": 6,
+          "hits": 32,
+          "rate": 0.10847457627118644
+        },
+        {
+          "number": 1,
+          "hits": 31,
+          "rate": 0.10508474576271186
+        },
+        {
+          "number": 3,
+          "hits": 31,
+          "rate": 0.10508474576271186
+        },
+        {
+          "number": 24,
+          "hits": 31,
+          "rate": 0.10508474576271186
+        },
+        {
+          "number": 7,
+          "hits": 30,
+          "rate": 0.1016949152542373
+        },
+        {
+          "number": 16,
+          "hits": 30,
+          "rate": 0.1016949152542373
+        },
+        {
+          "number": 12,
+          "hits": 29,
+          "rate": 0.09830508474576272
+        },
+        {
+          "number": 13,
+          "hits": 29,
+          "rate": 0.09830508474576272
+        },
+        {
+          "number": 8,
+          "hits": 28,
+          "rate": 0.09491525423728814
+        }
+      ],
+      "calendarNextDay": {
         "status": "pending",
-        "targetDate": "2026-12-25"
+        "targetDate": "2026-12-26"
       }
     }
   ]
