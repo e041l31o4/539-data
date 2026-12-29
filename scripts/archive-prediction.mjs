@@ -264,13 +264,11 @@ function main() {
   const latest = draws.at(-1);
   const exists = archive.predictions.some(p => p.sourcePeriod === latest.period);
   const pendingLatest = archive.predictions.find(p => p.sourcePeriod === latest.period && !p.result);
-  if (pendingLatest && (
-    pendingLatest.modelVersion !== MODEL_VERSION ||
-    !pendingLatest.experimentalModels?.adaptive ||
+  // Sealed predictions are immutable: a model upgrade must never rewrite an
+  // already-issued pending pick. Only fill in missing experimental tracks.
+  if (pendingLatest && (!pendingLatest.experimentalModels?.adaptive ||
     !pendingLatest.experimentalModels?.twoStar ||
-    !pendingLatest.experimentalModels?.tripleChallenge ||
-    !pendingLatest.modelFactors?.positionDragRankWeight
-  )) {
+    !pendingLatest.experimentalModels?.tripleChallenge)) {
     const ranking = multiFactorRanking(draws);
     const previousTop5 = archive.predictions
       .filter(p => p.sourceDate < pendingLatest.sourceDate ||
@@ -278,43 +276,10 @@ function main() {
       .at(-1)?.top5 || [];
     const experimental = experimentalRankings(draws, ranking, previousTop5);
     const adaptive = adaptiveObjectiveRanking(draws, ranking);
-
-    // Preserve the previously issued pending pick for audit before revising it.
-    if (pendingLatest.modelVersion !== MODEL_VERSION) {
-      pendingLatest.revisions ||= [];
-      pendingLatest.revisions.push({
-        modelVersion: pendingLatest.modelVersion || "unknown",
-        revisedAt: new Date().toISOString(),
-        top5: pendingLatest.top5,
-        backup5: pendingLatest.backup5
-      });
-    }
-    pendingLatest.id = latest.period + "-" + MODEL_VERSION;
-    pendingLatest.modelVersion = MODEL_VERSION;
-    pendingLatest.top5 = ranking.slice(0, 5).map(x => x.n);
-    pendingLatest.backup5 = ranking.slice(5, 10).map(x => x.n);
-    pendingLatest.modelFactors = { baseRankWeight: 0.95, positionDragRankWeight: 0.05, positions: [1, 2, 3, 4, 5], includesAnyPositionTrigger: true, nextDrawHorizons: [1, 2, 3, 4, 5], exactCalendarDPlus1: true };
-    pendingLatest.ranking = ranking.map((x, i) => ({
-      rank: i + 1, number: x.n, score: x.score, baseScore: x.baseScore,
-      dragScore: x.dragScore, dragRank: x.dragRank,
-      linkScore: x.linkScore, trend: x.trend, omission: x.omission
-    }));
     pendingLatest.experimentalModels = {
-      twoStar: {
-        version: "ablate-link-v1",
-        objective: "優先檢驗二星以上比例",
-        top5: experimental.twoStar
-      },
-      tripleChallenge: {
-        version: "turnover-0.5sd-v1",
-        objective: "獨立檢驗三星以上比例，不保證提高",
-        top5: experimental.tripleChallenge
-      },
-      adaptive: {
-        version: "adaptive-rank-ensemble-v1",
-        objective: "依最近100期策略實績動態調整權重，獨立追蹤未來命中",
-        ...adaptive
-      }
+      twoStar: { version: "ablate-link-v1", objective: "優先檢驗二星以上比例", top5: experimental.twoStar },
+      tripleChallenge: { version: "turnover-0.5sd-v1", objective: "獨立檢驗三星以上比例，不保證提高", top5: experimental.tripleChallenge },
+      adaptive: { version: "adaptive-rank-ensemble-v1", objective: "依最近100期策略實績動態調整權重，獨立追蹤未來命中", ...adaptive }
     };
     changed = true;
   }
