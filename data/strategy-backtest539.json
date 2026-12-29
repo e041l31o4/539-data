@@ -1,0 +1,4438 @@
+{
+  "version": "walkforward-strategy-v1",
+  "dataThrough": "2026-12-29",
+  "historyCount": 6058,
+  "testPeriods": 3000,
+  "testFrom": "2017-06-07",
+  "testTo": "2026-12-29",
+  "selectionPeriods": 2000,
+  "selectionFrom": "2017-06-07",
+  "selectionTo": "2023-10-26",
+  "validationPeriods": 1000,
+  "validationFrom": "2023-10-27",
+  "validationTo": "2026-12-29",
+  "method": "逐期 walk-forward：每期選號只用開獎前資料。前2000期為選型段、後1000期為時間順序驗證段；候選策略曾在同一歷史上探索，驗證段屬診斷性、非預先註冊盲測，多重比較下最佳者有過擬合風險。隨機基準平均命中0.6410、≥2為11.40%、≥3為1.00%。",
+  "randomBaseline": {
+    "averageHits": 0.6410256410256411,
+    "atLeast2Pct": 11.3973,
+    "atLeast3Pct": 1.0041
+  },
+  "strategies": [
+    {
+      "id": "freqLong",
+      "label": "頻率長窗180/365/730",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.653,
+        "se": 0.0163,
+        "atLeast2Pct": 12,
+        "atLeast3Pct": 1.4,
+        "distribution": [
+          964,
+          796,
+          212,
+          26,
+          2,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.684,
+        "se": 0.0224,
+        "atLeast2Pct": 11.4,
+        "atLeast3Pct": 1.4,
+        "distribution": [
+          444,
+          442,
+          100,
+          14,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6633,
+        "se": 0.0132,
+        "atLeast2Pct": 11.8,
+        "atLeast3Pct": 1.4,
+        "distribution": [
+          1408,
+          1238,
+          312,
+          40,
+          2,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.628,
+          "se": 0.0229,
+          "atLeast2Pct": 12,
+          "atLeast3Pct": 1,
+          "distribution": [
+            504,
+            376,
+            110,
+            8,
+            2,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.678,
+          "se": 0.023,
+          "atLeast2Pct": 12,
+          "atLeast3Pct": 1.8,
+          "distribution": [
+            460,
+            420,
+            102,
+            18,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.684,
+          "se": 0.0224,
+          "atLeast2Pct": 11.4,
+          "atLeast3Pct": 1.4,
+          "distribution": [
+            444,
+            442,
+            100,
+            14,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cold90",
+      "label": "冷號90",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6645,
+        "se": 0.0162,
+        "atLeast2Pct": 11.75,
+        "atLeast3Pct": 1.45,
+        "distribution": [
+          938,
+          827,
+          206,
+          26,
+          3,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.684,
+        "se": 0.0233,
+        "atLeast2Pct": 13.8,
+        "atLeast3Pct": 1.3,
+        "distribution": [
+          467,
+          395,
+          125,
+          13,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.671,
+        "se": 0.0133,
+        "atLeast2Pct": 12.43,
+        "atLeast3Pct": 1.4,
+        "distribution": [
+          1405,
+          1222,
+          331,
+          39,
+          3,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.667,
+          "se": 0.0229,
+          "atLeast2Pct": 11.2,
+          "atLeast3Pct": 1.5,
+          "distribution": [
+            463,
+            425,
+            97,
+            12,
+            3,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.662,
+          "se": 0.0229,
+          "atLeast2Pct": 12.3,
+          "atLeast3Pct": 1.4,
+          "distribution": [
+            475,
+            402,
+            109,
+            14,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.684,
+          "se": 0.0233,
+          "atLeast2Pct": 13.8,
+          "atLeast3Pct": 1.3,
+          "distribution": [
+            467,
+            395,
+            125,
+            13,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trendPlusGap",
+      "label": "趨勢+遺漏",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.662,
+        "se": 0.0162,
+        "atLeast2Pct": 12.85,
+        "atLeast3Pct": 0.95,
+        "distribution": [
+          953,
+          790,
+          238,
+          18,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.682,
+        "se": 0.0226,
+        "atLeast2Pct": 13,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          456,
+          414,
+          122,
+          8,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6687,
+        "se": 0.0131,
+        "atLeast2Pct": 12.9,
+        "atLeast3Pct": 0.9,
+        "distribution": [
+          1409,
+          1204,
+          360,
+          26,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.645,
+          "se": 0.0223,
+          "atLeast2Pct": 11.8,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            481,
+            401,
+            110,
+            8,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.679,
+          "se": 0.0234,
+          "atLeast2Pct": 13.9,
+          "atLeast3Pct": 1.1,
+          "distribution": [
+            472,
+            389,
+            128,
+            10,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.682,
+          "se": 0.0226,
+          "atLeast2Pct": 13,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            456,
+            414,
+            122,
+            8,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freqPlusGap",
+      "label": "頻率+遺漏(0.5)",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6645,
+        "se": 0.0162,
+        "atLeast2Pct": 12.9,
+        "atLeast3Pct": 1.1,
+        "distribution": [
+          952,
+          790,
+          236,
+          21,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.68,
+        "se": 0.0225,
+        "atLeast2Pct": 12.8,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          456,
+          416,
+          120,
+          8,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6697,
+        "se": 0.0132,
+        "atLeast2Pct": 12.87,
+        "atLeast3Pct": 1,
+        "distribution": [
+          1408,
+          1206,
+          356,
+          29,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.653,
+          "se": 0.0227,
+          "atLeast2Pct": 12.4,
+          "atLeast3Pct": 1,
+          "distribution": [
+            481,
+            395,
+            114,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.676,
+          "se": 0.0233,
+          "atLeast2Pct": 13.4,
+          "atLeast3Pct": 1.2,
+          "distribution": [
+            471,
+            395,
+            122,
+            11,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.68,
+          "se": 0.0225,
+          "atLeast2Pct": 12.8,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            456,
+            416,
+            120,
+            8,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cold365",
+      "label": "冷號365",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.655,
+        "se": 0.0161,
+        "atLeast2Pct": 12.1,
+        "atLeast3Pct": 1.15,
+        "distribution": [
+          957,
+          801,
+          219,
+          21,
+          2,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.68,
+        "se": 0.0227,
+        "atLeast2Pct": 13.3,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          461,
+          406,
+          125,
+          8,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6633,
+        "se": 0.0131,
+        "atLeast2Pct": 12.5,
+        "atLeast3Pct": 1.03,
+        "distribution": [
+          1418,
+          1207,
+          344,
+          29,
+          2,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.636,
+          "se": 0.0223,
+          "atLeast2Pct": 11.4,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            487,
+            399,
+            105,
+            9,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.674,
+          "se": 0.0233,
+          "atLeast2Pct": 12.8,
+          "atLeast3Pct": 1.4,
+          "distribution": [
+            470,
+            402,
+            114,
+            12,
+            2,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.68,
+          "se": 0.0227,
+          "atLeast2Pct": 13.3,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            461,
+            406,
+            125,
+            8,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trendPlusGap45",
+      "label": "趨勢+遺漏0.45",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.666,
+        "se": 0.0162,
+        "atLeast2Pct": 12.95,
+        "atLeast3Pct": 1.05,
+        "distribution": [
+          949,
+          792,
+          238,
+          20,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.68,
+        "se": 0.0224,
+        "atLeast2Pct": 12.7,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          455,
+          418,
+          119,
+          8,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6707,
+        "se": 0.0132,
+        "atLeast2Pct": 12.87,
+        "atLeast3Pct": 0.97,
+        "distribution": [
+          1404,
+          1210,
+          357,
+          28,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.652,
+          "se": 0.0226,
+          "atLeast2Pct": 12.4,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            481,
+            395,
+            115,
+            9,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.68,
+          "se": 0.0233,
+          "atLeast2Pct": 13.5,
+          "atLeast3Pct": 1.2,
+          "distribution": [
+            468,
+            397,
+            123,
+            11,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.68,
+          "se": 0.0224,
+          "atLeast2Pct": 12.7,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            455,
+            418,
+            119,
+            8,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trendPlusGap60",
+      "label": "趨勢+遺漏0.6",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6645,
+        "se": 0.0162,
+        "atLeast2Pct": 12.95,
+        "atLeast3Pct": 1,
+        "distribution": [
+          951,
+          790,
+          239,
+          19,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.68,
+        "se": 0.0226,
+        "atLeast2Pct": 12.9,
+        "atLeast3Pct": 0.9,
+        "distribution": [
+          458,
+          413,
+          120,
+          9,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6697,
+        "se": 0.0132,
+        "atLeast2Pct": 12.93,
+        "atLeast3Pct": 0.97,
+        "distribution": [
+          1409,
+          1203,
+          359,
+          28,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.647,
+          "se": 0.0226,
+          "atLeast2Pct": 12.3,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            485,
+            392,
+            114,
+            9,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.682,
+          "se": 0.0232,
+          "atLeast2Pct": 13.6,
+          "atLeast3Pct": 1.1,
+          "distribution": [
+            466,
+            398,
+            125,
+            10,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.68,
+          "se": 0.0226,
+          "atLeast2Pct": 12.9,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            458,
+            413,
+            120,
+            9,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "currentTurnover0.1",
+      "label": "現行+換號懲罰0.1SD",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.667,
+        "se": 0.0162,
+        "atLeast2Pct": 13.4,
+        "atLeast3Pct": 0.85,
+        "distribution": [
+          952,
+          780,
+          251,
+          16,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.68,
+        "se": 0.0228,
+        "atLeast2Pct": 13.4,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          462,
+          404,
+          126,
+          8,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6713,
+        "se": 0.0132,
+        "atLeast2Pct": 13.4,
+        "atLeast3Pct": 0.83,
+        "distribution": [
+          1414,
+          1184,
+          377,
+          24,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.653,
+          "se": 0.0226,
+          "atLeast2Pct": 12.7,
+          "atLeast3Pct": 0.7,
+          "distribution": [
+            481,
+            392,
+            120,
+            7,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.681,
+          "se": 0.0234,
+          "atLeast2Pct": 14.1,
+          "atLeast3Pct": 1,
+          "distribution": [
+            471,
+            388,
+            131,
+            9,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.68,
+          "se": 0.0228,
+          "atLeast2Pct": 13.4,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            462,
+            404,
+            126,
+            8,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coldBalanced",
+      "label": "冷號融合30/90/365",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6715,
+        "se": 0.0161,
+        "atLeast2Pct": 12.65,
+        "atLeast3Pct": 1,
+        "distribution": [
+          931,
+          816,
+          233,
+          19,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.679,
+        "se": 0.0226,
+        "atLeast2Pct": 13,
+        "atLeast3Pct": 0.7,
+        "distribution": [
+          459,
+          411,
+          123,
+          6,
+          1,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.674,
+        "se": 0.0131,
+        "atLeast2Pct": 12.77,
+        "atLeast3Pct": 0.9,
+        "distribution": [
+          1390,
+          1227,
+          356,
+          25,
+          2,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.675,
+          "se": 0.0227,
+          "atLeast2Pct": 12.4,
+          "atLeast3Pct": 1,
+          "distribution": [
+            460,
+            416,
+            114,
+            9,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.668,
+          "se": 0.0228,
+          "atLeast2Pct": 12.9,
+          "atLeast3Pct": 1,
+          "distribution": [
+            471,
+            400,
+            119,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.679,
+          "se": 0.0226,
+          "atLeast2Pct": 13,
+          "atLeast3Pct": 0.7,
+          "distribution": [
+            459,
+            411,
+            123,
+            6,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trendPlusGap15",
+      "label": "趨勢+遺漏0.15",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.664,
+        "se": 0.0162,
+        "atLeast2Pct": 13.15,
+        "atLeast3Pct": 0.85,
+        "distribution": [
+          953,
+          784,
+          246,
+          16,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.679,
+        "se": 0.0227,
+        "atLeast2Pct": 12.9,
+        "atLeast3Pct": 1,
+        "distribution": [
+          460,
+          411,
+          119,
+          10,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.669,
+        "se": 0.0132,
+        "atLeast2Pct": 13.07,
+        "atLeast3Pct": 0.9,
+        "distribution": [
+          1413,
+          1195,
+          365,
+          26,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.649,
+          "se": 0.0224,
+          "atLeast2Pct": 12.6,
+          "atLeast3Pct": 0.6,
+          "distribution": [
+            483,
+            391,
+            120,
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.679,
+          "se": 0.0233,
+          "atLeast2Pct": 13.7,
+          "atLeast3Pct": 1.1,
+          "distribution": [
+            470,
+            393,
+            126,
+            10,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.679,
+          "se": 0.0227,
+          "atLeast2Pct": 12.9,
+          "atLeast3Pct": 1,
+          "distribution": [
+            460,
+            411,
+            119,
+            10,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freqPlusGapSmall",
+      "label": "頻率+遺漏(0.2)",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6645,
+        "se": 0.0161,
+        "atLeast2Pct": 13.1,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          950,
+          788,
+          246,
+          15,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.678,
+        "se": 0.0226,
+        "atLeast2Pct": 12.8,
+        "atLeast3Pct": 0.9,
+        "distribution": [
+          459,
+          413,
+          119,
+          9,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.669,
+        "se": 0.0131,
+        "atLeast2Pct": 13,
+        "atLeast3Pct": 0.83,
+        "distribution": [
+          1409,
+          1201,
+          365,
+          24,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.652,
+          "se": 0.0224,
+          "atLeast2Pct": 12.5,
+          "atLeast3Pct": 0.6,
+          "distribution": [
+            479,
+            396,
+            119,
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.677,
+          "se": 0.0232,
+          "atLeast2Pct": 13.7,
+          "atLeast3Pct": 1,
+          "distribution": [
+            471,
+            392,
+            127,
+            9,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.678,
+          "se": 0.0226,
+          "atLeast2Pct": 12.8,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            459,
+            413,
+            119,
+            9,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cold60",
+      "label": "冷號60",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6465,
+        "se": 0.0159,
+        "atLeast2Pct": 11.95,
+        "atLeast3Pct": 0.95,
+        "distribution": [
+          965,
+          796,
+          220,
+          19,
+          0,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.677,
+        "se": 0.0234,
+        "atLeast2Pct": 13.3,
+        "atLeast3Pct": 1.6,
+        "distribution": [
+          472,
+          395,
+          117,
+          16,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6567,
+        "se": 0.0132,
+        "atLeast2Pct": 12.4,
+        "atLeast3Pct": 1.17,
+        "distribution": [
+          1437,
+          1191,
+          337,
+          35,
+          0,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.64,
+          "se": 0.0221,
+          "atLeast2Pct": 10.7,
+          "atLeast3Pct": 1.1,
+          "distribution": [
+            478,
+            415,
+            96,
+            11,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.653,
+          "se": 0.0229,
+          "atLeast2Pct": 13.2,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            487,
+            381,
+            124,
+            8,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.677,
+          "se": 0.0234,
+          "atLeast2Pct": 13.3,
+          "atLeast3Pct": 1.6,
+          "distribution": [
+            472,
+            395,
+            117,
+            16,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freqLongAlt",
+      "label": "頻率365/730",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6625,
+        "se": 0.0162,
+        "atLeast2Pct": 12.5,
+        "atLeast3Pct": 1.15,
+        "distribution": [
+          949,
+          801,
+          227,
+          22,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.677,
+        "se": 0.0226,
+        "atLeast2Pct": 12.3,
+        "atLeast3Pct": 1.1,
+        "distribution": [
+          457,
+          420,
+          112,
+          11,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6673,
+        "se": 0.0131,
+        "atLeast2Pct": 12.43,
+        "atLeast3Pct": 1.13,
+        "distribution": [
+          1406,
+          1221,
+          339,
+          33,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.637,
+          "se": 0.0224,
+          "atLeast2Pct": 11.6,
+          "atLeast3Pct": 1,
+          "distribution": [
+            489,
+            395,
+            106,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.688,
+          "se": 0.0233,
+          "atLeast2Pct": 13.4,
+          "atLeast3Pct": 1.3,
+          "distribution": [
+            460,
+            406,
+            121,
+            12,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.677,
+          "se": 0.0226,
+          "atLeast2Pct": 12.3,
+          "atLeast3Pct": 1.1,
+          "distribution": [
+            457,
+            420,
+            112,
+            11,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "currentNoDrag",
+      "label": "現行基礎分（無拖牌）",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6685,
+        "se": 0.0162,
+        "atLeast2Pct": 13.2,
+        "atLeast3Pct": 0.85,
+        "distribution": [
+          945,
+          791,
+          247,
+          16,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.675,
+        "se": 0.0228,
+        "atLeast2Pct": 13,
+        "atLeast3Pct": 1,
+        "distribution": [
+          465,
+          405,
+          120,
+          10,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6707,
+        "se": 0.0132,
+        "atLeast2Pct": 13.13,
+        "atLeast3Pct": 0.9,
+        "distribution": [
+          1410,
+          1196,
+          367,
+          26,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.65,
+          "se": 0.0225,
+          "atLeast2Pct": 12.2,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            481,
+            397,
+            113,
+            9,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.687,
+          "se": 0.0232,
+          "atLeast2Pct": 14.2,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            464,
+            394,
+            134,
+            7,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.675,
+          "se": 0.0228,
+          "atLeast2Pct": 13,
+          "atLeast3Pct": 1,
+          "distribution": [
+            465,
+            405,
+            120,
+            10,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "currentFormal",
+      "label": "現行正式 v1.3.1（含5%拖牌）",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.665,
+        "se": 0.0161,
+        "atLeast2Pct": 13,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          947,
+          793,
+          244,
+          15,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.672,
+        "se": 0.0226,
+        "atLeast2Pct": 12.7,
+        "atLeast3Pct": 0.9,
+        "distribution": [
+          464,
+          409,
+          118,
+          9,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6673,
+        "se": 0.0131,
+        "atLeast2Pct": 12.9,
+        "atLeast3Pct": 0.83,
+        "distribution": [
+          1411,
+          1202,
+          362,
+          24,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.642,
+          "se": 0.0224,
+          "atLeast2Pct": 11.9,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            485,
+            396,
+            111,
+            8,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.688,
+          "se": 0.0231,
+          "atLeast2Pct": 14.1,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            462,
+            397,
+            133,
+            7,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.672,
+          "se": 0.0226,
+          "atLeast2Pct": 12.7,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            464,
+            409,
+            118,
+            9,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freqBalanced",
+      "label": "頻率融合30/90/365",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6595,
+        "se": 0.0161,
+        "atLeast2Pct": 13,
+        "atLeast3Pct": 0.85,
+        "distribution": [
+          959,
+          781,
+          243,
+          16,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.672,
+        "se": 0.0225,
+        "atLeast2Pct": 12.6,
+        "atLeast3Pct": 0.9,
+        "distribution": [
+          463,
+          411,
+          117,
+          9,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6637,
+        "se": 0.0131,
+        "atLeast2Pct": 12.87,
+        "atLeast3Pct": 0.87,
+        "distribution": [
+          1422,
+          1192,
+          360,
+          25,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.646,
+          "se": 0.0226,
+          "atLeast2Pct": 12.7,
+          "atLeast3Pct": 0.7,
+          "distribution": [
+            488,
+            385,
+            120,
+            7,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.673,
+          "se": 0.0231,
+          "atLeast2Pct": 13.3,
+          "atLeast3Pct": 1,
+          "distribution": [
+            471,
+            396,
+            123,
+            9,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.672,
+          "se": 0.0225,
+          "atLeast2Pct": 12.6,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            463,
+            411,
+            117,
+            9,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cold90Gap",
+      "label": "冷號90+遺漏",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.662,
+        "se": 0.0162,
+        "atLeast2Pct": 11.8,
+        "atLeast3Pct": 1.45,
+        "distribution": [
+          944,
+          820,
+          207,
+          26,
+          3,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.667,
+        "se": 0.0232,
+        "atLeast2Pct": 14,
+        "atLeast3Pct": 0.9,
+        "distribution": [
+          482,
+          378,
+          131,
+          9,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6637,
+        "se": 0.0133,
+        "atLeast2Pct": 12.53,
+        "atLeast3Pct": 1.27,
+        "distribution": [
+          1426,
+          1198,
+          338,
+          35,
+          3,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.658,
+          "se": 0.023,
+          "atLeast2Pct": 11,
+          "atLeast3Pct": 1.6,
+          "distribution": [
+            471,
+            419,
+            94,
+            13,
+            3,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.666,
+          "se": 0.0229,
+          "atLeast2Pct": 12.6,
+          "atLeast3Pct": 1.3,
+          "distribution": [
+            473,
+            401,
+            113,
+            13,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.667,
+          "se": 0.0232,
+          "atLeast2Pct": 14,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            482,
+            378,
+            131,
+            9,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freq365",
+      "label": "頻率365",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.669,
+        "se": 0.0162,
+        "atLeast2Pct": 12.2,
+        "atLeast3Pct": 1.3,
+        "distribution": [
+          934,
+          822,
+          218,
+          24,
+          2,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.664,
+        "se": 0.0222,
+        "atLeast2Pct": 11.6,
+        "atLeast3Pct": 0.9,
+        "distribution": [
+          461,
+          423,
+          107,
+          9,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6673,
+        "se": 0.0131,
+        "atLeast2Pct": 12,
+        "atLeast3Pct": 1.17,
+        "distribution": [
+          1395,
+          1245,
+          325,
+          33,
+          2,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.646,
+          "se": 0.0224,
+          "atLeast2Pct": 11.3,
+          "atLeast3Pct": 1,
+          "distribution": [
+            478,
+            409,
+            103,
+            9,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.692,
+          "se": 0.0233,
+          "atLeast2Pct": 13.1,
+          "atLeast3Pct": 1.6,
+          "distribution": [
+            456,
+            413,
+            115,
+            15,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.664,
+          "se": 0.0222,
+          "atLeast2Pct": 11.6,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            461,
+            423,
+            107,
+            9,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freq730",
+      "label": "頻率730",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.655,
+        "se": 0.0159,
+        "atLeast2Pct": 11.3,
+        "atLeast3Pct": 1.3,
+        "distribution": [
+          943,
+          831,
+          200,
+          25,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.663,
+        "se": 0.0222,
+        "atLeast2Pct": 11.7,
+        "atLeast3Pct": 0.9,
+        "distribution": [
+          463,
+          420,
+          108,
+          9,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6577,
+        "se": 0.0129,
+        "atLeast2Pct": 11.43,
+        "atLeast3Pct": 1.17,
+        "distribution": [
+          1406,
+          1251,
+          308,
+          34,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.65,
+          "se": 0.0226,
+          "atLeast2Pct": 11.3,
+          "atLeast3Pct": 1.4,
+          "distribution": [
+            477,
+            410,
+            99,
+            14,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.66,
+          "se": 0.0225,
+          "atLeast2Pct": 11.3,
+          "atLeast3Pct": 1.2,
+          "distribution": [
+            466,
+            421,
+            101,
+            11,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.663,
+          "se": 0.0222,
+          "atLeast2Pct": 11.7,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            463,
+            420,
+            108,
+            9,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hotColdMix",
+      "label": "短熱+長冷",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6635,
+        "se": 0.0162,
+        "atLeast2Pct": 11.25,
+        "atLeast3Pct": 1.65,
+        "distribution": [
+          934,
+          841,
+          192,
+          30,
+          3,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.662,
+        "se": 0.0227,
+        "atLeast2Pct": 12.4,
+        "atLeast3Pct": 1.1,
+        "distribution": [
+          473,
+          403,
+          113,
+          11,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.663,
+        "se": 0.0132,
+        "atLeast2Pct": 11.63,
+        "atLeast3Pct": 1.47,
+        "distribution": [
+          1407,
+          1244,
+          305,
+          41,
+          3,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.651,
+          "se": 0.0226,
+          "atLeast2Pct": 10.6,
+          "atLeast3Pct": 1.6,
+          "distribution": [
+            472,
+            422,
+            90,
+            15,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.676,
+          "se": 0.0232,
+          "atLeast2Pct": 11.9,
+          "atLeast3Pct": 1.7,
+          "distribution": [
+            462,
+            419,
+            102,
+            15,
+            2,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.662,
+          "se": 0.0227,
+          "atLeast2Pct": 12.4,
+          "atLeast3Pct": 1.1,
+          "distribution": [
+            473,
+            403,
+            113,
+            11,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "currentTurnover0.25",
+      "label": "現行+換號懲罰0.25SD",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.658,
+        "se": 0.016,
+        "atLeast2Pct": 12.8,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          956,
+          788,
+          240,
+          16,
+          0,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.662,
+        "se": 0.0226,
+        "atLeast2Pct": 11.6,
+        "atLeast3Pct": 1.4,
+        "distribution": [
+          468,
+          416,
+          102,
+          14,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6593,
+        "se": 0.0131,
+        "atLeast2Pct": 12.4,
+        "atLeast3Pct": 1,
+        "distribution": [
+          1424,
+          1204,
+          342,
+          30,
+          0,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.637,
+          "se": 0.0219,
+          "atLeast2Pct": 11.5,
+          "atLeast3Pct": 0.5,
+          "distribution": [
+            483,
+            402,
+            110,
+            5,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.679,
+          "se": 0.0233,
+          "atLeast2Pct": 14.1,
+          "atLeast3Pct": 1.1,
+          "distribution": [
+            473,
+            386,
+            130,
+            11,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.662,
+          "se": 0.0226,
+          "atLeast2Pct": 11.6,
+          "atLeast3Pct": 1.4,
+          "distribution": [
+            468,
+            416,
+            102,
+            14,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neighborPrev",
+      "label": "前後號±1",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.622,
+        "se": 0.0156,
+        "atLeast2Pct": 10.8,
+        "atLeast3Pct": 0.85,
+        "distribution": [
+          990,
+          794,
+          199,
+          16,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.661,
+        "se": 0.0225,
+        "atLeast2Pct": 11.6,
+        "atLeast3Pct": 1.2,
+        "distribution": [
+          467,
+          417,
+          104,
+          12,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.635,
+        "se": 0.0128,
+        "atLeast2Pct": 11.07,
+        "atLeast3Pct": 0.97,
+        "distribution": [
+          1457,
+          1211,
+          303,
+          28,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.62,
+          "se": 0.0222,
+          "atLeast2Pct": 11,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            499,
+            391,
+            101,
+            9,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.624,
+          "se": 0.022,
+          "atLeast2Pct": 10.6,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            491,
+            403,
+            98,
+            7,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.661,
+          "se": 0.0225,
+          "atLeast2Pct": 11.6,
+          "atLeast3Pct": 1.2,
+          "distribution": [
+            467,
+            417,
+            104,
+            12,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freqShort",
+      "label": "頻率短窗30/60",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6425,
+        "se": 0.016,
+        "atLeast2Pct": 12.05,
+        "atLeast3Pct": 1.1,
+        "distribution": [
+          978,
+          781,
+          219,
+          22,
+          0,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.658,
+        "se": 0.0224,
+        "atLeast2Pct": 11.5,
+        "atLeast3Pct": 1.2,
+        "distribution": [
+          469,
+          416,
+          103,
+          12,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6477,
+        "se": 0.013,
+        "atLeast2Pct": 11.87,
+        "atLeast3Pct": 1.13,
+        "distribution": [
+          1447,
+          1197,
+          322,
+          34,
+          0,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.63,
+          "se": 0.0225,
+          "atLeast2Pct": 12,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            498,
+            382,
+            112,
+            8,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.655,
+          "se": 0.0229,
+          "atLeast2Pct": 12.1,
+          "atLeast3Pct": 1.4,
+          "distribution": [
+            480,
+            399,
+            107,
+            14,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.658,
+          "se": 0.0224,
+          "atLeast2Pct": 11.5,
+          "atLeast3Pct": 1.2,
+          "distribution": [
+            469,
+            416,
+            103,
+            12,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ensembleRank",
+      "label": "排名集成(預宣告)",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6605,
+        "se": 0.0161,
+        "atLeast2Pct": 12.65,
+        "atLeast3Pct": 0.9,
+        "distribution": [
+          951,
+          796,
+          235,
+          17,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.658,
+        "se": 0.0223,
+        "atLeast2Pct": 12.2,
+        "atLeast3Pct": 0.7,
+        "distribution": [
+          471,
+          407,
+          115,
+          7,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6597,
+        "se": 0.013,
+        "atLeast2Pct": 12.5,
+        "atLeast3Pct": 0.83,
+        "distribution": [
+          1422,
+          1203,
+          350,
+          24,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.663,
+          "se": 0.0229,
+          "atLeast2Pct": 12.8,
+          "atLeast3Pct": 1.1,
+          "distribution": [
+            476,
+            396,
+            117,
+            11,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.658,
+          "se": 0.0226,
+          "atLeast2Pct": 12.5,
+          "atLeast3Pct": 0.7,
+          "distribution": [
+            475,
+            400,
+            118,
+            6,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.658,
+          "se": 0.0223,
+          "atLeast2Pct": 12.2,
+          "atLeast3Pct": 0.7,
+          "distribution": [
+            471,
+            407,
+            115,
+            7,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ewma90",
+      "label": "EWMA半衰90",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.654,
+        "se": 0.0162,
+        "atLeast2Pct": 12.45,
+        "atLeast3Pct": 1.2,
+        "distribution": [
+          966,
+          785,
+          225,
+          23,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.657,
+        "se": 0.0224,
+        "atLeast2Pct": 11.7,
+        "atLeast3Pct": 1.1,
+        "distribution": [
+          471,
+          412,
+          106,
+          11,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.655,
+        "se": 0.0131,
+        "atLeast2Pct": 12.2,
+        "atLeast3Pct": 1.17,
+        "distribution": [
+          1437,
+          1197,
+          331,
+          34,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.643,
+          "se": 0.0232,
+          "atLeast2Pct": 12,
+          "atLeast3Pct": 1.6,
+          "distribution": [
+            494,
+            386,
+            104,
+            15,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.665,
+          "se": 0.0226,
+          "atLeast2Pct": 12.9,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            472,
+            399,
+            121,
+            8,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.657,
+          "se": 0.0224,
+          "atLeast2Pct": 11.7,
+          "atLeast3Pct": 1.1,
+          "distribution": [
+            471,
+            412,
+            106,
+            11,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freq180",
+      "label": "頻率180",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6365,
+        "se": 0.016,
+        "atLeast2Pct": 11.2,
+        "atLeast3Pct": 1.35,
+        "distribution": [
+          979,
+          797,
+          197,
+          26,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.654,
+        "se": 0.022,
+        "atLeast2Pct": 11.5,
+        "atLeast3Pct": 0.7,
+        "distribution": [
+          468,
+          417,
+          108,
+          7,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6423,
+        "se": 0.0129,
+        "atLeast2Pct": 11.3,
+        "atLeast3Pct": 1.13,
+        "distribution": [
+          1447,
+          1214,
+          305,
+          33,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.624,
+          "se": 0.0225,
+          "atLeast2Pct": 10.8,
+          "atLeast3Pct": 1.2,
+          "distribution": [
+            497,
+            395,
+            96,
+            11,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.649,
+          "se": 0.0228,
+          "atLeast2Pct": 11.6,
+          "atLeast3Pct": 1.5,
+          "distribution": [
+            482,
+            402,
+            101,
+            15,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.654,
+          "se": 0.022,
+          "atLeast2Pct": 11.5,
+          "atLeast3Pct": 0.7,
+          "distribution": [
+            468,
+            417,
+            108,
+            7,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tailZoneFreq",
+      "label": "頻率+尾數+區間",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.642,
+        "se": 0.016,
+        "atLeast2Pct": 11.9,
+        "atLeast3Pct": 1,
+        "distribution": [
+          975,
+          787,
+          218,
+          19,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.653,
+        "se": 0.0223,
+        "atLeast2Pct": 11.7,
+        "atLeast3Pct": 0.9,
+        "distribution": [
+          473,
+          410,
+          108,
+          9,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6457,
+        "se": 0.013,
+        "atLeast2Pct": 11.83,
+        "atLeast3Pct": 0.97,
+        "distribution": [
+          1448,
+          1197,
+          326,
+          28,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.646,
+          "se": 0.0232,
+          "atLeast2Pct": 12.4,
+          "atLeast3Pct": 1.4,
+          "distribution": [
+            493,
+            383,
+            110,
+            13,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.638,
+          "se": 0.022,
+          "atLeast2Pct": 11.4,
+          "atLeast3Pct": 0.6,
+          "distribution": [
+            482,
+            404,
+            108,
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.653,
+          "se": 0.0223,
+          "atLeast2Pct": 11.7,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            473,
+            410,
+            108,
+            9,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cold180",
+      "label": "冷號180",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.658,
+        "se": 0.0162,
+        "atLeast2Pct": 11.9,
+        "atLeast3Pct": 1.55,
+        "distribution": [
+          954,
+          808,
+          207,
+          30,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.649,
+        "se": 0.0224,
+        "atLeast2Pct": 11.7,
+        "atLeast3Pct": 1,
+        "distribution": [
+          478,
+          405,
+          107,
+          10,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.655,
+        "se": 0.0132,
+        "atLeast2Pct": 11.83,
+        "atLeast3Pct": 1.37,
+        "distribution": [
+          1432,
+          1213,
+          314,
+          40,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.657,
+          "se": 0.023,
+          "atLeast2Pct": 11.7,
+          "atLeast3Pct": 1.7,
+          "distribution": [
+            477,
+            406,
+            100,
+            17,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.659,
+          "se": 0.023,
+          "atLeast2Pct": 12.1,
+          "atLeast3Pct": 1.4,
+          "distribution": [
+            477,
+            402,
+            107,
+            13,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.649,
+          "se": 0.0224,
+          "atLeast2Pct": 11.7,
+          "atLeast3Pct": 1,
+          "distribution": [
+            478,
+            405,
+            107,
+            10,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ewma30",
+      "label": "EWMA半衰30",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.657,
+        "se": 0.016,
+        "atLeast2Pct": 11.5,
+        "atLeast3Pct": 1.4,
+        "distribution": [
+          945,
+          825,
+          202,
+          27,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.647,
+        "se": 0.0222,
+        "atLeast2Pct": 11.8,
+        "atLeast3Pct": 0.7,
+        "distribution": [
+          478,
+          404,
+          111,
+          7,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6537,
+        "se": 0.013,
+        "atLeast2Pct": 11.6,
+        "atLeast3Pct": 1.17,
+        "distribution": [
+          1423,
+          1229,
+          313,
+          34,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.657,
+          "se": 0.0226,
+          "atLeast2Pct": 11.4,
+          "atLeast3Pct": 1.4,
+          "distribution": [
+            471,
+            415,
+            100,
+            14,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.657,
+          "se": 0.0228,
+          "atLeast2Pct": 11.6,
+          "atLeast3Pct": 1.4,
+          "distribution": [
+            474,
+            410,
+            102,
+            13,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.647,
+          "se": 0.0222,
+          "atLeast2Pct": 11.8,
+          "atLeast3Pct": 0.7,
+          "distribution": [
+            478,
+            404,
+            111,
+            7,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freqAdv",
+      "label": "進階頻率融合",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.643,
+        "se": 0.0159,
+        "atLeast2Pct": 12.15,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          974,
+          783,
+          227,
+          15,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.646,
+        "se": 0.0226,
+        "atLeast2Pct": 12,
+        "atLeast3Pct": 1,
+        "distribution": [
+          484,
+          396,
+          110,
+          10,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.644,
+        "se": 0.013,
+        "atLeast2Pct": 12.1,
+        "atLeast3Pct": 0.87,
+        "distribution": [
+          1458,
+          1179,
+          337,
+          25,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.636,
+          "se": 0.0227,
+          "atLeast2Pct": 11.9,
+          "atLeast3Pct": 1.1,
+          "distribution": [
+            494,
+            387,
+            108,
+            11,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.65,
+          "se": 0.0224,
+          "atLeast2Pct": 12.4,
+          "atLeast3Pct": 0.5,
+          "distribution": [
+            480,
+            396,
+            119,
+            4,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.646,
+          "se": 0.0226,
+          "atLeast2Pct": 12,
+          "atLeast3Pct": 1,
+          "distribution": [
+            484,
+            396,
+            110,
+            10,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coldHotBalance",
+      "label": "冷熱平衡(中庸)",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6035,
+        "se": 0.0153,
+        "atLeast2Pct": 9.5,
+        "atLeast3Pct": 0.95,
+        "distribution": [
+          1003,
+          807,
+          171,
+          18,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.646,
+        "se": 0.0221,
+        "atLeast2Pct": 10.3,
+        "atLeast3Pct": 1.3,
+        "distribution": [
+          470,
+          427,
+          90,
+          13,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6177,
+        "se": 0.0126,
+        "atLeast2Pct": 9.77,
+        "atLeast3Pct": 1.07,
+        "distribution": [
+          1473,
+          1234,
+          261,
+          31,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.598,
+          "se": 0.0215,
+          "atLeast2Pct": 9.3,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            504,
+            403,
+            85,
+            7,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.609,
+          "se": 0.0218,
+          "atLeast2Pct": 9.7,
+          "atLeast3Pct": 1.1,
+          "distribution": [
+            499,
+            404,
+            86,
+            11,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.646,
+          "se": 0.0221,
+          "atLeast2Pct": 10.3,
+          "atLeast3Pct": 1.3,
+          "distribution": [
+            470,
+            427,
+            90,
+            13,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basePlusDrag20",
+      "label": "基礎+拖牌20%",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.652,
+        "se": 0.0161,
+        "atLeast2Pct": 12.75,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          968,
+          777,
+          239,
+          15,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.644,
+        "se": 0.0221,
+        "atLeast2Pct": 11.3,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          477,
+          410,
+          105,
+          8,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6493,
+        "se": 0.013,
+        "atLeast2Pct": 12.27,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          1445,
+          1187,
+          344,
+          23,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.641,
+          "se": 0.0226,
+          "atLeast2Pct": 12.7,
+          "atLeast3Pct": 0.7,
+          "distribution": [
+            493,
+            380,
+            120,
+            7,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.663,
+          "se": 0.0228,
+          "atLeast2Pct": 12.8,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            475,
+            397,
+            119,
+            8,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.644,
+          "se": 0.0221,
+          "atLeast2Pct": 11.3,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            477,
+            410,
+            105,
+            8,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "omissionOnly",
+      "label": "遺漏值",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6605,
+        "se": 0.0161,
+        "atLeast2Pct": 12.35,
+        "atLeast3Pct": 1.15,
+        "distribution": [
+          950,
+          803,
+          224,
+          22,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.642,
+        "se": 0.0221,
+        "atLeast2Pct": 10.9,
+        "atLeast3Pct": 1,
+        "distribution": [
+          477,
+          414,
+          99,
+          10,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6543,
+        "se": 0.013,
+        "atLeast2Pct": 11.87,
+        "atLeast3Pct": 1.1,
+        "distribution": [
+          1427,
+          1217,
+          323,
+          32,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.684,
+          "se": 0.0233,
+          "atLeast2Pct": 13.7,
+          "atLeast3Pct": 1.2,
+          "distribution": [
+            466,
+            397,
+            125,
+            11,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.637,
+          "se": 0.0223,
+          "atLeast2Pct": 11,
+          "atLeast3Pct": 1.1,
+          "distribution": [
+            484,
+            406,
+            99,
+            11,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.642,
+          "se": 0.0221,
+          "atLeast2Pct": 10.9,
+          "atLeast3Pct": 1,
+          "distribution": [
+            477,
+            414,
+            99,
+            10,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gapZOnly",
+      "label": "遺漏Z",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6605,
+        "se": 0.0161,
+        "atLeast2Pct": 12.35,
+        "atLeast3Pct": 1.15,
+        "distribution": [
+          950,
+          803,
+          224,
+          22,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.642,
+        "se": 0.0221,
+        "atLeast2Pct": 10.9,
+        "atLeast3Pct": 1,
+        "distribution": [
+          477,
+          414,
+          99,
+          10,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6543,
+        "se": 0.013,
+        "atLeast2Pct": 11.87,
+        "atLeast3Pct": 1.1,
+        "distribution": [
+          1427,
+          1217,
+          323,
+          32,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.684,
+          "se": 0.0233,
+          "atLeast2Pct": 13.7,
+          "atLeast3Pct": 1.2,
+          "distribution": [
+            466,
+            397,
+            125,
+            11,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.637,
+          "se": 0.0223,
+          "atLeast2Pct": 11,
+          "atLeast3Pct": 1.1,
+          "distribution": [
+            484,
+            406,
+            99,
+            11,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.642,
+          "se": 0.0221,
+          "atLeast2Pct": 10.9,
+          "atLeast3Pct": 1,
+          "distribution": [
+            477,
+            414,
+            99,
+            10,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freq30",
+      "label": "頻率30",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.666,
+        "se": 0.0162,
+        "atLeast2Pct": 12.95,
+        "atLeast3Pct": 1.1,
+        "distribution": [
+          949,
+          792,
+          237,
+          22,
+          0,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.637,
+        "se": 0.0223,
+        "atLeast2Pct": 10.5,
+        "atLeast3Pct": 1.4,
+        "distribution": [
+          482,
+          413,
+          91,
+          14,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6563,
+        "se": 0.0131,
+        "atLeast2Pct": 12.13,
+        "atLeast3Pct": 1.2,
+        "distribution": [
+          1431,
+          1205,
+          328,
+          36,
+          0,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.647,
+          "se": 0.0224,
+          "atLeast2Pct": 11.8,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            480,
+            402,
+            109,
+            9,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.685,
+          "se": 0.0234,
+          "atLeast2Pct": 14.1,
+          "atLeast3Pct": 1.3,
+          "distribution": [
+            469,
+            390,
+            128,
+            13,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.637,
+          "se": 0.0223,
+          "atLeast2Pct": 10.5,
+          "atLeast3Pct": 1.4,
+          "distribution": [
+            482,
+            413,
+            91,
+            14,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tailPrev",
+      "label": "同尾延伸",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6445,
+        "se": 0.0158,
+        "atLeast2Pct": 11.7,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          963,
+          803,
+          218,
+          14,
+          2,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.637,
+        "se": 0.0223,
+        "atLeast2Pct": 11.6,
+        "atLeast3Pct": 0.9,
+        "distribution": [
+          488,
+          396,
+          107,
+          9,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.642,
+        "se": 0.0129,
+        "atLeast2Pct": 11.67,
+        "atLeast3Pct": 0.83,
+        "distribution": [
+          1451,
+          1199,
+          325,
+          23,
+          2,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.652,
+          "se": 0.0226,
+          "atLeast2Pct": 12.1,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            479,
+            400,
+            112,
+            8,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.637,
+          "se": 0.0222,
+          "atLeast2Pct": 11.3,
+          "atLeast3Pct": 0.7,
+          "distribution": [
+            484,
+            403,
+            106,
+            6,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.637,
+          "se": 0.0223,
+          "atLeast2Pct": 11.6,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            488,
+            396,
+            107,
+            9,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cold30",
+      "label": "冷號30",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.649,
+        "se": 0.0159,
+        "atLeast2Pct": 11.4,
+        "atLeast3Pct": 1.05,
+        "distribution": [
+          953,
+          819,
+          207,
+          19,
+          2,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.637,
+        "se": 0.0225,
+        "atLeast2Pct": 11.1,
+        "atLeast3Pct": 1.3,
+        "distribution": [
+          487,
+          402,
+          98,
+          13,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.645,
+        "se": 0.013,
+        "atLeast2Pct": 11.3,
+        "atLeast3Pct": 1.13,
+        "distribution": [
+          1440,
+          1221,
+          305,
+          32,
+          2,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.67,
+          "se": 0.0232,
+          "atLeast2Pct": 12.5,
+          "atLeast3Pct": 1.4,
+          "distribution": [
+            471,
+            404,
+            111,
+            12,
+            2,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.628,
+          "se": 0.0216,
+          "atLeast2Pct": 10.3,
+          "atLeast3Pct": 0.7,
+          "distribution": [
+            482,
+            415,
+            96,
+            7,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.637,
+          "se": 0.0225,
+          "atLeast2Pct": 11.1,
+          "atLeast3Pct": 1.3,
+          "distribution": [
+            487,
+            402,
+            98,
+            13,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zone365",
+      "label": "區間365",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6345,
+        "se": 0.0155,
+        "atLeast2Pct": 10.85,
+        "atLeast3Pct": 0.75,
+        "distribution": [
+          963,
+          820,
+          202,
+          15,
+          0,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.636,
+        "se": 0.0223,
+        "atLeast2Pct": 11.7,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          489,
+          394,
+          109,
+          8,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.635,
+        "se": 0.0127,
+        "atLeast2Pct": 11.13,
+        "atLeast3Pct": 0.77,
+        "distribution": [
+          1452,
+          1214,
+          311,
+          23,
+          0,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.631,
+          "se": 0.0221,
+          "atLeast2Pct": 10.9,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            487,
+            404,
+            100,
+            9,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.638,
+          "se": 0.0217,
+          "atLeast2Pct": 10.8,
+          "atLeast3Pct": 0.6,
+          "distribution": [
+            476,
+            416,
+            102,
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.636,
+          "se": 0.0223,
+          "atLeast2Pct": 11.7,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            489,
+            394,
+            109,
+            8,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dragOnly",
+      "label": "位置拖牌單獨",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.628,
+        "se": 0.0156,
+        "atLeast2Pct": 10.9,
+        "atLeast3Pct": 0.85,
+        "distribution": [
+          980,
+          802,
+          201,
+          16,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.636,
+        "se": 0.0227,
+        "atLeast2Pct": 12.2,
+        "atLeast3Pct": 1,
+        "distribution": [
+          496,
+          382,
+          112,
+          10,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6307,
+        "se": 0.0129,
+        "atLeast2Pct": 11.33,
+        "atLeast3Pct": 0.9,
+        "distribution": [
+          1476,
+          1184,
+          313,
+          26,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.625,
+          "se": 0.0223,
+          "atLeast2Pct": 10.6,
+          "atLeast3Pct": 1.1,
+          "distribution": [
+            493,
+            401,
+            95,
+            10,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.631,
+          "se": 0.0219,
+          "atLeast2Pct": 11.2,
+          "atLeast3Pct": 0.6,
+          "distribution": [
+            487,
+            401,
+            106,
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.636,
+          "se": 0.0227,
+          "atLeast2Pct": 12.2,
+          "atLeast3Pct": 1,
+          "distribution": [
+            496,
+            382,
+            112,
+            10,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixed12345",
+      "label": "固定01-05",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6525,
+        "se": 0.0156,
+        "atLeast2Pct": 11.55,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          942,
+          827,
+          215,
+          16,
+          0,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.633,
+        "se": 0.0224,
+        "atLeast2Pct": 10.9,
+        "atLeast3Pct": 1.3,
+        "distribution": [
+          489,
+          402,
+          96,
+          13,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.646,
+        "se": 0.0128,
+        "atLeast2Pct": 11.33,
+        "atLeast3Pct": 0.97,
+        "distribution": [
+          1431,
+          1229,
+          311,
+          29,
+          0,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.658,
+          "se": 0.022,
+          "atLeast2Pct": 11.7,
+          "atLeast3Pct": 0.6,
+          "distribution": [
+            465,
+            418,
+            111,
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.647,
+          "se": 0.0223,
+          "atLeast2Pct": 11.4,
+          "atLeast3Pct": 1,
+          "distribution": [
+            477,
+            409,
+            104,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.633,
+          "se": 0.0224,
+          "atLeast2Pct": 10.9,
+          "atLeast3Pct": 1.3,
+          "distribution": [
+            489,
+            402,
+            96,
+            13,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ewmaMix",
+      "label": "EWMA混合",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6455,
+        "se": 0.0159,
+        "atLeast2Pct": 12.1,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          968,
+          790,
+          226,
+          15,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.631,
+        "se": 0.022,
+        "atLeast2Pct": 11.5,
+        "atLeast3Pct": 0.5,
+        "distribution": [
+          489,
+          396,
+          110,
+          5,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6407,
+        "se": 0.0129,
+        "atLeast2Pct": 11.9,
+        "atLeast3Pct": 0.7,
+        "distribution": [
+          1457,
+          1186,
+          336,
+          20,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.637,
+          "se": 0.0226,
+          "atLeast2Pct": 12,
+          "atLeast3Pct": 1,
+          "distribution": [
+            493,
+            387,
+            110,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.654,
+          "se": 0.0224,
+          "atLeast2Pct": 12.2,
+          "atLeast3Pct": 0.6,
+          "distribution": [
+            475,
+            403,
+            116,
+            5,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.631,
+          "se": 0.022,
+          "atLeast2Pct": 11.5,
+          "atLeast3Pct": 0.5,
+          "distribution": [
+            489,
+            396,
+            110,
+            5,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repeatPrev",
+      "label": "隔期重複",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.664,
+        "se": 0.0162,
+        "atLeast2Pct": 12.75,
+        "atLeast3Pct": 1.1,
+        "distribution": [
+          950,
+          795,
+          233,
+          21,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.631,
+        "se": 0.0212,
+        "atLeast2Pct": 9.9,
+        "atLeast3Pct": 0.5,
+        "distribution": [
+          473,
+          428,
+          94,
+          5,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.653,
+        "se": 0.0129,
+        "atLeast2Pct": 11.8,
+        "atLeast3Pct": 0.9,
+        "distribution": [
+          1423,
+          1223,
+          327,
+          26,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.651,
+          "se": 0.0227,
+          "atLeast2Pct": 11.8,
+          "atLeast3Pct": 1.3,
+          "distribution": [
+            480,
+            402,
+            105,
+            13,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.677,
+          "se": 0.0231,
+          "atLeast2Pct": 13.7,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            470,
+            393,
+            128,
+            8,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.631,
+          "se": 0.0212,
+          "atLeast2Pct": 9.9,
+          "atLeast3Pct": 0.5,
+          "distribution": [
+            473,
+            428,
+            94,
+            5,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freq90",
+      "label": "頻率90",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.641,
+        "se": 0.0163,
+        "atLeast2Pct": 12.6,
+        "atLeast3Pct": 1.25,
+        "distribution": [
+          995,
+          753,
+          227,
+          25,
+          0,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.626,
+        "se": 0.022,
+        "atLeast2Pct": 10.8,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          490,
+          402,
+          100,
+          8,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.636,
+        "se": 0.0131,
+        "atLeast2Pct": 12,
+        "atLeast3Pct": 1.1,
+        "distribution": [
+          1485,
+          1155,
+          327,
+          33,
+          0,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.648,
+          "se": 0.0236,
+          "atLeast2Pct": 12.9,
+          "atLeast3Pct": 1.8,
+          "distribution": [
+            499,
+            372,
+            111,
+            18,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.634,
+          "se": 0.0225,
+          "atLeast2Pct": 12.3,
+          "atLeast3Pct": 0.7,
+          "distribution": [
+            496,
+            381,
+            116,
+            7,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.626,
+          "se": 0.022,
+          "atLeast2Pct": 10.8,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            490,
+            402,
+            100,
+            8,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tail90",
+      "label": "尾數90",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.632,
+        "se": 0.016,
+        "atLeast2Pct": 11.75,
+        "atLeast3Pct": 1.05,
+        "distribution": [
+          992,
+          773,
+          214,
+          21,
+          0,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.622,
+        "se": 0.0222,
+        "atLeast2Pct": 10.1,
+        "atLeast3Pct": 1.2,
+        "distribution": [
+          492,
+          407,
+          89,
+          11,
+          1,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6287,
+        "se": 0.013,
+        "atLeast2Pct": 11.2,
+        "atLeast3Pct": 1.1,
+        "distribution": [
+          1484,
+          1180,
+          303,
+          32,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.636,
+          "se": 0.023,
+          "atLeast2Pct": 12.6,
+          "atLeast3Pct": 1.1,
+          "distribution": [
+            501,
+            373,
+            115,
+            11,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.628,
+          "se": 0.0222,
+          "atLeast2Pct": 10.9,
+          "atLeast3Pct": 1,
+          "distribution": [
+            491,
+            400,
+            99,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.622,
+          "se": 0.0222,
+          "atLeast2Pct": 10.1,
+          "atLeast3Pct": 1.2,
+          "distribution": [
+            492,
+            407,
+            89,
+            11,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freq60",
+      "label": "頻率60",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.6215,
+        "se": 0.0158,
+        "atLeast2Pct": 11.3,
+        "atLeast3Pct": 0.95,
+        "distribution": [
+          1002,
+          772,
+          207,
+          19,
+          0,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.608,
+        "se": 0.0221,
+        "atLeast2Pct": 10.4,
+        "atLeast3Pct": 1,
+        "distribution": [
+          506,
+          390,
+          94,
+          10,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.617,
+        "se": 0.0128,
+        "atLeast2Pct": 11,
+        "atLeast3Pct": 0.97,
+        "distribution": [
+          1508,
+          1162,
+          301,
+          29,
+          0,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.613,
+          "se": 0.0228,
+          "atLeast2Pct": 12.1,
+          "atLeast3Pct": 1,
+          "distribution": [
+            518,
+            361,
+            111,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.63,
+          "se": 0.0219,
+          "atLeast2Pct": 10.5,
+          "atLeast3Pct": 0.9,
+          "distribution": [
+            484,
+            411,
+            96,
+            9,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.608,
+          "se": 0.0221,
+          "atLeast2Pct": 10.4,
+          "atLeast3Pct": 1,
+          "distribution": [
+            506,
+            390,
+            94,
+            10,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tail365",
+      "label": "尾數365",
+      "selection": {
+        "periods": 2000,
+        "averageHits": 0.659,
+        "se": 0.0161,
+        "atLeast2Pct": 12.45,
+        "atLeast3Pct": 1,
+        "distribution": [
+          952,
+          799,
+          229,
+          19,
+          1,
+          0
+        ]
+      },
+      "validation": {
+        "periods": 1000,
+        "averageHits": 0.586,
+        "se": 0.0218,
+        "atLeast2Pct": 10,
+        "atLeast3Pct": 0.8,
+        "distribution": [
+          522,
+          378,
+          92,
+          8,
+          0,
+          0
+        ]
+      },
+      "total": {
+        "periods": 3000,
+        "averageHits": 0.6347,
+        "se": 0.013,
+        "atLeast2Pct": 11.63,
+        "atLeast3Pct": 0.93,
+        "distribution": [
+          1474,
+          1177,
+          321,
+          27,
+          1,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "periods": 1000,
+          "averageHits": 0.665,
+          "se": 0.0232,
+          "atLeast2Pct": 13.5,
+          "atLeast3Pct": 1,
+          "distribution": [
+            481,
+            384,
+            125,
+            9,
+            1,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.653,
+          "se": 0.0222,
+          "atLeast2Pct": 11.4,
+          "atLeast3Pct": 1,
+          "distribution": [
+            471,
+            415,
+            104,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "periods": 1000,
+          "averageHits": 0.586,
+          "se": 0.0218,
+          "atLeast2Pct": 10,
+          "atLeast3Pct": 0.8,
+          "distribution": [
+            522,
+            378,
+            92,
+            8,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

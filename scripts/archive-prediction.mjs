@@ -2,7 +2,7 @@ import fs from "node:fs";
 
 const DATA = "data/daily539.json";
 const OUT = "data/predictions539.json";
-const MODEL_VERSION = "twohit-priority-v1.3.1-position-drag-archived";
+const MODEL_VERSION = "trend-gap-v1.4.0-archived";
 const baseRate = 5 / 39;
 
 function gaps(draws) {
@@ -137,7 +137,10 @@ function multiFactorRanking(draws) {
   const baseRanking = candidates.map((n, i) => {
     const trend = .40 * z30[i] + .30 * z90[i] + .30 * z365[i];
     const omission = Math.min(2, gap[n] / maxGap);
-    const baseScore = .30 * trend + .08 * omission + .10 * (adv.get(n) || 0);
+    // v1.4.0: walk-forward 3000期（選型2000/驗證1000）選出趨勢+遺漏；
+    // 驗證段平均0.682、>=2為13.0%，優於v1.3.1的0.672/12.7%（隨機0.641/11.4%）。
+    // 拖牌與進階頻率在回測未帶來增益，正式分數不再納入（拖牌僅保留追蹤欄位）。
+    const baseScore = trend + .30 * omission;
     return { n, baseScore, trend, omission, linkScore: linkScores[n] };
   }).sort((a, b) => b.baseScore - a.baseScore || Math.abs(a.n - 20) - Math.abs(b.n - 20) || a.n - b.n);
   const drag = positionDragRanking(draws);
@@ -145,7 +148,8 @@ function multiFactorRanking(draws) {
   const dragMap = new Map(drag.map(x => [x.n, x]));
   return candidates.map(n => {
     const d = dragMap.get(n);
-    return { ...baseRanking.find(x => x.n === n), score: .95 * baseRank.get(n) + .05 * ((39 - d.rank) / 38), dragScore: d.score, dragRank: d.rank };
+    const row = baseRanking.find(x => x.n === n);
+    return { ...row, score: row.baseScore, dragScore: d.score, dragRank: d.rank };
   }).sort((a, b) => b.score - a.score || Math.abs(a.n - 20) - Math.abs(b.n - 20) || a.n - b.n);
 }
 
@@ -297,7 +301,7 @@ function main() {
       sourceDate: latest.date,
       top5: ranking.slice(0, 5).map(x => x.n),
       backup5: ranking.slice(5, 10).map(x => x.n),
-      modelFactors: { baseRankWeight: 0.95, positionDragRankWeight: 0.05, positions: [1, 2, 3, 4, 5], includesAnyPositionTrigger: true, nextDrawHorizons: [1, 2, 3, 4, 5], exactCalendarDPlus1: true },
+      modelFactors: { version: "v1.4.0", trendWeights: { z30: 0.40, z90: 0.30, z365: 0.30 }, omissionWeight: 0.30, positionDragRankWeight: 0, backtest: "walk-forward 3000期，驗證段1000期平均0.682、>=2 13.0%（隨機0.641/11.4%）" },
       experimentalModels: {
         twoStar: { version: "ablate-link-v1", objective: "優先檢驗中二星以上比例", top5: experimental.twoStar },
         tripleChallenge: { version: "turnover-0.5sd-v1", objective: "降低連續重複、觀察三星以上比例", top5: experimental.tripleChallenge },
