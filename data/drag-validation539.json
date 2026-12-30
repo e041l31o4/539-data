@@ -1,8 +1,8 @@
 {
   "version": "dplus1-formal-vs-position3-v1",
-  "dataThrough": "2026-12-29",
-  "trainThrough": "2021-03-16",
-  "testFrom": "2021-03-17",
+  "dataThrough": "2026-12-30",
+  "trainThrough": "2021-03-17",
+  "testFrom": "2021-03-18",
   "testPairs": 1521,
   "method": "Exact D -> D+1 calendar-day pairs only. Expanding walk-forward. Formal multifactor weights match production: link 0, trend .30, omission .08, advanced .10. Position-3 drag uses only earlier D->D+1 pairs. Random reference is hypergeometric.",
   "randomBaseline": {
@@ -19,31 +19,31 @@
   "position3DragTop5": {
     "pairs": 1521,
     "avgHits": 0.6646942800788954,
-    "atLeast1": 0.5378040762656148,
-    "atLeast2": 0.11834319526627218,
+    "atLeast1": 0.5384615384615384,
+    "atLeast2": 0.11768573307034845,
     "atLeast3": 0.008547008547008548
   },
   "pairedComparison": {
     "pairs": 1521,
     "avgHitsDifference": -0.0019723865877712033,
     "avgHitsDifference95CI": {
-      "low": -0.05259697567389875,
-      "high": 0.04930966469428008,
+      "low": -0.05391190006574622,
+      "high": 0.04799474030243261,
       "replicates": 5000,
       "blockLength": 7
     },
-    "atLeast1Difference": 0.007232084155161078,
+    "atLeast1Difference": 0.007889546351084813,
     "atLeast1Difference95CI": {
-      "low": -0.02695595003287311,
-      "high": 0.04142011834319527,
+      "low": -0.026298487836949377,
+      "high": 0.042735042735042736,
       "replicates": 5000,
       "blockLength": 7
     },
     "mcnemar": {
-      "dragOnly": 356,
-      "formalOnly": 345,
-      "discordant": 701,
-      "exactTwoSidedP": 0.7056860095304541
+      "dragOnly": 355,
+      "formalOnly": 343,
+      "discordant": 698,
+      "exactTwoSidedP": 0.6771795576259875
     },
     "interpretation": "Paired same-date comparison. Confidence intervals use circular moving-block bootstrap (7 adjacent calendar-day pairs, 5000 replicates) to reduce serial-dependence underestimation. McNemar exact test compares discordant at-least-one-hit outcomes."
   },
@@ -73,15 +73,15 @@
         },
         "atLeast1Difference": -0.012491781722550954,
         "atLeast1Difference95CI": {
-          "low": -0.04667981591058514,
-          "high": 0.021696252465483234,
+          "low": -0.047337278106508875,
+          "high": 0.022353714661406968,
           "replicates": 5000,
           "blockLength": 7
         },
         "mcnemar": {
-          "dragOnly": 315,
-          "formalOnly": 334,
-          "exactTwoSidedP": 0.47986720075873235
+          "dragOnly": 316,
+          "formalOnly": 335,
+          "exactTwoSidedP": 0.48054264347769066
         }
       }
     },
@@ -96,66 +96,66 @@
       "position3Drag": {
         "pairs": 1521,
         "avgHits": 0.6646942800788954,
-        "atLeast1": 0.5378040762656148,
-        "atLeast2": 0.11834319526627218,
+        "atLeast1": 0.5384615384615384,
+        "atLeast2": 0.11768573307034845,
         "atLeast3": 0.008547008547008548
       },
       "paired": {
         "avgHitsDifference": -0.0019723865877712033,
         "avgHitsDifference95CI": {
           "low": -0.05259697567389875,
-          "high": 0.04799474030243261,
+          "high": 0.04930966469428008,
           "replicates": 5000,
           "blockLength": 7
         },
-        "atLeast1Difference": 0.007232084155161078,
+        "atLeast1Difference": 0.007889546351084813,
         "atLeast1Difference95CI": {
-          "low": -0.027613412228796843,
-          "high": 0.04142011834319527,
+          "low": -0.02695595003287311,
+          "high": 0.042735042735042736,
           "replicates": 5000,
           "blockLength": 7
         },
         "mcnemar": {
-          "dragOnly": 356,
-          "formalOnly": 345,
-          "exactTwoSidedP": 0.7056860095304541
+          "dragOnly": 355,
+          "formalOnly": 343,
+          "exactTwoSidedP": 0.6771795576259875
         }
       }
     },
     "10": {
       "formal": {
         "pairs": 1521,
-        "avgHits": 1.2708744247205785,
-        "atLeast1": 0.7909270216962525,
+        "avgHits": 1.2715318869165022,
+        "atLeast1": 0.7915844838921762,
         "atLeast2": 0.3898750821827745,
         "atLeast3": 0.08547008547008547
       },
       "position3Drag": {
         "pairs": 1521,
         "avgHits": 1.2886259040105195,
-        "atLeast1": 0.8047337278106509,
-        "atLeast2": 0.388560157790927,
+        "atLeast1": 0.8040762656147271,
+        "atLeast2": 0.3892176199868508,
         "atLeast3": 0.08547008547008547
       },
       "paired": {
-        "avgHitsDifference": 0.01775147928994083,
+        "avgHitsDifference": 0.017094017094017096,
         "avgHitsDifference95CI": {
-          "low": -0.047337278106508875,
+          "low": -0.044707429322813935,
           "high": 0.08152531229454306,
           "replicates": 5000,
           "blockLength": 7
         },
-        "atLeast1Difference": 0.013806706114398421,
+        "atLeast1Difference": 0.012491781722550954,
         "atLeast1Difference95CI": {
-          "low": -0.01643655489809336,
-          "high": 0.04339250493096647,
+          "low": -0.01775147928994083,
+          "high": 0.042735042735042736,
           "replicates": 5000,
           "blockLength": 7
         },
         "mcnemar": {
-          "dragOnly": 253,
-          "formalOnly": 232,
-          "exactTwoSidedP": 0.3638119569256162
+          "dragOnly": 252,
+          "formalOnly": 233,
+          "exactTwoSidedP": 0.41376222543980296
         }
       }
     }
@@ -194,12 +194,12 @@
           "atLeast1": 0.5652173913043478
         },
         {
-          "samples": 21,
-          "atLeast1": 0.5238095238095238
+          "samples": 22,
+          "atLeast1": 0.5
         },
         {
-          "samples": 34,
-          "atLeast1": 0.47058823529411764
+          "samples": 33,
+          "atLeast1": 0.48484848484848486
         }
       ],
       "avgHits": 0.6538461538461539,
@@ -212,12 +212,12 @@
       "ge1": 42,
       "blocks": [
         {
-          "samples": 33,
-          "atLeast1": 0.6363636363636364
+          "samples": 34,
+          "atLeast1": 0.6470588235294118
         },
         {
-          "samples": 27,
-          "atLeast1": 0.6296296296296297
+          "samples": 26,
+          "atLeast1": 0.6153846153846154
         },
         {
           "samples": 15,
@@ -448,6 +448,28 @@
       "atLeast1": 0.6885245901639344
     },
     {
+      "trigger": 14,
+      "samples": 60,
+      "hits": 36,
+      "ge1": 31,
+      "blocks": [
+        {
+          "samples": 12,
+          "atLeast1": 0.4166666666666667
+        },
+        {
+          "samples": 22,
+          "atLeast1": 0.5909090909090909
+        },
+        {
+          "samples": 26,
+          "atLeast1": 0.5
+        }
+      ],
+      "avgHits": 0.6,
+      "atLeast1": 0.5166666666666667
+    },
+    {
       "trigger": 13,
       "samples": 59,
       "hits": 43,
@@ -468,28 +490,6 @@
       ],
       "avgHits": 0.7288135593220338,
       "atLeast1": 0.576271186440678
-    },
-    {
-      "trigger": 14,
-      "samples": 59,
-      "hits": 35,
-      "ge1": 29,
-      "blocks": [
-        {
-          "samples": 12,
-          "atLeast1": 0.4166666666666667
-        },
-        {
-          "samples": 22,
-          "atLeast1": 0.5454545454545454
-        },
-        {
-          "samples": 25,
-          "atLeast1": 0.48
-        }
-      ],
-      "avgHits": 0.5932203389830508,
-      "atLeast1": 0.4915254237288136
     },
     {
       "trigger": 26,
@@ -603,13 +603,13 @@
     },
     {
       "trigger": 10,
-      "samples": 34,
-      "hits": 25,
-      "ge1": 20,
+      "samples": 33,
+      "hits": 24,
+      "ge1": 19,
       "blocks": [
         {
-          "samples": 12,
-          "atLeast1": 0.5
+          "samples": 11,
+          "atLeast1": 0.45454545454545453
         },
         {
           "samples": 13,
@@ -620,8 +620,8 @@
           "atLeast1": 0.5555555555555556
         }
       ],
-      "avgHits": 0.7352941176470589,
-      "atLeast1": 0.5882352941176471
+      "avgHits": 0.7272727272727273,
+      "atLeast1": 0.5757575757575758
     },
     {
       "trigger": 9,
